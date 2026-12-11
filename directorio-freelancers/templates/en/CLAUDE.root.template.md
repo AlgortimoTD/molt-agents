@@ -72,6 +72,7 @@ installation and it does not change.
 | `_config/assignment-rules.md` | Job types; principals and preferred person per type; request mode and wait window; certification each type requires; what to do when nobody answers. |
 | `_config/certifications.md` | The certifications <Organization> recognizes, their typical validity and the notice tiers. |
 | `_config/message-templates.md` | Tone per channel and language and what a message always carries. |
+| `_config/design.md` | The organization's design system: where it came from and its colours, fonts and logo. Everything the directory publishes (the board) uses it; without it, a neutral theme. |
 | `_config/sources.md` | Where everything is (this folder's Drive path, the sheet, the method, the zone), the two routines with their account, time and literal prompt, the Notion proposals database and the calendar (read only), the Drive permissions per role and the board's link. |
 | `_method/` | Copies of the skills the routines follow and `storage.md`, each with its version on the first line. Written by the installation and refreshed with "update the method"; never edited by hand. |
 | `directory-data` | The Google Sheet with everything that changes, in seven tabs (below). |
@@ -93,7 +94,7 @@ The tabs of `directory-data`:
 | `candidates` | candidate of a shoot: order, why, alert, decision and answer |
 | `proposals` | what waits for the approver: additions, "do not call", role changes |
 | `usage` | each use of the directory: questions, runs, requests, cards, the board and failures |
-| `state` | each weekly review run; the watermark is the last good row |
+| `state` | each weekly review run (the watermark is the last good row), the change log and the editing session |
 
 No report is rewritten and no row is deleted. The whole pool is seen in the sheet or on the
 board.
@@ -180,6 +181,7 @@ rules: _config/assignment-rules.md
 certifications: _config/certifications.md
 message-templates: _config/message-templates.md
 sources: _config/sources.md
+design: _config/design.md
 method: _method/
 method-storage: _method/storage.md
 data-sheet: directory-data
@@ -252,6 +254,11 @@ usage-card: card
 usage-setup: setup
 usage-board: board
 usage-failure: failure
+run-weekly: weekly run
+run-log: change log
+run-session: session
+session-take: takes
+session-release: releases
 result-good: ok
 result-no-change: no change
 result-failed: failed

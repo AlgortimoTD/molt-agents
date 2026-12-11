@@ -62,8 +62,9 @@ installation and it does not change.
 | `_config/assignment-rules.md` | Job types; principals and preferred person per type; request mode and wait window; certification each type requires; what to do when nobody answers. |
 | `_config/certifications.md` | The certifications North Beacon recognizes, their typical validity and the notice tiers. |
 | `_config/message-templates.md` | Tone per channel and language and what a message always carries. |
+| `_config/design.md` | The company's design system: the board uses it. |
 | `_config/sources.md` | Where the folder and the sheet are; the two routines (account, time and literal prompt); the Notion proposals database that is read; the calendar; permissions per role; the board link. |
-| `directory-data` (in the demo, `data/`) | The data sheet. Tabs: `freelancers` (one row per person), `certifications` (the only place an expiry lives), `productions` (one row per shoot, with its stage), `candidates` (who is proposed for each shoot and what was decided), `proposals` (what waits for the approver), `usage` (one row per use of the directory) and `state` (one row per weekly routine run; the watermark is the last good one). No row of the sheet is ever deleted. |
+| `directory-data` (in the demo, `data/`) | The data sheet. Tabs: `freelancers` (one row per person), `certifications` (the only place an expiry lives), `productions` (one row per shoot, with its stage), `candidates` (who is proposed for each shoot and what was decided), `proposals` (what waits for the approver), `usage` (one row per use of the directory) and `state` (one row per weekly routine run, whose watermark is the last good one, plus the change log and the editing session). No row of the sheet is ever deleted. |
 | `data/notion-proposals.csv` | Demo only: the fictional export that stands in for the Notion proposals database. |
 | `freelancers/*.md` | One card per person: specialties, limits, reliability, shoots, notes and history. Their data and certifications are in the sheet. `freelancers/documents/` holds the certificates. |
 | `requests/*.md` | One per shoot: requirements, shortlist with reasons, excluded, messages, answers, who got it, closure. |
@@ -147,6 +148,7 @@ rules: _config/assignment-rules.md
 certifications: _config/certifications.md
 message-templates: _config/message-templates.md
 sources: _config/sources.md
+design: _config/design.md
 method: _method/
 method-storage: _method/storage.md
 data-sheet: directory-data
@@ -219,6 +221,11 @@ usage-card: card
 usage-setup: setup
 usage-board: board
 usage-failure: failure
+run-weekly: weekly run
+run-log: change log
+run-session: session
+session-take: takes
+session-release: releases
 result-good: ok
 result-no-change: no change
 result-failed: failed

@@ -31,7 +31,7 @@ Molano). Seis responden por WhatsApp y dos por Messenger; dos escriben en inglé
 
 ## Zona horaria
 
-America/Chicago. Las horas de las solicitudes y de los reportes van en esta zona.
+America/Chicago (en Windows: Central Standard Time). Las horas de las solicitudes y de los reportes van en esta zona.
 
 ## Historial
 

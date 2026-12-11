@@ -1,7 +1,7 @@
 ---
 name: directorio-freelancers-setup
 description: >-
-  v2.0.0 · Zero-command onboarding of a production team's freelancer directory in Spanish or
+  v2.1.0 · Zero-command onboarding of a production team's freelancer directory in Spanish or
   English. Asks the language first (mandatory, final) and writes every name in it. Puts the
   directory in a Google shared drive with its data sheet (seven tabs) and one Google Doc per
   card, interviews the team (roles, the pool person by person, job types, certifications, tone,
@@ -15,15 +15,16 @@ description: >-
   freelancer directory, or when another skill cannot find a directory folder. Triggers: "quiero
   instalarlo", "instala el directorio de freelancers", "configura el directorio de producción",
   "puebla el directorio con la productora de ejemplo", "a partir de hoy <persona> coordina
-  producción", "actualiza el método", "migra los archivos 1.x", "install the freelancer
+  producción", "actualiza el método", "migra los archivos 1.x", "registra el sistema de diseño",
+  "install the freelancer
   directory", "seed the demo production company", "<person> coordinates production from today",
-  "update the method", "migrate the 1.x files".
-  [v2.0.0]
+  "update the method", "migrate the 1.x files", "register the design system".
+  [v2.1.0]
 ---
 
 # directorio-freelancers-setup
 
-## Version 2.0.0
+## Version 2.1.0
 
 A production team's freelancer directory is a folder with memory: who they can call, for what,
 with which certifications and how each person has delivered, kept where the team can read and
@@ -60,10 +61,14 @@ and rules come from the interview and land in the directory's own files. Where t
 
 ## Where the pieces are
 
-This skill ships with the `directorio-freelancers` agent, either as a plugin or as a package
-unpacked inside the directory folder (skills in `.claude/skills/`, everything else in
-`.claude/agentes/directorio-freelancers/`). Look in the package location first, then next to
-the plugin's `skills/` folder. In either place you will find:
+This skill ships with the `directorio-freelancers` agent, either as a plugin or as a package: the
+agent's own copy (a repository cloned from GitHub into a normal folder of the computer, or opened
+in a cloud session of Claude Code), with the skills in `.claude/skills/` and everything else in
+`.claude/agentes/directorio-freelancers/`. The agent's copy never lives inside a folder that
+Google Drive or OneDrive syncs: the directory is in Drive and the agent reaches it through the
+connectors, so nothing of the agent needs syncing, and a synced copy of a repository breaks
+(Drive duplicates files while they are being written, and a cloud session cannot see it). Look in
+the package location first, then next to the plugin's `skills/` folder. In either place you will find:
 
 - `templates/es/` and `templates/en/`: what you fill to create the directory. Read
   `templates/README.md` first: it lists what each template becomes.
@@ -92,8 +97,10 @@ ready and tell me when it is done, without explaining the technical details.")
 
 ## Where the directory is used
 
-- **Claude Code, in the Claude desktop app (Code tab), with the directory folder open**: where
-  the team works (cards, requests, questions) and where this skill runs.
+- **Claude Code, with the agent's copy open**: in the Claude desktop app (Code tab) on the
+  computer, or in a cloud session on claude.ai/code. It is where the team works (cards, requests,
+  questions) and where this skill runs. The directory itself is in Drive, reached through the
+  connectors in both places.
 - **A claude.ai project**: to consult from the phone. It reads the folder and the data sheet
   through the connectors and writes nothing but its own `{tab-usage}` row.
 - **Two routines in the cloud**: the weekly review and the morning list, which run with every
@@ -163,10 +170,15 @@ Before saying anything about steps, look:
   "Antes de configurar tu directorio, ¿quieres verlo funcionar con una productora de ejemplo?
   Son unos minutos y después seguimos." If they skip it, do not offer it again in this
   conversation. If they accept, go to "Demo mode".
-- **Drive and the connectors.** Is Google Drive for desktop installed and syncing on this
-  machine? Which connectors does the app have: **Google Drive, Google Sheets and Google Docs**
-  (required), Notion and Google Calendar (optional)? A missing required one is connected in
-  Phase 1, not a reason to stop.
+- **Where the agent's copy is.** If the working folder is inside a folder that Google Drive or
+  OneDrive syncs (a path under the Google Drive drive letter or `My Drive` / `Mi unidad`, or under
+  OneDrive), say so in one sentence and propose moving the copy to a normal folder before going
+  on ("tu copia del agente está dentro de una carpeta que Drive sincroniza; la paso a una carpeta
+  normal, tus datos siguen en Drive"). Google Drive for desktop is not needed: the directory is
+  reached through the connectors.
+- **The connectors.** Which connectors does the app have: **Google Drive, Google Sheets and
+  Google Docs** (required), Notion and Google Calendar (optional)? A missing required one is
+  connected in Phase 1, not a reason to stop.
 - **A browser you can drive.** Claude in Chrome, or the Claude app's own browser. It is a
   requirement of the installation: the permissions of Phase 6 are applied with it. If neither
   answers, guide the install before Phase 1 in plain words: open a normal Chrome tab, search
@@ -187,8 +199,9 @@ directory goes with it, and its subfolders inherit every editor, so nobody can p
 configuration. Say that in one sentence.
 
 1. **Google account.** If they do not have one, guide its creation. Never handle the password.
-2. **Google Drive for desktop**, for the machines that will work in Claude Code: guide the
-   install and sign-in, and locate the mounted drive.
+2. **Google Drive for desktop is optional.** The agent reads and writes the directory through the
+   connectors, on the computer and in the cloud. Install it only when the person wants to open
+   the folder from their file explorer, and never put the agent's copy inside it.
 3. **The shared drive.** Use the one the team already has for production, or create one in the
    browser (Drive, Shared drives, New) with the approver as its manager. If Shared drives does
    not appear (some Google plans do not offer it), say so, use the approver's "My Drive", and
@@ -200,8 +213,8 @@ configuration. Say that in one sentence.
    name and every folder, for example `Unidades compartidas/Producción/Directorio de producción`)
    and confirm it with the person: the two routine prompts name that path, and a routine finds
    the folder only by it.
-5. **Mark it "available offline"** in Drive for desktop (right-click, Make available offline).
-   It makes local sessions robust to connectivity.
+5. **Only with Drive for desktop installed**, mark the folder "available offline" (right-click,
+   Make available offline), so the person can open the files without a connection.
 6. **Connect Google Drive, Google Sheets and Google Docs** in the Claude app (Settings,
    Connectors, each one, authorize with the organization's account): the person's clicks. Say
    why in one sentence: Drive finds and creates the files, Sheets keeps the data that changes,
@@ -234,7 +247,8 @@ guess.
 | Job types | the kinds of work they staff; for each, the principals in order (the first is the preferred one), `{mode-sequential}` with a wait window or `{mode-simultaneous}`, and which certification the job requires; what they do when nobody answers | `{rules}` |
 | Certifications | every certification named so far, as the team calls it, who requires it, typical validity, which document they keep; confirm the notice tiers | `{certifications}` |
 | How they write to freelancers | the tone per channel and per language, how long a message is, who signs; confirm the seven things a message always carries | `{message-templates}` |
-| Time zone | their IANA time zone | `{company}`, `{sources}` |
+| Time zone | their IANA time zone, and its Windows name (the storage contract's "Reading the clock" lists the usual ones) | `{company}`, `{sources}` |
+| Design system | whether the organization has a design system marked as default in its Claude account, or a DESIGN.md; who can open it ("The organization's design system", below) | `{design}` |
 | Where the folder lives | the full Drive path read back in Phase 1 | `{sources}`, section "where everything is" |
 | The weekly review | whose account runs it (the coordinator's or a team account), the day and the hour | `{sources}`, the weekly routine table |
 | The morning list | the coordinator's account, the working days and the hour (early, before the team starts) | `{sources}`, the morning list table |
@@ -274,8 +288,8 @@ a visible italic first line, rows appended with Sheets `append_values`.
    `<!-- directorio-freelancers -->`; the roles table filled; the vocabulary block at the end,
    untouched. Write the marker even if nothing else were written: it is what every other skill
    and Phase 0 recognize.
-2. **`_config/`**: `{company}`, `{rules}`, `{certifications}`, `{message-templates}` and
-   `{sources}` from their templates, as Markdown (written once; later changes keep the old text
+2. **`_config/`**: `{company}`, `{rules}`, `{certifications}`, `{message-templates}`, `{design}`
+   and `{sources}` from their templates, as Markdown (written once; later changes keep the old text
    under `{history}`). In `{sources}`, fill the full Drive path everywhere the template says
    `<ruta completa>` / `<full path>`, including inside both literal prompts, plus the zone, the
    accounts and hours, the Notion base and the calendar.
@@ -306,6 +320,47 @@ a visible italic first line, rows appended with Sheets `append_values`.
 
 **Save the folder to memory** as `directorio-freelancers: <full Drive path>`, so a session
 opened elsewhere finds it without asking twice.
+
+From the moment `{data-sheet}` exists, this skill keeps the change log and the editing session
+like every session that changes the directory (storage contract, "The change log and the editing
+session"): it takes the session, appends one `{run-log}` row per file or tab it creates or
+changes, and releases it at the end. The change log replaces any local log file: a cloud session
+loses its disk, the sheet does not.
+
+### The organization's design system
+
+Everything the directory publishes (the board today, any page tomorrow) wears the design system
+of the organization where it is installed, never the brand of Molt, of Orbital or of whoever
+installs it, unless the organization is that one. Find it, read it and register it in `{design}`;
+"registra el sistema de diseño" runs this part alone on an existing directory, in the approver's
+session.
+
+1. **Where it lives.** Ask the approver, in one sentence, whether the organization has a design
+   system marked as default in its Claude account. In Claude it is under the organization's
+   settings (Design systems) or among the artifacts, filtered by the design system type; the
+   default one is marked. Ask for its link. A DESIGN.md of the organization in Drive (a brand
+   profile with colours by role, heading and body fonts and logo files) counts too. Never take
+   one from another organization, another client or the agent's own makers, and never build one
+   from the website by guessing.
+2. **Read it** with the Artifact tool (the design system is an artifact: read its README, its
+   tokens file and its logos) or, for a DESIGN.md, with the Drive download tool. Take only values
+   it states.
+3. **Map the tokens** into the block of `diseno.template.md`: `page` the background, `raised` the
+   surface or card colour, `ink` the main text colour, `ink2` and `ink3` the secondary and muted
+   text, `line` the border, `accent` the primary brand colour used for actions, `accentInk` the
+   text on that colour (its foreground; `#ffffff` only when the system says so); `fonts.heading`
+   and `fonts.body` the families, `fonts.css` a Google Fonts stylesheet only when the font is
+   free to use (a commercial font is left out and the page falls back to the system font, which
+   you say); `logo` the primary logo for light backgrounds as a `data:image/svg+xml;base64,` (or
+   PNG) URI, under 50 KB. A value the source does not give stays out.
+4. **Show it** to the approver: the source, the colours with their role, the fonts and the logo,
+   and say that every text colour is checked for contrast when a page uses it. On a yes, write
+   `{design}` from the template with the source, who confirmed it and the date, and append its
+   `{run-log}` row.
+5. **None found, or the approver cannot open it now:** write `{design}` with
+   `{"name": "", "fallback": true}`, add a `{gap}` line ("sin sistema de diseño de la
+   organización: el tablero usa el tema neutro"), and say that the board will use a neutral theme
+   until it is registered.
 
 ## Phase 3: the method inside the folder
 
@@ -340,7 +395,12 @@ updated, when the audit report says a copy is behind the installed skill, or whe
 asks. It runs in the approver's session (only the approver edits `{method}`). For each of the
 four files, compare the copy (without its first line) with the source. When they differ, rename
 the old copy to `<skill>-<old version>.md` (it is never deleted), create the new one as above,
-and add a dated line in the `{history}` of `{sources}` with both versions. Say in one sentence
+and add a dated line in the `{history}` of `{sources}` with both versions. Then bring the directory
+up to the current contract, each step only when it is missing: the last three headers of
+`{tab-state}` (`Quién`, `Superficie`, `Cambio`, or their English names) with one `update_values` on
+that header row; the vocabulary block replaced by the one of the current root template of its
+language, as in "Moving a 1.x directory", step 4; the Windows name of the zone in `{company}`; and
+`{design}`, offered once ("registra el sistema de diseño"). Say in one sentence
 which routines now follow which version. Then append the `{tab-usage}` row (see "The usage
 row").
 
@@ -546,7 +606,7 @@ fails: `Fecha y hora` now with the directory's offset, `Qué` `{usage-setup}` (t
 role change, a method refresh), `Quién` the person in the session, `Superficie` `{surface-code}`, `Resultado`
 `{result-good}`, `Conteos` short `clave=valor` pairs in the directory's language saying what the
 setup did (`instalacion=1 fichas=8 certificaciones=11 huecos=3`, `cambio-de-rol=1`,
-`metodo=2.0.0`), `Versión del método` `directorio-freelancers-setup 2.0.0`. A step that failed
+`metodo=2.1.0`), `Versión del método` `directorio-freelancers-setup 2.1.0`. A step that failed
 appends `{usage-failure}` with `{result-failed}` and the step in `Conteos` before stopping. The
 row never carries a freelancer's data. Before `{data-sheet}` exists there is nowhere to write it:
 an installation that fails before Phase 2b says so in the chat only.
@@ -629,8 +689,9 @@ deleted:
 
 ## Error handling
 
-- **Drive not mounted locally:** the connectors still reach the folder; say that working in
-  Claude Code needs Drive for desktop and continue.
+- **Drive not mounted locally:** nothing is missing; the connectors reach the folder, on the
+  computer and in the cloud.
+- **The agent's copy inside a synced folder:** Phase 0; move it before going on.
 - **A required connector not authorized:** go back to Phase 1, step 6. Without Sheets or Docs
   the directory can read but not record; say so and ask for the missing click before going on.
 - **Notion declined or not answering:** nothing breaks; the morning list says "Notion no se leyó
@@ -665,6 +726,8 @@ from its own account, twice, and read what it left in the sheet.
   per freelancer the team named, with its row in `{tab-freelancers}` and its certifications in
   `{tab-certifications}`; every limit a constraint, every reliability line a dated fact, every
   certification dated or `{tier-undated}`.
+- `{design}` holds the organization's default design system, read from its source and confirmed
+  by the approver, or `"fallback": true` with its `{gap}` line; never another brand.
 - `{rules}`, `{certifications}`, `{message-templates}` and `{sources}` filled from the
   interview (the full Drive path, the routines, Notion or "none", the calendar), every gap
   marked, not guessed.

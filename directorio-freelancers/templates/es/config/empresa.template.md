@@ -26,8 +26,8 @@ sepa queda como hueco en `memoria`, no se inventa.>
 
 ## Zona horaria
 
-<zona IANA> Las horas de las solicitudes y de los reportes van
-en esta zona.
+<zona IANA> (en Windows: <nombre de la zona en Windows>). Las horas de las solicitudes y de los
+reportes van en esta zona.
 
 ## Historial
 

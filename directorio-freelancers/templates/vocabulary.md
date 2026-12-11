@@ -52,6 +52,7 @@ their column as the block above, and every template uses the names of its own co
 | `certifications` | `_config/certificaciones.md` | `_config/certifications.md` | the certifications the organization recognizes and the notice tiers |
 | `message-templates` | `_config/plantillas-de-mensaje.md` | `_config/message-templates.md` | tone per channel and language, what a message always carries |
 | `sources` | `_config/fuentes.md` | `_config/sources.md` | the two routines (account, time, literal prompt), calendar and Notion read, Drive permissions per role, the board links |
+| `design` | `_config/diseno.md` | `_config/design.md` | the organization's design system: where it came from and its tokens (colours, fonts, radius, logo), read by every artifact the directory publishes; a neutral theme when the organization has none |
 | `method` | `_metodo/` | `_method/` | copies of the SKILL.md files the routines follow, written by the setup; a cloud routine cannot load plugins |
 | `method-storage` | `_metodo/almacenamiento.md` | `_method/storage.md` | the copy of `templates/storage.md` the routines read; the skill copies are `{method}<skill>.md` |
 | `data-sheet` | `directorio-datos` | `directory-data` | the Google Sheet at the root that holds every tab below |
@@ -63,7 +64,7 @@ their column as the block above, and every template uses the names of its own co
 | `tab-candidates` | `directorio-datos#candidatos` | `directory-data#candidates` | one row per candidate per shoot, with the why and the decision |
 | `tab-proposals` | `directorio-datos#propuestas` | `directory-data#proposals` | what waits for the approver: additions, do-not-call, role changes |
 | `tab-usage` | `directorio-datos#uso` | `directory-data#usage` | one row per run, request, card change and question |
-| `tab-state` | `directorio-datos#estado` | `directory-data#state` | one row per routine run; the watermark is the last row whose result is good |
+| `tab-state` | `directorio-datos#estado` | `directory-data#state` | one row per weekly run (the watermark is the last row whose result is good), per change of the change log and per take or release of the editing session |
 | `freelancers` | `freelancers/` | `freelancers/` | one card per person (a Doc in native mode, a `.md` file in markdown mode) |
 | `supports` | `freelancers/soportes/` | `freelancers/documents/` | photos or PDFs of certificates, when they exist |
 | `requests` | `solicitudes/` | `requests/` | one file per shoot |
@@ -124,7 +125,12 @@ their column as the block above, and every template uses the names of its own co
 | `usage-setup` | `instalación` | `setup` | the installation, a role change or a method refresh |
 | `usage-board` | `tablero` | `board` | a board published or republished |
 | `usage-failure` | `falla` | `failure` | a run or a step that failed, with what failed |
-| `result-good` | `bien` | `ok` | `Resultado` of a usage or state row |
+| `run-weekly` | `revisión semanal` | `weekly run` | `Corrida` of a `{tab-state}` row the sweep writes; the only kind that carries a `Resultado` |
+| `run-log` | `bitácora` | `change log` | `Corrida` of a `{tab-state}` row: one change a session made to the directory |
+| `run-session` | `sesión` | `session` | `Corrida` of a `{tab-state}` row: a session takes or releases the editing session |
+| `session-take` | `toma` | `takes` | start of `Cambio` in a `{run-session}` row that takes the editing session, followed by ` · <equipo>` |
+| `session-release` | `libera` | `releases` | `Cambio` of a `{run-session}` row that releases the editing session |
+| `result-good` | `bien` | `ok` | `Resultado` of a usage row or of a `{run-weekly}` state row |
 | `result-no-change` | `sin cambios` | `no change` | `Resultado`: the run found its output already written today and wrote nothing else |
 | `result-failed` | `falla` | `failed` | `Resultado`: the run did not finish; the row says what failed |
 | `surface-code` | `Claude Code` | `Claude Code` | `Superficie` of a usage row |

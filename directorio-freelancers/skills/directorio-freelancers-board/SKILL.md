@@ -1,7 +1,7 @@
 ---
 name: directorio-freelancers-board
 description: >-
-  v1.0.0 · Publish the productions board of a freelancer directory (directorio-freelancers): a
+  v1.1.0 · Publish the productions board of a freelancer directory (directorio-freelancers): a
   Claude artifact, like a Trello board, that reads the directory's data sheet live with the
   viewer's Google Sheets connector. One column per stage of a shoot; each card shows date,
   project, role, the Notion proposal link and the candidates with the why and a certification
@@ -10,14 +10,16 @@ description: >-
   week, who uses the directory and from where, failures, shoots created and closed, what waits for
   a person, days since the last good run. The page writes only the decision cells; the next run
   applies them. In the demo it shows the fictional demo company's data and decisions change only the
-  page. Triggers: "muéstrame el tablero", "publica el tablero", "dónde apruebo a los candidatos",
+  page. It wears the organization's own design system (colours, fonts, logo) from the directory's
+  design file, never the brand of whoever built the agent, with a neutral theme when there is none.
+  Triggers: "muéstrame el tablero", "publica el tablero", "dónde apruebo a los candidatos",
   "cómo va el directorio", "show me the board", "publish the board", "where do I approve the
-  candidates", "how is the directory doing". [v1.0.0]
+  candidates", "how is the directory doing". [v1.1.0]
 ---
 
 # directorio-freelancers-board
 
-## Version 1.0.0
+## Version 1.1.0
 
 A directory that works quietly is a directory nobody can point to. The coordinator sees a list
 in the morning and a request now and then, but not that the sweep ran eight Mondays in a row, that
@@ -43,7 +45,7 @@ Google Sheets connector (`get_values`), on opening and every five minutes while 
 | `{tab-freelancers}` | each candidate's card link and status (a paused or do-not-call person is marked) |
 | `{tab-proposals}` | the proposals: `{proposal-pending}` first, then the decided ones |
 | `{tab-usage}` | the usage panel |
-| `{tab-state}` | days since the last good weekly run |
+| `{tab-state}` | days since the last good weekly run (only `{run-weekly}` rows; the change log and session rows are left out of the panel) |
 
 It writes, with `update_values`, **only these cells**, the ones the storage contract gives the board:
 
@@ -110,8 +112,14 @@ content. Its shape, exactly (the page reads these keys and no others):
             "resultGood": "", "resultNoChange": "", "resultFailed": "",
             "usageQuestion": "", "usageSweep": "", "usageAudit": "", "usageBrief": "",
             "usageRequestOpen": "", "usageRequestUpdate": "", "usageRequestClose": "",
-            "usageCard": "", "usageSetup": "", "usageBoard": "", "usageFailure": ""},
- "links": {"brief": "<optional>", "board": "<optional>"}}
+            "usageCard": "", "usageSetup": "", "usageBoard": "", "usageFailure": "",
+            "runWeekly": "", "runLog": "", "runSession": ""},
+ "links": {"brief": "<optional>", "board": "<optional>"},
+ "design": {"name": "", "source": "", "fallback": false,
+            "colors": {"page": "", "raised": "", "ink": "", "ink2": "", "ink3": "", "line": "",
+                       "accent": "", "accentInk": ""},
+            "fonts": {"heading": "", "body": "", "mono": "", "css": ""},
+            "radius": "", "logo": ""}}
 ```
 
 How each value is filled:
@@ -128,13 +136,44 @@ How each value is filled:
   `{decision-discarded}`, `proposalPending` is `{proposal-pending}`, `resultNoChange` is
   `{result-no-change}`, `usageRequestOpen` is `{usage-request-open}`, `usageRequestUpdate` is
   `{usage-request-update}`, `usageSetup` is `{usage-setup}`, `usageBoard` is `{usage-board}`, and so
-  on for all twenty-seven).
+  on for all thirty, `runWeekly` being `{run-weekly}`, `runLog` `{run-log}` and `runSession`
+  `{run-session}`).
 - `links.brief`: the Drive link of the `{outputs}` folder, where each morning list is a file named
   by its date. The page shows it as the morning list of the day and says, from `{tab-usage}`,
   whether today's `{usage-brief}` row exists and at what time. Leave it empty in the demo.
+- `design`: the tokens block of `{design}`, copied as it is (next section). Without `{design}`, or
+  when it says `"fallback": true`, write `{"fallback": true}`.
 - `links.board`: optional. The board's own url, written after the first publish so a later
   republish finds it with the configuration. The page does not need it, and a configuration
   without it is valid.
+
+## The organization's design system
+
+Everything this directory publishes wears the design system of the organization where it is
+installed: its default design system, the one the organization marked as default in its Claude
+account or described in its DESIGN.md, registered by `directorio-freelancers-setup` in `{design}`.
+Never the brand of Molt, of Orbital or of whoever built or installed the agent, unless the
+organization is that one. When the directory has no design system, the page uses its neutral
+theme, and you say so in one line when you give the link ("el tablero salió con el tema neutro
+porque el directorio no tiene registrado el sistema de diseño de la organización; se registra con
+'registra el sistema de diseño'").
+
+1. Read `{design}` (as the storage contract says for a Markdown file) and take the first fenced
+   `json` block. Check it before copying it into `{board}`: colours are `#rrggbb`; `fonts.css` is
+   empty or a `https://fonts.googleapis.com/` stylesheet; `logo` is empty, a
+   `data:image/...;base64,` URI or an `https://` address. A value that fails is left out, and you
+   say which.
+2. Never fill a token yourself: not from memory, not from the organization's website, not from
+   another directory or another client. A token the file does not give is left out, and the page
+   keeps its neutral value for it.
+3. The page applies the tokens itself and keeps WCAG AA: a text colour (`ink`, `ink2`, `ink3`)
+   that does not reach 4.5:1 against `page`, or an `accent` under 3:1, keeps the neutral tone, and
+   the footer says which one. The primary buttons take `accent` with `accentInk` only when that
+   pair reaches 4.5:1. Status colours (approved, waiting, failed) stay the page's own, because they
+   carry meaning, not brand.
+4. When you check the published page (step 7 below), look at the header and the footer: the
+   organization's logo or name, its fonts and its accent, and the footer line naming the design
+   system (or the neutral theme).
 
 ## Publishing the live board
 
@@ -146,7 +185,8 @@ How each value is filled:
 3. **Open the sheet once before publishing.** `get_values` on each of the seven tabs, by the names
    the block gives. Compare each header row with the storage contract. A tab that is missing or
    whose header differs stops the publish: say which one and that `directorio-freelancers-setup`
-   creates the sheet. A tab with only its header is fine and is said ("no proposals yet"), so an
+   creates the sheet. One exception: a `{tab-state}` with only its first seven headers is a sheet
+   created before 2.1.0; publish, and say that "actualiza el método" adds the last three columns. A tab with only its header is fine and is said ("no proposals yet"), so an
    empty column is never read as "the directory did nothing".
 4. Write `{board}` with the shape above. It is written only from Claude Code with the folder open,
    never by a routine; a republish rewrites it, and when the spreadsheet id or the board's url
@@ -194,7 +234,9 @@ the block names must exist as `{data-folder}<tab>.csv` with the contract's heade
 one stops the publish exactly as in live mode, because the same names go into `{board}`. Then
 write `{board}` in the demo folder with `"mode":
 "demo"`, `"today"` the block's `demo-today`, `"spreadsheetId": ""`, `links.brief` empty, the tabs
-and states of the demo's block, and the directory's name. Publish the page with `files`
+and states of the demo's block, the directory's name, and `design` from the demo's own `{design}`
+(the fictional company's design system, so the demo shows how the page wears an organization's
+brand). Publish the page with `files`
 `{"tablero-config.json": "<path of {board}>", "tablero-demo.json":
 "<plugin>/tablero/tablero-demo.<lang>.json"}` and `capabilities` `{}`, title "DEMO · Tablero de
 producciones" / "DEMO · Productions board". The page labels itself DEMO, shows the fictional
@@ -207,7 +249,7 @@ directory looks after some weeks of use, not the result of this session.
 One `{tab-usage}` row per publish (in the demo, in `{data-folder}`'s usage file), at the end:
 `Fecha y hora`, `Qué` `{usage-board}`, `Quién` the person, `Superficie` `{surface-code}`, `Resultado` `{result-good}`,
 `Conteos` such as `tablero=publicado modo=vivo producciones=6 candidatos=9 propuestas=1` or
-`tablero=publicado modo=demo`, and `Versión del método` `directorio-freelancers-board 1.0.0`. Giving
+`tablero=publicado modo=demo`, and `Versión del método` `directorio-freelancers-board 1.1.0`. Giving
 someone who is not the approver the existing link of `{sources}` is a `{usage-question}` row with
 `{result-good}` and empty `Conteos`. A publish that stopped (not the approver and no link yet, a markdown directory asked for live, a missing tab, no
 Artifact tool) writes instead one `{usage-failure}` row with `{result-failed}` and

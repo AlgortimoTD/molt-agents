@@ -26,7 +26,8 @@ not known stays as a gap in `memory`; it is not invented.>
 
 ## Time zone
 
-<IANA zone> The times in requests and reports use this zone.
+<IANA zone> (on Windows: <Windows name of the zone>). The times in requests and reports use this
+zone.
 
 ## History
 

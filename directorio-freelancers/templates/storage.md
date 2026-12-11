@@ -48,7 +48,7 @@ row then.
 | a candidate of a shoot and the decision | a row of `{tab-candidates}` | `{data-folder}candidatos.csv` / `candidates.csv` |
 | what waits for the approver | a row of `{tab-proposals}` | `{data-folder}propuestas.csv` / `proposals.csv` |
 | one use of the directory | a row of `{tab-usage}` | `{data-folder}uso.csv` / `usage.csv` |
-| one routine run, the watermark | a row of `{tab-state}` | `{data-folder}estado.csv` / `state.csv` |
+| one weekly run (the watermark), one change of the change log, one take or release of the editing session | a row of `{tab-state}` | `{data-folder}estado.csv` / `state.csv` |
 | a card (specialties, limits, reliability, shoots, notes, history) | a Google Doc in `{freelancers}` | `{freelancers}<persona>.md` |
 | a request (requirements, shortlist, excluded, messages, answers, invite, closure) | a Google Doc in `{requests}` | `{requests}AAAA-MM-DD-<produccion>.md` |
 | loose agreements and gaps, one dated line each | the Google Doc `{memory}` at the root, created by the setup from `templates/<lang>/memoria.template.md` | `{memory}` as a `.md` file (`memoria.md` / `memory.md`) |
@@ -90,25 +90,47 @@ data row. A new sheet is born `en_US` and `Etc/GMT`. The tabs, in this order, wi
 | candidates | `Producción \| Persona \| Orden \| Por qué \| Alerta \| Decisión \| Respuesta \| Hora \| Decidido por` | `Production \| Person \| Order \| Why \| Alert \| Decision \| Answer \| Time \| Decided by` |
 | proposals | `Fecha \| Tipo \| Persona \| Propuesto por \| Razón \| Estado \| Decidido por \| Decisión` | `Date \| Type \| Person \| Proposed by \| Reason \| State \| Decided by \| Decision` |
 | usage | `Fecha y hora \| Qué \| Quién \| Superficie \| Resultado \| Conteos \| Versión del método` | `Date and time \| What \| Who \| Surface \| Result \| Counts \| Method version` |
-| state | `Corrida \| Fecha y hora \| Reporte \| Fichas \| Certificaciones \| Resultado \| Versión del método` | `Run \| Date and time \| Report \| Cards \| Certifications \| Result \| Method version` |
+| state | `Corrida \| Fecha y hora \| Reporte \| Fichas \| Certificaciones \| Resultado \| Versión del método \| Quién \| Superficie \| Cambio` | `Run \| Date and time \| Report \| Cards \| Certifications \| Result \| Method version \| Who \| Surface \| Change` |
 
 The tab names are the part after `#` of each `tab-*` key. The skills name a column by its Spanish
 header (`Decisión`); in an English directory it is the English header in the same position of the
 table above (`Decision`). Readers find a column by its header, never by its position alone.
 
 **Cell values.** Dates are `AAAA-MM-DD` (`YYYY-MM-DD`); date-times are ISO 8601 with the offset of
-the directory's time zone, and always come from the clock at the moment of writing (in a shell,
-`TZ=<zona IANA> date +%Y-%m-%dT%H:%M:%S%:z`), never estimated or copied from another row: the board
-counts runs and days since the last good run from them. `Vence` is a date or `{tier-undated}`, never a guess. `Soporte` is the
+the directory's time zone, and always come from the clock at the moment of writing ("Reading the
+clock", below), never estimated or copied from another row: the board counts runs and days since
+the last good run from them. `Vence` is a date or `{tier-undated}`, never a guess. `Soporte` is the
 file name inside `{supports}` or `{tier-unsupported}`. `Ficha`, `Solicitud` and `Reporte` hold the
 link (native) or the relative path (markdown). `Id` of a production is the request's name without
-the folder (`2026-10-07-vigas-puente-norte`). `Corrida` of a `{tab-state}` row is always `revisión semanal` (`weekly run`): only the sweep writes
-state rows; the morning list's freshness comes from its `{usage-brief}` rows. `Conteos` is short `clave=valor` pairs separated by
+the folder (`2026-10-07-vigas-puente-norte`). `Corrida` of a `{tab-state}` row is one of three values: `{run-weekly}` (only the sweep writes
+it), `{run-log}` or `{run-session}` (any session that changes the directory, "The change log and
+the editing session" below); the morning list writes none, its freshness comes from its
+`{usage-brief}` rows. `Conteos` is short `clave=valor` pairs separated by
 spaces (`fichas=8 certificaciones=11 vencidas=1`). `Versión del método` is the skill and version
 that wrote the row (`certification-expiry-tracker 2.0.0`). `Decidido por` is `<nombre> · AAAA-MM-DD`
 (`<name> · YYYY-MM-DD`); readers match the name on the part before ` · `, and a decision counts
 only when that name holds the role that decides it in `{company}` (coordination for candidates, the
 approver for proposals). A discarded proposal carries its reason in `Decisión`.
+
+**Reading the clock.** Take the time from a command, never from memory:
+
+| Where | Command (Bogotá as the example: put the directory's zone) |
+|---|---|
+| macOS, Linux, a routine in the cloud | `TZ=America/Bogota date +%Y-%m-%dT%H:%M:%S%:z` |
+| Windows (Git Bash has no time zone data: the command above prints the UTC time with `+00:00`) | `powershell.exe -NoProfile -Command '[TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow,[TimeZoneInfo]::FindSystemTimeZoneById("SA Pacific Standard Time")).ToString("yyyy-MM-ddTHH:mm:sszzz")'` |
+
+With Node installed, on any system:
+
+```
+node -e 'const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZoneName:"longOffset"}).formatToParts(new Date()).map(x=>[x.type,x.value]));console.log(p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute+":"+p.second+(p.timeZoneName.replace("GMT","")||"+00:00"))'
+```
+
+The PowerShell line needs the Windows name of the zone, which `{company}` keeps next to the IANA
+zone (`SA Pacific Standard Time` for America/Bogota, `Central Standard Time` for America/Chicago,
+`Central Standard Time (Mexico)` for America/Mexico_City, `Romance Standard Time` for
+Europe/Madrid). A result with `+00:00` for a zone that is not UTC is wrong: never write it, use the
+PowerShell line or the Node command. (Tested on Windows on 2026-12-11: the `TZ` line printed `+00:00`, the
+PowerShell and Node lines printed `-05:00` for Bogotá.)
 
 **Rows are never deleted.** A correction is a new row. Only these cells of an existing row may
 change, and only by the owner named:
@@ -120,7 +142,7 @@ change, and only by the owner named:
 | productions | `Etapa`, `Responsable`, `Propuesta (Notion)`, `Actualizada` | `availability-request-drafter`, the morning list (only to move a stage the board decided, see below) |
 | candidates | `Decisión` and `Decidido por` (the board, or the coordinator in the chat); `Respuesta` and `Hora` | the board page; `availability-request-drafter` |
 | proposals | `Estado`, `Decidido por`, `Decisión` | the approver, in the chat or on the board |
-| usage, state | none: append only | every skill |
+| usage, state | none: append only | every skill; `{tab-state}` also every session that changes the directory |
 
 **Reading a tab.** `get_values` drops the empty cells at the end of a row, so rows come back with
 different lengths (`["…","propuesto"]` for a nine-column row): pad every row with empty cells to
@@ -151,6 +173,47 @@ row per use, at the end of what it does, including when it fails:
 `{surface-web}` in the claude.ai project. A claude.ai project that cannot write to Sheets leaves no
 row: say so in the guide, do not pretend. The row never carries a freelancer's limit, a message or
 a client's content: only what was done, by whom and how many.
+
+## The change log and the editing session
+
+The change log and the editing session live in `{tab-state}`, not in local files, because a
+session in the cloud starts from a fresh copy of the agent and loses whatever it wrote on its own
+disk; the sheet is the one place every session and every routine reads. Three kinds of row share
+the tab, told apart by `Corrida`:
+
+| `Corrida` | Written by | Cells it fills |
+|---|---|---|
+| `{run-weekly}` | the sweep (`certification-expiry-tracker`), by the routine or by hand | `Fecha y hora`, `Reporte`, `Fichas`, `Certificaciones`, `Resultado`, `Versión del método`, `Quién`, `Superficie` |
+| `{run-log}` | any session that changed the directory, one row per change | `Fecha y hora`, `Reporte` (the link or path of what changed: a card, a request, a tab, a `_config/` file), `Versión del método`, `Quién`, `Superficie`, `Cambio` |
+| `{run-session}` | any session that is about to change the directory, and the same session when it ends | `Fecha y hora`, `Quién`, `Superficie`, `Cambio` (`{session-take} · <equipo>` or `{session-release}`) |
+
+Only `{run-weekly}` rows carry a `Resultado`; `{run-log}` and `{run-session}` rows leave it
+empty, so every reader that looks for the last row with `{result-good}` (the watermark, the board,
+the audit) finds only weekly runs. `Cambio` says what was done in a few words, never a freelancer's
+limit, a message or a client's content (`ficha de Bel Casas: confiabilidad`, `reglas: nuevo tipo de
+trabajo`).
+
+**The session, step by step** (a session in Claude Code, on the computer or in the cloud; a
+routine never takes it, and a session that only answers questions does not either):
+
+1. Before the first change, read the last 20 rows of `{tab-state}`. The editing session is the last
+   `{run-session}` row: it is held when its `Cambio` starts with `{session-take}`, it is someone
+   else's, and its `Fecha y hora` is less than 2 hours old.
+2. Held: say who holds it, since when and from which computer, and wait until they release it or
+   the person says they agreed to go ahead. Never write over a held session in silence.
+3. Free: append the take row (`{session-take} · <equipo>`, where `<equipo>` is a short name of
+   the computer, or `nube` / `cloud`). Read the tab again: if another take row landed in between,
+   the earlier one wins, and the later one appends a release and steps back.
+4. After each change, append one `{run-log}` row.
+5. At the end, append the `{session-release}` row. A take older than 2 hours with no release is
+   stale: before taking over, ask whether that person is still working.
+
+This is coordination, not a lock: two people can still write at the same time, and the rows show it.
+In markdown mode (the demo) the same rows go to `{data-folder}estado.csv` / `state.csv`.
+
+**A sheet created before 2.1.0** has seven columns in `{tab-state}`. `directorio-freelancers-setup`
+("actualiza el método") adds the last three headers; until then, a session writes no log or session
+row and says so once.
 
 ## The order of a run
 
@@ -198,15 +261,26 @@ the text:
 
 1. Read the Doc's structure (`read_doc`) right before writing.
 2. Find the section's heading paragraph by its text (the heading the vocabulary block gives,
-   without the `#` marks) among the paragraphs with a heading style.
-3. The insertion point is the `startIndex` of the next heading paragraph; for the last section of
-   the Doc (`{history}`), the end of the body (`insertText` with `endOfSegmentLocation`).
-4. Insert the lines there, each ending with a line break (at the end of the body: a line break
-   first, then the line), so they become the last lines of the section.
-5. Set the inserted paragraphs to normal text (`updateParagraphStyle`, `namedStyleType`
-   `NORMAL_TEXT`, over the inserted range, read from the structure again or from the insertion
-   point plus the inserted length): a paragraph inserted before a heading inherits the heading's
-   style otherwise.
+   without the `#` marks) among the paragraphs with a heading style, and the section's last
+   paragraph (the one right before the next heading, or the end of the body).
+3. **The section ends with a list item** (a fact, a shoot, an answer, a closure line): add the
+   line to that list without positions. Take the full text of that last item and, with
+   `replaceAllText`, replace it by the same text, a line break and the new line (`<last item>` by
+   `<last item>\n<new line>`, without `- `). The new paragraph is born inside the same list, with
+   the same bullet (tested live on 2026-12-11). Use it only when that text appears once in the whole Doc (the replace reports
+   how many it changed: more than one means it was not unique; put the old text back the same way
+   and use step 5). When the section is the last one of the Doc, `insertText` with
+   `endOfSegmentLocation` and the text `\n<new line>` does the same.
+4. **The section is empty or ends with plain text**: insert the line at the `startIndex` of the
+   next heading paragraph, ending with a line break, then set it to normal text
+   (`updateParagraphStyle`, `namedStyleType` `NORMAL_TEXT`): a paragraph inserted before a heading
+   inherits the heading's style otherwise. For the last section, `insertText` with
+   `endOfSegmentLocation` (a line break first, then the line).
+5. **Never insert a list line at the `startIndex` of the next heading**: the new paragraph is born
+   outside the list, and turning it back into a list (`createParagraphBullets`) gives it another
+   bullet glyph than the lines above (tested live on 2026-12-11: `●` under lines with `-`). When
+   step 3 cannot be used, insert `\n<new line>` at the `endIndex` minus 1 of the last item's
+   paragraph, read from the structure of step 1: it is the same split as step 3.
 
 Sections that grow (`{request-answers}`, `{request-closure}`, `{card-reliability}`, `{card-shoots}`,
 `{history}`, every line of `{memory}`) are **lists of lines, never tables**: a table row needs
@@ -215,10 +289,11 @@ header's bold. A table is fine for what is written once at creation (a request's
 `{request-requirements}`, `{request-shortlist}` and `{request-excluded}`).
 
 **Appending a line to a Doc** (a `{memory}` line, a `{history}` entry): `insertText` with
-`endOfSegmentLocation` and the text `\n` followed by the line, then set that new last paragraph to
-normal text as in step 5. When the line before it is a list item (every line of `{memory}` is),
-the new paragraph continues that list, so the inserted text carries no leading `- ` (tested live
-on 2026-11-17: the line reads back as one more list item of `{memory}`). In markdown mode the same
+`endOfSegmentLocation` and the text `\n` followed by the line. When the line before it is a list
+item (every line of `{memory}` is), the new paragraph continues that list, so the inserted text
+carries no leading `- ` and needs no style change (tested live on 2026-11-17 and again on
+2026-12-11: the line reads back as one more list item of `{memory}`). When the line before it is
+plain text, set the new last paragraph to normal text as in step 4. In markdown mode the same
 line is appended at the end of the `.md` file, with its `- `.
 
 ## The routines

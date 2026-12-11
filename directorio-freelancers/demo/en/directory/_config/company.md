@@ -31,7 +31,7 @@ operator (Greta Molano). Six answer on WhatsApp and two on Messenger; two write 
 
 ## Time zone
 
-America/Chicago. The times in requests and reports use this zone.
+America/Chicago (on Windows: Central Standard Time). The times in requests and reports use this zone.
 
 ## History
 

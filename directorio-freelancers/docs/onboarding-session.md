@@ -7,7 +7,7 @@ A two-hour hands-on session for a team that will install the **directorio-freela
 Each item is the attendee's own click; Claude cannot do it for them:
 
 1. A Claude account with **Claude Code** access, signed in on the **Claude desktop app** (the Code tab visible next to Chat). Nobody opens a terminal at any point.
-2. **Google account + Google Drive for Desktop** installed and syncing (the drive letter or `~/Google Drive` visible). Ideally a Google plan with **shared drives**: the directory lives in one so `_metodo/` can be limited to the approver and `_config/` to the approver and coordination. Without shared drives the setup still installs, in "My Drive", and writes the consequence down.
+2. **A Google account** with the Google Drive, Sheets and Docs connectors in Claude. Google Drive for Desktop is optional: the agent reaches the directory through the connectors, and its own copy never goes inside a synced folder. Ideally a Google plan with **shared drives**: the directory lives in one so `_metodo/` can be limited to the approver and `_config/` to the approver and coordination. Without shared drives the setup still installs, in "My Drive", and writes the consequence down.
 3. **A browser Claude can drive**: Claude in Chrome, or the Claude app's own browser. The setup applies every role's Drive permissions with it and stops without one.
 4. Optional: a **Notion** account with a proposals database, only for whoever wants to see the Notion cross-check of the morning list on a real installation (the demo uses a fictional export instead).
 5. Nothing else. The directory has no local dependencies. The repository `AlgortimoTD/molt-agents` is public, so no GitHub account either.

@@ -1,4 +1,4 @@
-"""Builds the board page: embeds the Orbital theme into the source and writes tablero/tablero.html.
+"""Builds the board page: embeds the neutral theme (src/theme.css) into the source and writes tablero/tablero.html.
 
 Usage, from anywhere:
     python tablero/src/build_tablero.py [source.html] [theme.css] [output.html]

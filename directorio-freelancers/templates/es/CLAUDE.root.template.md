@@ -73,6 +73,7 @@ y no cambia.
 | `_config/reglas-de-asignacion.md` | Tipos de trabajo; principales y preferido por tipo; modo de solicitud y ventana; certificación que exige cada tipo; qué hacer si nadie responde. |
 | `_config/certificaciones.md` | Las certificaciones que <Organización> reconoce, su vigencia típica y los tramos de aviso. |
 | `_config/plantillas-de-mensaje.md` | Tono por canal e idioma y qué lleva siempre un mensaje. |
+| `_config/diseno.md` | El sistema de diseño de la organización: de dónde salió y sus colores, letras y logo. Todo lo que el directorio publica (el tablero) lo usa; sin él, un tema neutro. |
 | `_config/fuentes.md` | Dónde está todo (la ruta de esta carpeta en Drive, la hoja, el método, la zona), las dos rutinas con su cuenta, su hora y su prompt literal, la base de propuestas de Notion y el calendario (solo lectura), los permisos de Drive por rol y el link del tablero. |
 | `_metodo/` | Copias de las skills que siguen las rutinas y `almacenamiento.md`, cada una con su versión en la primera línea. Las escribe la instalación y se renuevan con "actualiza el método"; no se editan a mano. |
 | `directorio-datos` | La hoja de cálculo de Google con todo lo que cambia, en siete pestañas (abajo). |
@@ -94,7 +95,7 @@ Las pestañas de `directorio-datos`:
 | `candidatos` | candidato de una producción: orden, por qué, alerta, decisión y respuesta |
 | `propuestas` | lo que espera a quien aprueba altas y bajas: altas, "no volver a llamar", cambios de rol |
 | `uso` | cada uso del directorio: consultas, corridas, solicitudes, fichas, tablero y fallas |
-| `estado` | cada corrida de la revisión semanal; la marca de agua es la última fila buena |
+| `estado` | cada corrida de la revisión semanal (la marca de agua es la última fila buena), la bitácora de cambios y la sesión de edición |
 
 Ningún reporte se reescribe y ninguna fila se borra. El pool completo se mira en la hoja o en el
 tablero.
@@ -181,6 +182,7 @@ rules: _config/reglas-de-asignacion.md
 certifications: _config/certificaciones.md
 message-templates: _config/plantillas-de-mensaje.md
 sources: _config/fuentes.md
+design: _config/diseno.md
 method: _metodo/
 method-storage: _metodo/almacenamiento.md
 data-sheet: directorio-datos
@@ -253,6 +255,11 @@ usage-card: ficha
 usage-setup: instalación
 usage-board: tablero
 usage-failure: falla
+run-weekly: revisión semanal
+run-log: bitácora
+run-session: sesión
+session-take: toma
+session-release: libera
 result-good: bien
 result-no-change: sin cambios
 result-failed: falla

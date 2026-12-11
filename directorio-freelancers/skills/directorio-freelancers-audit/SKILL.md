@@ -1,7 +1,7 @@
 ---
 name: directorio-freelancers-audit
 description: >-
-  v2.0.0 · Weekly audit of a production team's freelancer directory (directorio-freelancers) and
+  v2.1.0 · Weekly audit of a production team's freelancer directory (directorio-freelancers) and
   of the agent itself, run by the weekly routine right after the certification sweep, from the
   directory's method folder with no plugin loaded, or on demand in a session. Chases every
   proposal waiting for the approver until it closes, with its age; shoots stuck past their date;
@@ -13,12 +13,12 @@ description: >-
   day, opening with what each role has to do, and one usage row. Never edits a card or a row: it
   proposes. Triggers: "organiza la carpeta del directorio", "revisa el directorio", "corre la
   auditoría del directorio", "qué está pendiente en el directorio", "audit the freelancer
-  directory", "tidy up the directory". [v2.0.0]
+  directory", "tidy up the directory". [v2.1.0]
 ---
 
 # directorio-freelancers-audit
 
-## Version 2.0.0
+## Version 2.1.0
 
 A directory drifts. A proposal waits for the approver and nobody remembers it, a shoot happens
 and its row stays in "confirmed", the coordinator approves a candidate on the board and the
@@ -127,11 +127,15 @@ stopping.
    `method-storage`, `data-sheet`, `data-folder`, the seven `tab-*` keys, `expiry-report`,
    `daily-brief`, `audit-report`, `board`, `for-each-role`, `cert-current`, `cert-replaced`, the
    seven `stage-*` keys, the three `decision-*` keys, the six `proposal-*` keys, the eleven
-   `usage-*` keys, the three `result-*` keys and the three `surface-*` keys. A missing or
+   `usage-*` keys, the three `result-*` keys, the three `surface-*` keys, the three `run-*` keys and
+   the two `session-*` keys. A missing or
    incomplete block, or a missing `write-mode`, is the first line of the report: every skill
    depends on it. A real directory (no `demo-today`) in `markdown` mode is a finding too: since
    2.0.0 a real directory is native, and a routine cannot rewrite a Markdown file. Then the data
-   sheet: each of the seven tabs exists with the header row of the storage contract. Then names
+   sheet: each of the seven tabs exists with the header row of the storage contract. A
+   `{tab-state}` with only the first seven headers is a sheet created before 2.1.0: it goes to the
+   approver's block with the line that adds the three columns ("actualiza el método"), not as a
+   broken tab, and until then the sessions write no change log or session row. Then names
    from another language: a folder, file, tab, heading, stage or tier named with the other column
    of the dictionary. Report each with its path; never rename anything yourself.
 2. **The demo is never the real directory.** A folder whose block has `demo-today` is the demo or
@@ -208,9 +212,14 @@ stopping.
    Each goes to the coordinator's block with the request link and the one line that closes it
    ("cierra la producción <Id>"). Never close it yourself: the closure needs what the team says
    about how each person delivered.
-9. **Approved candidates whose stage did not move, and expired wait windows.** A shoot in
-   `{stage-to-staff}` or `{stage-proposed}` with at least one `{tab-candidates}` row
-   `{decision-approved}`: how many are approved, the shoot's `Actualizada`, and whether a morning
+9. **Approved candidates whose stage did not move, and expired wait windows.** A candidate row
+   counts as approved only as the storage contract says: `Decisión` `{decision-approved}` and a
+   `Decidido por` whose name (the part before ` · `) holds `{role-coordinator}` in `{company}`. A row
+   with `{decision-approved}` and `Decidido por` empty is a decision cut in the middle, and one
+   decided by someone else waits for coordination: list them apart in the coordinator's block
+   ("aprobado sin quién decidió" / "aprobado por <nombre>, que no coordina"), never as approvals.
+   A shoot in `{stage-to-staff}` or `{stage-proposed}` with at least one approved candidate: how
+   many are approved, the shoot's `Actualizada`, and whether a morning
    list or a request run (a `{usage-brief}`, `{usage-request-open}`, `{usage-request-update}` or
    `{usage-request-close}` row) happened after that date. If one did, the move was due and did not
    happen, or not every slot is approved yet; the coordinator decides which. Never move a stage.
@@ -222,9 +231,14 @@ stopping.
    the person and the end, with the request link and the line that moves it on ("<persona> no
    contestó en la ventana"). A cell with no window phrase is not a finding. Never log an answer or
    write a window.
-10. **Requests and production rows match.** Every row of `{tab-productions}` has its request in
-    `{requests}` (the `Solicitud` link or path exists, its name is the row's `Id`) and every request
-    has its row. A request without a row is invisible to the board and the morning list.
+10. **Requests and production rows match.** Every row of `{tab-productions}` past
+    `{stage-to-staff}` has its request in `{requests}` (the `Solicitud` link or path exists, its
+    name is the row's `Id`) and every request has its row. A request without a row is invisible to
+    the board and the morning list. A row in `{stage-to-staff}` with `Solicitud` empty is a shoot
+    still waiting for its request, which is normal: it is a finding only when its `Fecha` is today
+    or within the next three days, as a reminder in the coordinator's block ("<Id> es en <n> días y
+    no tiene solicitud: pide la lista corta"). A `Solicitud` that is filled must open, in any
+    stage.
 11. **Cards and rows.** Every row of `{tab-freelancers}` has a `Ficha` that opens an existing card,
     and every card in `{freelancers}` has its row; no name has two rows. `Estado` is one of
     `{status-active}`, `{status-paused}`, `{status-do-not-call}`, and a paused or do-not-call
@@ -256,8 +270,8 @@ stopping.
     evidence now exists (the certification now has a dated `{cert-current}` row, its `Soporte`
     names a present file, the card field is filled) is **closed by a new dated line** citing the
     row or the card: in a session, append it to `{memory}` (native: the `{memory}` Doc, with
-    `insertText` at the end of the body and that paragraph set to normal text, as the storage
-    contract's "Appending a line to a Doc" says; markdown: a line at the end of the file); in a
+    `insertText` at the end of the body, as the storage contract's "Appending a line to a Doc"
+    says; markdown: a line at the end of the file); in a
     routine, which only creates, write the exact line in the report for the next session to
     append. Never delete or rewrite a gap line.
 16. **Placeholders still unfilled.** Any `<...>` left from the templates in `CLAUDE.md`,
@@ -280,6 +294,13 @@ stopping.
     pausa hasta <fecha>"). A pause with no end date is not a finding here (check 11 covers the
     dated reason). **Never change the status**: whether the person is back is the coordinator's
     call, and `production-pool-roster` writes it with its trail.
+22. **The design system and the editing session.** `{design}` exists and its tokens block is
+    valid JSON with a `name` and `colors`, or says `"fallback": true`. Missing, or a fallback, is a
+    line in the approver's block: everything the directory publishes uses a neutral theme until the
+    setup registers the organization's default design system ("registra el sistema de diseño").
+    Then the last `{run-session}` row of `{tab-state}`: a take with no release older than 2 hours is
+    a session left open; name who and since when, in the coordinator's block, so the next person
+    is not told to wait for nobody.
 
 ## The checks on the agent
 
@@ -334,7 +355,7 @@ stopping.
 In the directory's language, created once, never rewritten. A Markdown file:
 
 1. **Title** with the date (in the demo, `demo-today`) and a **header**: time and zone, the method
-   line (`Método: directorio-freelancers-audit 2.0.0`, or the version of the method copy's first
+   line (`Método: directorio-freelancers-audit 2.1.0`, or the version of the method copy's first
    line), how it ran (the weekly routine after the sweep, or on demand in a session), the tabs and
    folders read, and the demo line when auditing the demo.
 2. **`{for-each-role}`**, before anything else, one block per role with the names from `{company}`,
@@ -370,7 +391,7 @@ One `{tab-usage}` row per run, at the end, including a run that stops:
 | `Superficie` / `Surface` | `{surface-routine}`, `{surface-code}` or `{surface-web}` |
 | `Resultado` / `Result` | `{result-good}`, `{result-no-change}` or `{result-failed}` |
 | `Conteos` / `Counts` | short pairs in the directory's language, for example `hallazgos=5 propuestas=1 atascadas=1 fallas=0 huecos=2 migracion=0` |
-| `Versión del método` / `Method version` | `directorio-freelancers-audit 2.0.0`, or the version on the first line of the method copy |
+| `Versión del método` / `Method version` | `directorio-freelancers-audit 2.1.0`, or the version on the first line of the method copy |
 
 From the claude.ai project the audit does not run: it needs to read the whole folder and create a
 report. Say so in one line and point to Claude Code.

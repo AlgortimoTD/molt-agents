@@ -25,6 +25,7 @@ Template file names are the same under `es/` and `en/` (they are maintainer-side
 | `config/certificaciones.template.md` | `certifications` | interview: the certifications the organization recognizes, typical validity, who requires each, notice tiers |
 | `config/plantillas-de-mensaje.template.md` | `message-templates` | interview: tone per channel and language, what a message always carries |
 | `config/fuentes.template.md` | `sources` | interview: the folder's full Drive path, the data sheet link, the method version, the time zone, the two routines (account and time; the literal prompts are already there, only the path is filled), the Notion proposals database or "none", the calendar, the permissions per role; the board writes its link |
+| `config/diseno.template.md` | `design` | installation: the link of the organization's default design system in Claude (or its DESIGN.md) and the tokens read from it; `{"name": "", "fallback": true}` when it has none |
 | `ficha.template.md` | one Google Doc per freelancer under `freelancers` (its `card-data` section is one line pointing to the rows) | the interview and a pasted list first, then every request and shoot, then the coordinator |
 | `solicitud.template.md` | one Google Doc per shoot under `requests` (its stage lives in the `productions` row it names) | `availability-request-drafter` |
 | `memoria.template.md` | `memory`, a Google Doc created from this Markdown (each later line appended as `storage.md` says) | as is, plus the gap inventory at the end of the installation |
@@ -35,7 +36,7 @@ Template file names are the same under `es/` and `en/` (they are maintainer-side
 
 | Thing | Built from |
 |---|---|
-| `data-sheet` (Google Sheet with the seven `tab-*` tabs) | the tab order and the header row per language in `storage.md`; the rows come from the interview (one per person, one per certification) |
+| `data-sheet` (Google Sheet with the seven `tab-*` tabs) | the tab order and the header row per language in `storage.md`; the rows come from the interview (one per person, one per certification); `tab-state` also keeps the change log and the editing session |
 | `method` (`_metodo/` or `_method/`) | byte copies of the SKILL.md of `certification-expiry-tracker`, `directorio-freelancers-audit` and `production-daily-brief`, plus `storage.md` as `method-storage`, each with a first line `Método: <skill> <versión>` |
 | `guide` | the operating guide of the chosen language (`docs/es/como-operar-el-directorio.md` or `docs/en/how-to-operate-the-directory.md`) |
 

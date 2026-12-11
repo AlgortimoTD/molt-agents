@@ -1,7 +1,7 @@
 ---
 name: certification-expiry-tracker
 description: >-
-  v2.0.0 · Weekly sweep of the certifications in a production freelancer directory
+  v2.1.0 · Weekly sweep of the certifications in a production freelancer directory
   (directorio-freelancers), and the answer to who holds a valid one on a given date. Reads the
   certifications tab and the freelancers tab of the directory's data sheet (never the cards),
   puts each current certification in exactly one tier counted from the sweep day (expired, within
@@ -14,12 +14,12 @@ description: >-
   loaded, or in a session. Triggers: "corre el barrido del directorio", "¿qué certificaciones
   vencen?", "¿quién tiene curso de alturas vigente el <fecha>?", "<persona> renovó su curso",
   "corre la revisión semanal", "run the certification sweep", "run the weekly review", "who
-  holds a valid safety course on", "what expires this month". [v2.0.0]
+  holds a valid safety course on", "what expires this month". [v2.1.0]
 ---
 
 # certification-expiry-tracker
 
-## Version 2.0.0
+## Version 2.1.0
 
 A production team knows which of its freelancers holds the safety course for a construction
 site, right up to the morning the course has expired and the shoot is in two hours. The
@@ -112,6 +112,9 @@ needs **Google Docs** (the line on the card). Check them before anything else:
 - **A tab missing, or its header row not the one of the storage contract:** one
   `{usage-failure}` row naming the tab, and stop. Never treat a tab that did not load as an
   empty one: an empty certifications tab would read "nothing expires", which is false.
+  One exception: a `{tab-state}` with only its first seven headers is a sheet created before
+  2.1.0, not a broken tab. Write the weekly row's first seven cells and go on; the audit asks the
+  approver for the method refresh that adds the last three columns.
 
 A missing connector is never worked around and never turned into a guess.
 
@@ -130,8 +133,9 @@ see.
 3. **Read the catalog** in `{certifications}`: the certifications the organization recognizes
    (name as the team says it, who requires it, typical validity, the document kept), the six
    tiers and the validity rule.
-4. **Read the watermark.** The last row of `{tab-state}` whose `Resultado` is `{result-good}` is
-   the previous sweep: its date and its report. If it is **more than 7 days** before today, the
+4. **Read the watermark.** The last row of `{tab-state}` whose `Corrida` is `{run-weekly}` and
+   whose `Resultado` is `{result-good}` is the previous sweep (change log and session rows carry no
+   `Resultado`): its date and its report. If it is **more than 7 days** before today, the
    routine missed at least one week; the report says so in its role section. If there is no
    such row, this is the first sweep and the report says that instead.
 5. **Classify.** Take every row of `{tab-certifications}` whose `Vigencia` is `{cert-current}`.
@@ -177,7 +181,7 @@ every certificate on file.
 In the directory's language, created once, never rewritten. A Markdown file:
 
 1. **Title** with the sweep day (in the demo, `demo-today`) and a **header**: time and zone of
-   the run, the method line (`Método: certification-expiry-tracker 2.0.0`, or the version of the
+   the run, the method line (`Método: certification-expiry-tracker 2.1.0`, or the version of the
    method copy's first line), the people read (rows of `{tab-freelancers}`), the current
    certifications found, the previous report (from the watermark, with its link) and, when it
    applies, the name-only documents line.
@@ -219,13 +223,16 @@ from. The report never carries a person's limits, contact or messages.
 
 | Column | Value |
 |---|---|
-| `Corrida` / `Run` | `revisión semanal` (`weekly run` in an English directory), the one value the storage contract fixes for every `{tab-state}` row, whether the routine or a person ran the sweep |
+| `Corrida` / `Run` | `{run-weekly}` (`revisión semanal`, `weekly run` in an English directory), whether the routine or a person ran the sweep; the other kinds of `{tab-state}` row (`{run-log}`, `{run-session}`) are the sessions', and only this one carries a `Resultado` |
 | `Fecha y hora` / `Date and time` | ISO 8601 with the directory's offset |
 | `Reporte` / `Report` | the link (native) or relative path (markdown) of the report created |
 | `Fichas` / `Cards` | the rows of `{tab-freelancers}` read |
 | `Certificaciones` / `Certifications` | the current certifications classified |
 | `Resultado` / `Result` | `{result-good}` |
-| `Versión del método` / `Method version` | `certification-expiry-tracker 2.0.0`, or the version on the first line of the method copy |
+| `Versión del método` / `Method version` | `certification-expiry-tracker 2.1.0`, or the version on the first line of the method copy |
+| `Quién` / `Who` | as in the usage row below |
+| `Superficie` / `Surface` | `{surface-routine}` or `{surface-code}` |
+| `Cambio` / `Change` | empty |
 
 `{tab-usage}`, exactly one row per use, at the end, including a run that stops:
 

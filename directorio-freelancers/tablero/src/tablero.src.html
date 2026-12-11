@@ -8,32 +8,35 @@
 /*THEME*/
 :root{
   color-scheme:light;
-  --o-page:#ffffff; --o-raised:#ecebe0; --o-tertiary:#efeee9; --o-chrome:#f9f9f7;
-  --o-ink:#000000; --o-ink-2:#3e4d26; --o-ink-3:#616d4d;
-  --o-line:#e7e7d1; --o-line-2:#d4d4ce; --o-accent:#fd7f65; --o-accent-soft:#fed9d1;
-  --o-done-bg:#e4f0d5; --o-done:#4f652b; --o-prog-bg:#d6e5f3; --o-prog:#445c74;
-  --o-att-bg:#f6cfa3; --o-att:#5e4220; --o-dan-bg:#ffe4e2; --o-dan:#ac1c2d;
-  --o-neu-bg:#eceae7; --o-neu:#5e5d5c; --o-peri:#a5b5e2; --o-sky:#bbcfe3; --o-khaki:#cac998;
+  --o-page:#ffffff; --o-raised:#f3f4f6; --o-tertiary:#f1f2f4; --o-chrome:#fafafa;
+  --o-ink:#111827; --o-ink-2:#374151; --o-ink-3:#5b6472;
+  --o-line:#e5e7eb; --o-line-2:#d1d5db; --o-accent:#2f5fd0; --o-accent-soft:#e3eafb;
+  --o-btn:#111827; --o-btn-ink:#ffffff;
+  --o-done-bg:#e3f1e6; --o-done:#1f6b38; --o-prog-bg:#e0eaf6; --o-prog:#2c4f7c;
+  --o-att-bg:#fbebcf; --o-att:#6b4a12; --o-dan-bg:#fde4e2; --o-dan:#a3202d;
+  --o-neu-bg:#eceef1; --o-neu:#525a66; --o-peri:#9fb1e3; --o-sky:#b6cde4; --o-khaki:#c9c7a0;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --o-page:#121211; --o-raised:#22221d; --o-tertiary:#1b1b18; --o-chrome:#171715;
-    --o-ink:#efeee9; --o-ink-2:#cfd2b8; --o-ink-3:#a9ad94;
-    --o-line:#2c2c27; --o-line-2:#3c3c35; --o-accent:#fd7f65; --o-accent-soft:#46231b;
-    --o-done-bg:#253019; --o-done:#bcd89a; --o-prog-bg:#1d2a37; --o-prog:#aecae6;
-    --o-att-bg:#3d2c14; --o-att:#f6cfa3; --o-dan-bg:#41191c; --o-dan:#ffaaa3;
-    --o-neu-bg:#2a2927; --o-neu:#cfccc8; --o-peri:#7d8fc4; --o-sky:#6f8eae; --o-khaki:#8f8e5c;
+    --o-page:#121315; --o-raised:#1e2024; --o-tertiary:#1a1c1f; --o-chrome:#16171a;
+    --o-ink:#eceef1; --o-ink-2:#c5cad2; --o-ink-3:#a0a7b2;
+    --o-line:#2a2d32; --o-line-2:#3a3e45; --o-accent:#7e9ff0; --o-accent-soft:#1f2a45;
+    --o-btn:#eceef1; --o-btn-ink:#121315;
+    --o-done-bg:#1d3324; --o-done:#a7d9b3; --o-prog-bg:#1c2a3b; --o-prog:#adc8ea;
+    --o-att-bg:#3b2c12; --o-att:#f3d39b; --o-dan-bg:#3f1a1d; --o-dan:#ffaaa3;
+    --o-neu-bg:#26282c; --o-neu:#cdd1d7; --o-peri:#7d8fc4; --o-sky:#6f8eae; --o-khaki:#8f8e5c;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --o-page:#121211; --o-raised:#22221d; --o-tertiary:#1b1b18; --o-chrome:#171715;
-  --o-ink:#efeee9; --o-ink-2:#cfd2b8; --o-ink-3:#a9ad94;
-  --o-line:#2c2c27; --o-line-2:#3c3c35; --o-accent:#fd7f65; --o-accent-soft:#46231b;
-  --o-done-bg:#253019; --o-done:#bcd89a; --o-prog-bg:#1d2a37; --o-prog:#aecae6;
-  --o-att-bg:#3d2c14; --o-att:#f6cfa3; --o-dan-bg:#41191c; --o-dan:#ffaaa3;
-  --o-neu-bg:#2a2927; --o-neu:#cfccc8; --o-peri:#7d8fc4; --o-sky:#6f8eae; --o-khaki:#8f8e5c;
+  --o-page:#121315; --o-raised:#1e2024; --o-tertiary:#1a1c1f; --o-chrome:#16171a;
+  --o-ink:#eceef1; --o-ink-2:#c5cad2; --o-ink-3:#a0a7b2;
+  --o-line:#2a2d32; --o-line-2:#3a3e45; --o-accent:#7e9ff0; --o-accent-soft:#1f2a45;
+  --o-btn:#eceef1; --o-btn-ink:#121315;
+  --o-done-bg:#1d3324; --o-done:#a7d9b3; --o-prog-bg:#1c2a3b; --o-prog:#adc8ea;
+  --o-att-bg:#3b2c12; --o-att:#f3d39b; --o-dan-bg:#3f1a1d; --o-dan:#ffaaa3;
+  --o-neu-bg:#26282c; --o-neu:#cdd1d7; --o-peri:#7d8fc4; --o-sky:#6f8eae; --o-khaki:#8f8e5c;
 }
 *{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
@@ -59,6 +62,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--o-chrome);border-bot
 header.top .bar{max-width:84rem;margin:auto;padding:.55rem 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:.55rem;font-weight:600;min-width:0;margin-right:auto}
 .brand svg{width:22px;height:22px;flex-shrink:0}
+.brand img{height:24px;width:auto;max-width:9rem;flex-shrink:0;object-fit:contain}
 .brand span{overflow-wrap:anywhere}
 .meta{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--o-line-2);background:var(--o-page);color:var(--o-ink);cursor:pointer}
@@ -69,7 +73,7 @@ section:last-of-type{border-bottom:0}
 .lead{color:var(--o-ink-2);margin-top:.6rem;max-width:48rem}
 .view-head{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem}
 .row-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
-.btn{font:inherit;font-size:14px;cursor:pointer;border-radius:999px;padding:.45rem 1rem;min-height:44px;border:1px solid var(--o-ink);background:var(--o-ink);color:var(--o-page);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.btn{font:inherit;font-size:14px;cursor:pointer;border-radius:999px;padding:.45rem 1rem;min-height:44px;border:1px solid var(--o-btn);background:var(--o-btn);color:var(--o-btn-ink);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
 .btn.ghost{background:transparent;color:var(--o-ink);border-color:var(--o-line-2)}
 .btn.sm{min-height:40px;padding:.3rem .85rem;font-size:13px}
 .btn:disabled{opacity:.45;cursor:default}
@@ -200,16 +204,16 @@ var COLS={
  proposals:[["date","Fecha","Date"],["type","Tipo","Type"],["person","Persona","Person"],["proposedBy","Propuesto por","Proposed by"],["reason","Razón","Reason"],["state","Estado","State"],["decidedBy","Decidido por","Decided by"],["decision","Decisión","Decision"]],
  usage:[["when","Fecha y hora","Date and time"],["what","Qué","What"],["who","Quién","Who"],["surface","Superficie","Surface"],["result","Resultado","Result"],["counts","Conteos","Counts"],["version","Versión del método","Method version"]],
  certifications:[["person","Persona","Person"],["cert","Certificación","Certification"],["issuer","Emisor","Issuer"],["expires","Vence","Expires"],["doc","Soporte","Document"],["standing","Vigencia","Standing"],["recorded","Registrada","Recorded"],["by","Por","By"]],
- state:[["run","Corrida","Run"],["when","Fecha y hora","Date and time"],["report","Reporte","Report"],["cards","Fichas","Cards"],["certs","Certificaciones","Certifications"],["result","Resultado","Result"],["version","Versión del método","Method version"]]
+ state:[["run","Corrida","Run"],["when","Fecha y hora","Date and time"],["report","Reporte","Report"],["cards","Fichas","Cards"],["certs","Certificaciones","Certifications"],["result","Resultado","Result"],["who","Quién","Who"],["surface","Superficie","Surface"],["change","Cambio","Change"],["version","Versión del método","Method version"]]
 };
 var KEYS=["productions","candidates","proposals","usage","state","freelancers","certifications"];
 var OPTIONAL={freelancers:1,certifications:1};
 /* Defaults from the vocabulary, used only when the configuration leaves a value out. */
 var DEF={
  es:{tabs:{freelancers:"freelancers",certifications:"certificaciones",productions:"producciones",candidates:"candidatos",proposals:"propuestas",usage:"uso",state:"estado"},
-  states:{stageToStaff:"por cubrir",stageProposed:"candidatos propuestos",stageApproved:"aprobado",stageConfirmed:"confirmado",stageInProduction:"en producción",stageClosed:"cerrada",stageUnfilled:"sin cubrir",decisionProposed:"propuesto",decisionApproved:"aprobado",decisionDiscarded:"descartado",proposalPending:"por aprobar",proposalApproved:"aprobada",proposalDiscarded:"descartada",resultGood:"bien",resultNoChange:"sin cambios",resultFailed:"falla",usageQuestion:"consulta",usageSweep:"barrido",usageAudit:"auditoría",usageBrief:"lista de la mañana",usageRequestOpen:"solicitud abierta",usageRequestClose:"solicitud cerrada",usageCard:"ficha",usageFailure:"falla",usageRequestUpdate:"solicitud actualizada",usageSetup:"instalación",usageBoard:"tablero",certCurrent:"vigente",tierUnsupported:"sin soporte",statusActive:"activo"}},
+  states:{stageToStaff:"por cubrir",stageProposed:"candidatos propuestos",stageApproved:"aprobado",stageConfirmed:"confirmado",stageInProduction:"en producción",stageClosed:"cerrada",stageUnfilled:"sin cubrir",decisionProposed:"propuesto",decisionApproved:"aprobado",decisionDiscarded:"descartado",proposalPending:"por aprobar",proposalApproved:"aprobada",proposalDiscarded:"descartada",resultGood:"bien",resultNoChange:"sin cambios",resultFailed:"falla",usageQuestion:"consulta",usageSweep:"barrido",usageAudit:"auditoría",usageBrief:"lista de la mañana",usageRequestOpen:"solicitud abierta",usageRequestClose:"solicitud cerrada",usageCard:"ficha",usageFailure:"falla",usageRequestUpdate:"solicitud actualizada",usageSetup:"instalación",usageBoard:"tablero",certCurrent:"vigente",tierUnsupported:"sin soporte",statusActive:"activo",runWeekly:"revisión semanal",runLog:"bitácora",runSession:"sesión"}},
  en:{tabs:{freelancers:"freelancers",certifications:"certifications",productions:"productions",candidates:"candidates",proposals:"proposals",usage:"usage",state:"state"},
-  states:{stageToStaff:"to staff",stageProposed:"candidates proposed",stageApproved:"approved",stageConfirmed:"confirmed",stageInProduction:"in production",stageClosed:"closed",stageUnfilled:"unfilled",decisionProposed:"proposed",decisionApproved:"approved",decisionDiscarded:"discarded",proposalPending:"to approve",proposalApproved:"approved",proposalDiscarded:"discarded",resultGood:"ok",resultNoChange:"no change",resultFailed:"failed",usageQuestion:"question",usageSweep:"sweep",usageAudit:"audit",usageBrief:"morning list",usageRequestOpen:"request opened",usageRequestClose:"request closed",usageCard:"card",usageFailure:"failure",usageRequestUpdate:"request updated",usageSetup:"setup",usageBoard:"board",certCurrent:"current",tierUnsupported:"no supporting document",statusActive:"active"}}
+  states:{stageToStaff:"to staff",stageProposed:"candidates proposed",stageApproved:"approved",stageConfirmed:"confirmed",stageInProduction:"in production",stageClosed:"closed",stageUnfilled:"unfilled",decisionProposed:"proposed",decisionApproved:"approved",decisionDiscarded:"discarded",proposalPending:"to approve",proposalApproved:"approved",proposalDiscarded:"discarded",resultGood:"ok",resultNoChange:"no change",resultFailed:"failed",usageQuestion:"question",usageSweep:"sweep",usageAudit:"audit",usageBrief:"morning list",usageRequestOpen:"request opened",usageRequestClose:"request closed",usageCard:"card",usageFailure:"failure",usageRequestUpdate:"request updated",usageSetup:"setup",usageBoard:"board",certCurrent:"current",tierUnsupported:"no supporting document",statusActive:"active",runWeekly:"weekly run",runLog:"change log",runSession:"session"}}
 };
 function plural(n,one,many){return n+" "+(n===1?one:many)}
 var T={
@@ -240,7 +244,8 @@ var T={
      readOnly:"Solo quien publicó este tablero puede aprobar o descartar propuestas. Las ves en modo lectura.",approve:"Aprobar",discard:"Descartar",reason:"Razón para descartar",reasonHint:"Escribe por qué se descarta; queda en la hoja.",confirm:"Confirmar descarte",cancel:"Cancelar",decided:function(s,w){return s+" "+w}},
   anon:"una persona en el tablero",saved:"Guardado. La hoja se vuelve a leer.",demoSaved:"DEMO: el cambio queda solo en esta página.",
   err:{nomcp:"Abre este tablero en Claude para ver los datos en vivo.",server_not_connected:"Conecta Google Sheets en Claude (Configuración, Conectores) para ver este tablero.",needs_reauth:"Vuelve a conectar Google Sheets en Claude (Configuración, Conectores).",selection_required:"Elige cuál conexión de Google Sheets usa este tablero en el aviso de Claude.",not_in_manifest:"Este tablero no tiene permiso para usar Google Sheets en tu vista.",blocked_by_policy:"La política de tu organización no permite que este tablero use Google Sheets.",approval_required:"Este tablero necesita tu permiso para leer Google Sheets.",tool_error:"Google Sheets no devolvió la pestaña: ",write:"Google Sheets no aceptó el cambio: revisa que tengas permiso de edición en la hoja del directorio. ",changed:"Esa fila cambió desde que abriste el tablero. Se volvió a leer: revísala otra vez.",unsure:"No se sabe si el cambio quedó guardado. Se volvió a leer la hoja: revísala antes de repetirlo.",generic:"No se pudieron leer los datos: ",noaccess:"Pide acceso a la hoja del directorio a quien coordina producción.",allow:"Permitir"},
-  foot:"Lee la hoja de datos del directorio con tu conector de Google Sheets y se actualiza cada cinco minutos. Desde aquí solo se escribe la decisión de cada candidato y de cada propuesta, con tu nombre."},
+  foot:"Lee la hoja de datos del directorio con tu conector de Google Sheets y se actualiza cada cinco minutos. Desde aquí solo se escribe la decisión de cada candidato y de cada propuesta, con tu nombre.",
+  designNone:"Tema neutro: el directorio no tiene registrado el sistema de diseño de la organización.",designOn:function(n){return "Diseño: "+(n||"sistema de la organización")+"."},designSkipped:function(k){return "Se dejó el tono neutro en "+k+" porque no alcanzaba el contraste mínimo."}},
  en:{loc:"en-US",kicker:"Shoots board",brandSuffix:"Board",
   demo:"DEMO · fictional data",live:"Live from Google Sheets",updated:"Read",who:function(n){return "Signed in as "+n},
   refresh:"Read the sheet again",noData:"The board data could not be read: see the notice below.",theme:"Switch between light and dark mode",loading:"Loading data...",
@@ -268,7 +273,8 @@ var T={
      readOnly:"Only the person who published this board can approve or discard proposals. You see them read only.",approve:"Approve",discard:"Discard",reason:"Reason to discard",reasonHint:"Write why it is discarded; it stays in the sheet.",confirm:"Confirm discard",cancel:"Cancel",decided:function(s,w){return s+" "+w}},
   anon:"a person on the board",saved:"Saved. The sheet is read again.",demoSaved:"DEMO: the change stays on this page only.",
   err:{nomcp:"Open this board in Claude to see live data.",server_not_connected:"Connect Google Sheets in Claude (Settings, Connectors) to see this board.",needs_reauth:"Reconnect Google Sheets in Claude (Settings, Connectors).",selection_required:"Choose which Google Sheets connection this board uses in Claude's prompt.",not_in_manifest:"This board may not use Google Sheets in your view.",blocked_by_policy:"Your organization's policy does not let this board use Google Sheets.",approval_required:"This board needs your permission to read Google Sheets.",tool_error:"Google Sheets did not return the tab: ",write:"Google Sheets refused the change: check you can edit the directory's sheet. ",changed:"That row changed since you opened the board. It was read again: check it once more.",unsure:"It is not known whether the change was saved. The sheet was read again: check it before repeating.",generic:"The data could not be read: ",noaccess:"Ask the production coordinator for access to the directory's sheet.",allow:"Allow"},
-  foot:"Reads the directory's data sheet with your Google Sheets connector and refreshes every five minutes. The only things written from here are the decision on each candidate and on each proposal, with your name."}
+  foot:"Reads the directory's data sheet with your Google Sheets connector and refreshes every five minutes. The only things written from here are the decision on each candidate and on each proposal, with your name.",
+  designNone:"Neutral theme: the directory has no design system of the organization on record.",designOn:function(n){return "Design: "+(n||"the organization's system")+"."},designSkipped:function(k){return "The neutral tone was kept for "+k+" because it did not reach the minimum contrast."}}
 };
 var SERVER="Google Sheets";
 var discarding={},reasons={};
@@ -336,7 +342,7 @@ function text(){
   $("b-kicker").textContent=L.b.kicker;$("b-title").textContent=L.b.title;$("b-note").textContent=L.b.note;
   $("p-kicker").textContent=L.p.kicker;$("p-title").textContent=L.p.title;$("p-lead").textContent=L.p.lead;
   $("refresh").setAttribute("aria-label",L.refresh);$("refresh").title=L.refresh;$("theme").setAttribute("aria-label",L.theme);$("theme").title=L.theme;
-  $("foot").textContent=L.foot;
+  $("foot").textContent=L.foot+(designNote?" "+designNote:"");
 }
 function meta(){
   var m=clear($("meta"));
@@ -368,7 +374,7 @@ function render(){
   var opened=use30.filter(function(u){return norm(g("usage",u,"what"))===norm(S.usageRequestOpen)}).length;
   var closed=use30.filter(function(u){return norm(g("usage",u,"what"))===norm(S.usageRequestClose)}).length;
   // routines: last good run per Corrida
-  var routines={};sta.forEach(function(s){var r=g("state",s,"run")||"?",d=ymd(g("state",s,"when")),res=norm(g("state",s,"result"));if(!d)return;
+  var routines={};sta.forEach(function(s){var r=g("state",s,"run")||"?";if(norm(r)===norm(S.runLog)||norm(r)===norm(S.runSession))return;d=ymd(g("state",s,"when")),res=norm(g("state",s,"result"));if(!d)return;
     var o=routines[r]=routines[r]||{name:r,lastGood:null,last:null,lastRes:""};
     if(res===norm(S.resultGood)&&(!o.lastGood||d>o.lastGood))o.lastGood=d;
     if(!o.last||d>=o.last){o.last=d;o.lastRes=res}});
@@ -413,7 +419,7 @@ function render(){
   }
 }
 function renderUsage(now,N,use,sta,rl,fails){
-  var resSegs=[{k:"good",c:"var(--o-done)",label:cap(S.resultGood)},{k:"nochange",c:"var(--o-khaki)",label:cap(S.resultNoChange)},{k:"failed",c:"var(--o-accent)",label:cap(S.resultFailed)},{k:"other",c:"var(--o-neu)",label:cap(L.u.other)}];
+  var resSegs=[{k:"good",c:"var(--o-done)",label:cap(S.resultGood)},{k:"nochange",c:"var(--o-khaki)",label:cap(S.resultNoChange)},{k:"failed",c:"var(--o-dan)",label:cap(S.resultFailed)},{k:"other",c:"var(--o-neu)",label:cap(L.u.other)}];
   var mon=N-((new Date(N*864e5).getUTCDay()+6)%7),weeks=[];
   for(var i=7;i>=0;i--)weeks.push({from:mon-i*7,good:0,nochange:0,failed:0,other:0,runs:0});
   function wk(s){var d=dnum(s);if(d==null)return null;for(var j=0;j<weeks.length;j++)if(d>=weeks[j].from&&d<weeks[j].from+7)return weeks[j];return null}
@@ -638,10 +644,44 @@ function live(){
     });
   });
 }
+/* The organization's design system: cfg.design, read by the board skill from {design}. Never a
+   brand of the agent's maker. Each token is applied only when it keeps WCAG AA against the page. */
+var designNote="";
+function hx(c){return typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():null}
+function lum(h){var r=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*r[0]+0.7152*r[1]+0.0722*r[2]}
+function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function mix(a,b,t){var o="#";for(var i=1;i<7;i+=2){var v=Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t);o+=("0"+v.toString(16)).slice(-2)}return o}
+function fam(f){return typeof f==="string"&&/^[A-Za-z0-9 .\-]{1,60}$/.test(f)?'"'+f+'"':null}
+function design(d){
+  if(!d||d.fallback||!d.colors){designNote=L.designNone;return}
+  var c=d.colors,page=hx(c.page)||"#ffffff",v=[],skipped=[],root=[];
+  function text(k,name,min){var h=hx(c[k]);if(!h)return;if(ratio(h,page)>=min)v.push(name+":"+h);else skipped.push(k)}
+  if(hx(c.page))v.push("--o-page:"+page,"--o-chrome:"+page);
+  text("ink","--o-ink",4.5);text("ink2","--o-ink-2",4.5);text("ink3","--o-ink-3",4.5);
+  if(hx(c.raised)){v.push("--o-raised:"+hx(c.raised),"--o-tertiary:"+mix(hx(c.raised),page,.5))}
+  if(hx(c.line)){v.push("--o-line:"+hx(c.line),"--o-line-2:"+mix(hx(c.line),hx(c.ink)||"#111827",.15))}
+  var ac=hx(c.accent),ai=hx(c.accentInk)||"#ffffff";
+  if(ac){if(ratio(ac,page)>=3){v.push("--o-accent:"+ac,"--o-accent-soft:"+mix(ac,page,.86));if(ratio(ai,ac)>=4.5)v.push("--o-btn:"+ac,"--o-btn-ink:"+ai)}else skipped.push("accent")}
+  var f=d.fonts||{},fb="system-ui,-apple-system,'Segoe UI',sans-serif";
+  if(fam(f.body))root.push("--font-body:"+fam(f.body)+","+fb);
+  if(fam(f.heading))root.push("--font-heading:"+fam(f.heading)+","+fb);
+  if(fam(f.mono))root.push("--font-mono:"+fam(f.mono)+",ui-monospace,monospace");
+  if(typeof f.css==="string"&&f.css.indexOf("https://fonts.googleapis.com/")===0){var ln=document.createElement("link");ln.rel="stylesheet";ln.href=f.css;document.head.appendChild(ln)}
+  var css="";
+  if(v.length){var b=v.join(";");css+='@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){'+b+'}}:root[data-theme="light"]{'+b+'}'}
+  if(ac&&ratio(ac,"#121315")>=3)css+='@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--o-accent:'+ac+'}}:root[data-theme="dark"]{--o-accent:'+ac+'}';
+  if(root.length)css+=":root{"+root.join(";")+"}";
+  var st=document.createElement("style");st.id="client-design";st.textContent=css;document.head.appendChild(st);
+  var logo=typeof d.logo==="string"?d.logo:"";
+  if(/^data:image\/(svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(logo)||/^https:\/\/[^\s"'<>]+$/.test(logo)){
+    var br=document.querySelector(".brand"),old=br.querySelector("svg"),img=document.createElement("img");img.src=logo;img.alt=d.name||"";if(old)br.replaceChild(img,old)}
+  designNote=L.designOn(d.name||"")+(skipped.length?" "+L.designSkipped(skipped.join(", ")):"");
+}
 function boot(c){
   cfg=c||{};cfg.lang=cfg.lang==="en"?"en":"es";L=T[cfg.lang];
   var d=DEF[cfg.lang];cfg.tabs=Object.assign({},d.tabs,cfg.tabs||{});S=Object.assign({},d.states,cfg.states||{});cfg.states=S;cfg.links=cfg.links||{};
   cfg.directory=cfg.directory||(cfg.lang==="en"?"Directory":"Directorio");
+  design(cfg.design);
   text();render();
   use("user").then(function(u){if(!u)return;return Promise.all([u.me(),u.isOwner()]).then(function(x){me.name=(x[0]&&x[0].name)||"";me.isOwner=!!x[1];render()})}).catch(function(){});
   if(cfg.mode==="demo"){

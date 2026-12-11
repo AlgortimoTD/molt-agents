@@ -29,6 +29,7 @@ SETS = {
     'es': {
         'data': os.path.join('demo', 'es', 'directorio', 'datos'),
         'company': os.path.join('demo', 'es', 'directorio', '_config', 'empresa.md'),
+        'design': os.path.join('demo', 'es', 'directorio', '_config', 'diseno.md'),
         'claude': os.path.join('demo', 'es', 'directorio', 'CLAUDE.md'),
         'files': {'freelancers': 'freelancers', 'certificaciones': 'certifications',
                   'producciones': 'productions', 'candidatos': 'candidates',
@@ -38,6 +39,7 @@ SETS = {
     'en': {
         'data': os.path.join('demo', 'en', 'directory', 'data'),
         'company': os.path.join('demo', 'en', 'directory', '_config', 'company.md'),
+        'design': os.path.join('demo', 'en', 'directory', '_config', 'design.md'),
         'claude': os.path.join('demo', 'en', 'directory', 'CLAUDE.md'),
         'files': {'freelancers': 'freelancers', 'certifications': 'certifications',
                   'productions': 'productions', 'candidates': 'candidates',
@@ -50,7 +52,8 @@ STATE_KEYS = ['stageToStaff', 'stageProposed', 'stageApproved', 'stageConfirmed'
               'stageClosed', 'stageUnfilled', 'decisionProposed', 'decisionApproved', 'decisionDiscarded',
               'proposalPending', 'proposalApproved', 'proposalDiscarded', 'resultGood', 'resultNoChange',
               'resultFailed', 'usageQuestion', 'usageSweep', 'usageAudit', 'usageBrief', 'usageRequestOpen',
-              'usageRequestUpdate', 'usageRequestClose', 'usageCard', 'usageSetup', 'usageFailure', 'usageBoard']
+              'usageRequestUpdate', 'usageRequestClose', 'usageCard', 'usageSetup', 'usageFailure', 'usageBoard',
+              'runWeekly', 'runLog', 'runSession']
 DASHES = ('\u2014', '\u2013')
 
 
@@ -80,6 +83,20 @@ def timezone(path):
         return 'UTC'
     m = re.search(r'\b([A-Z][a-z]+(?:_[A-Z][a-z]+)*/[A-Z][A-Za-z_]+)\b', text)
     return m.group(1) if m else 'UTC'
+
+
+def design(path):
+    """The tokens of the demo's design file: the first fenced json block. None when there is none."""
+    try:
+        text = open(path, encoding='utf-8').read()
+    except OSError:
+        print('warning: no design file', path, '(the page uses its neutral theme)')
+        return None
+    m = re.search(r'```json\s*(\{.*?\})\s*```', text, re.S)
+    if not m:
+        print('warning: no json block in', path)
+        return None
+    return json.loads(m.group(1))
 
 
 def directory_name(path, fallback):
@@ -154,6 +171,9 @@ def main():
             'states': states,
             'links': {'brief': ''},
         }
+        tokens = design(os.path.join(ROOT, spec['design']))
+        if tokens:
+            cfg['design'] = tokens
         cfg_path = os.path.join(OUT, 'tablero-config.demo.%s.json' % lang)
         with open(cfg_path, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(cfg, f, ensure_ascii=False, indent=1)

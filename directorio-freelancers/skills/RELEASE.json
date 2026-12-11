@@ -1,22 +1,22 @@
 {
-  "stamped_at": "2026-11-17T20:04:02Z",
+  "stamped_at": "2026-12-11T16:40:47Z",
   "source": "catalogs/global/<slug>/skill in the platform monorepo",
   "skills": {
     "directorio-freelancers-setup": {
-      "version": "2.0.0",
-      "skill_md_sha256": "688fdfe161c5264343851345e7fb13cf200d75618f90e8cd00a068f567924cd4"
+      "version": "2.1.0",
+      "skill_md_sha256": "4ccc974d59a0119b80d50f043e465005981f904b963c0b4629c3a89fed63c8c5"
     },
     "directorio-freelancers-audit": {
-      "version": "2.0.0",
-      "skill_md_sha256": "f79b49b76c5e77ed015228d5eb057d78dcf311d8d054fe810d4e179a28981a82"
+      "version": "2.1.0",
+      "skill_md_sha256": "58d775fd29e6aa2ab41be44f6cba20d71b8d01730d49b694ab74205773017d19"
     },
     "production-pool-roster": {
       "version": "2.0.0",
       "skill_md_sha256": "670cd4e54af90781944bd91b85614ba1ff5b66c5caec1a0cf424bfa48e17e84b"
     },
     "certification-expiry-tracker": {
-      "version": "2.0.0",
-      "skill_md_sha256": "8253bc87698e36c3f390752370d8d8178a02c299e83e934b2b9ca7f8d5dc3c81"
+      "version": "2.1.0",
+      "skill_md_sha256": "48e68aa040e1ce8a7348e59c0cd6ec4c452fd501d873f0677ccd11152f82540a"
     },
     "availability-request-drafter": {
       "version": "2.0.0",
@@ -27,8 +27,8 @@
       "skill_md_sha256": "d96ef2988d3c6b604ac4548e186378fae5a76c0867e93e47ecdbe6d4252469d2"
     },
     "directorio-freelancers-board": {
-      "version": "1.0.0",
-      "skill_md_sha256": "7ab4b6cdfadfae8f8397266383841580d4bd807d90b11ef8024f942151d78cfb"
+      "version": "1.1.0",
+      "skill_md_sha256": "5c0d54949796461fc6e6fb07a81937ddbb1a5ce12f5ebd484e5efef60563842d"
     }
   }
 }

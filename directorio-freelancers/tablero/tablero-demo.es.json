@@ -201,7 +201,10 @@
     "Fichas",
     "Certificaciones",
     "Resultado",
-    "Versión del método"
+    "Versión del método",
+    "Quién",
+    "Superficie",
+    "Cambio"
    ],
    [
     "revisión semanal",
@@ -210,7 +213,10 @@
     "8",
     "8",
     "bien",
-    "certification-expiry-tracker 1.0.0"
+    "certification-expiry-tracker 1.0.0",
+    "Lucía Arredondo",
+    "rutina",
+    ""
    ],
    [
     "revisión semanal",
@@ -219,7 +225,46 @@
     "8",
     "8",
     "bien",
-    "certification-expiry-tracker 1.0.0"
+    "certification-expiry-tracker 1.0.0",
+    "Lucía Arredondo",
+    "rutina",
+    ""
+   ],
+   [
+    "sesión",
+    "2026-10-01T09:10:00-05:00",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Mateo Salcedo",
+    "Claude Code",
+    "toma · oficina"
+   ],
+   [
+    "bitácora",
+    "2026-10-01T09:14:00-05:00",
+    "_config/empresa.md",
+    "",
+    "",
+    "",
+    "directorio-freelancers-setup 2.1.0",
+    "Mateo Salcedo",
+    "Claude Code",
+    "roles: Nora Villegas entra con rol consulta"
+   ],
+   [
+    "sesión",
+    "2026-10-01T09:16:00-05:00",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Mateo Salcedo",
+    "Claude Code",
+    "libera"
    ]
   ],
   "freelancers": [

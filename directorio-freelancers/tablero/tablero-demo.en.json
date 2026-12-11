@@ -414,7 +414,10 @@
     "Cards",
     "Certifications",
     "Result",
-    "Method version"
+    "Method version",
+    "Who",
+    "Surface",
+    "Change"
    ],
    [
     "weekly run",
@@ -423,7 +426,10 @@
     "8",
     "8",
     "ok",
-    "certification-expiry-tracker 1.0.0"
+    "certification-expiry-tracker 1.0.0",
+    "Lucía Arredondo",
+    "routine",
+    ""
    ],
    [
     "weekly run",
@@ -432,7 +438,46 @@
     "8",
     "8",
     "ok",
-    "certification-expiry-tracker 1.0.0"
+    "certification-expiry-tracker 1.0.0",
+    "Lucía Arredondo",
+    "routine",
+    ""
+   ],
+   [
+    "session",
+    "2026-10-01T09:10:00-05:00",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Mateo Salcedo",
+    "Claude Code",
+    "takes · office"
+   ],
+   [
+    "change log",
+    "2026-10-01T09:14:00-05:00",
+    "_config/company.md",
+    "",
+    "",
+    "",
+    "directorio-freelancers-setup 2.1.0",
+    "Mateo Salcedo",
+    "Claude Code",
+    "roles: Nora Villegas joins as viewer"
+   ],
+   [
+    "session",
+    "2026-10-01T09:16:00-05:00",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Mateo Salcedo",
+    "Claude Code",
+    "releases"
    ]
   ],
   "usage": [

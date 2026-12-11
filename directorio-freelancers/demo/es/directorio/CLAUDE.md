@@ -62,8 +62,9 @@ instalar y no cambia.
 | `_config/reglas-de-asignacion.md` | Tipos de trabajo; principales y preferido por tipo; modo de solicitud y ventana; certificación que exige cada tipo; qué hacer si nadie responde. |
 | `_config/certificaciones.md` | Las certificaciones que Faro Norte reconoce, su vigencia típica y los tramos de aviso. |
 | `_config/plantillas-de-mensaje.md` | Tono por canal e idioma y qué lleva siempre un mensaje. |
+| `_config/diseno.md` | El sistema de diseño de la productora: el tablero lo usa. |
 | `_config/fuentes.md` | Dónde está la carpeta y la hoja; las dos rutinas (cuenta, hora y prompt literal); la base de propuestas de Notion que se lee; el calendario; permisos por rol; el link del tablero. |
-| `directorio-datos` (en la demo, `datos/`) | La hoja de datos. Pestañas: `freelancers` (una fila por persona), `certificaciones` (el único lugar donde vive un vencimiento), `producciones` (una fila por producción, con su etapa), `candidatos` (quién se propone para cada producción y qué se decidió), `propuestas` (lo que espera a quien aprueba altas y bajas), `uso` (una fila por cada uso del directorio) y `estado` (una fila por corrida de la rutina semanal; la marca de agua es la última buena). En la hoja no se borra ninguna fila. |
+| `directorio-datos` (en la demo, `datos/`) | La hoja de datos. Pestañas: `freelancers` (una fila por persona), `certificaciones` (el único lugar donde vive un vencimiento), `producciones` (una fila por producción, con su etapa), `candidatos` (quién se propone para cada producción y qué se decidió), `propuestas` (lo que espera a quien aprueba altas y bajas), `uso` (una fila por cada uso del directorio) y `estado` (una fila por corrida de la rutina semanal, cuya marca de agua es la última buena, más la bitácora de cambios y la sesión de edición). En la hoja no se borra ninguna fila. |
 | `datos/notion-propuestas.csv` | Solo en la demo: la exportación ficticia que hace las veces de la base de propuestas de Notion. |
 | `freelancers/*.md` | Una ficha por persona: especialidades, límites, confiabilidad, producciones, notas e historial. Sus datos y sus certificaciones están en la hoja. `freelancers/soportes/` guarda los certificados. |
 | `solicitudes/*.md` | Una por producción: requisitos, lista corta con razón, excluidos, mensajes, respuestas, quién quedó, cierre. |
@@ -146,6 +147,7 @@ rules: _config/reglas-de-asignacion.md
 certifications: _config/certificaciones.md
 message-templates: _config/plantillas-de-mensaje.md
 sources: _config/fuentes.md
+design: _config/diseno.md
 method: _metodo/
 method-storage: _metodo/almacenamiento.md
 data-sheet: directorio-datos
@@ -218,6 +220,11 @@ usage-card: ficha
 usage-setup: instalación
 usage-board: tablero
 usage-failure: falla
+run-weekly: revisión semanal
+run-log: bitácora
+run-session: sesión
+session-take: toma
+session-release: libera
 result-good: bien
 result-no-change: sin cambios
 result-failed: falla
