@@ -136,8 +136,8 @@ a.kpi:hover{outline-color:var(--o-ink)}
 .card details{margin-top:.2rem}
 .card summary{cursor:pointer;font-size:13px;color:var(--o-ink-2);min-height:32px;display:flex;align-items:center;gap:.35rem;list-style:none}
 .card summary::-webkit-details-marker{display:none}
-.card summary::before{content:"B8"}
-.card details[open] summary::before{content:"BE"}
+.card summary::before{content:"\25B8"}
+.card details[open] summary::before{content:"\25BE"}
 .col .empty{padding:.25rem}
 .props{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem;max-width:52rem}
 .prop{border:1px solid var(--o-line);border-radius:16px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.3rem}
@@ -241,7 +241,7 @@ var T={
      approve:"Aprobar",discard:"Descartar",by:function(w){return "por "+w},answer:"Respuesta",alert:"Alerta",certSoon:function(c,d,n){return c+" vence el "+d+", "+plural(n,"día","días")+" después de la producción"},certNoDoc:function(c){return c+" sin soporte"}},
   p:{kicker:"Propuestas",title:"Propuestas por aprobar",lead:"Altas, personas para no volver a llamar y cambios de rol que esperan a quien aprueba altas y bajas. Lo aprobado lo aplica el directorio en su siguiente sesión o corrida.",
      none:"No hay propuestas esperando aprobación.",by:function(w,d){return "Propuesta por "+(w||"una persona")+" el "+d},
-     readOnly:"Solo quien publicó este tablero puede aprobar o descartar propuestas. Las ves en modo lectura.",approve:"Aprobar",discard:"Descartar",reason:"Razón para descartar",reasonHint:"Escribe por qué se descarta; queda en la hoja.",confirm:"Confirmar descarte",cancel:"Cancelar",decided:function(s,w){return s+" "+w}},
+     owner:"Publicaste este tablero",readOnly:"Solo quien publicó este tablero puede aprobar o descartar propuestas. Las ves en modo lectura.",approve:"Aprobar",discard:"Descartar",reason:"Razón para descartar",reasonHint:"Escribe por qué se descarta; queda en la hoja.",confirm:"Confirmar descarte",cancel:"Cancelar",decided:function(s,w){return s+" "+w}},
   anon:"una persona en el tablero",saved:"Guardado. La hoja se vuelve a leer.",demoSaved:"DEMO: el cambio queda solo en esta página.",
   err:{nomcp:"Abre este tablero en Claude para ver los datos en vivo.",server_not_connected:"Conecta Google Sheets en Claude (Configuración, Conectores) para ver este tablero.",needs_reauth:"Vuelve a conectar Google Sheets en Claude (Configuración, Conectores).",selection_required:"Elige cuál conexión de Google Sheets usa este tablero en el aviso de Claude.",not_in_manifest:"Este tablero no tiene permiso para usar Google Sheets en tu vista.",blocked_by_policy:"La política de tu organización no permite que este tablero use Google Sheets.",approval_required:"Este tablero necesita tu permiso para leer Google Sheets.",tool_error:"Google Sheets no devolvió la pestaña: ",write:"Google Sheets no aceptó el cambio: revisa que tengas permiso de edición en la hoja del directorio. ",changed:"Esa fila cambió desde que abriste el tablero. Se volvió a leer: revísala otra vez.",unsure:"No se sabe si el cambio quedó guardado. Se volvió a leer la hoja: revísala antes de repetirlo.",generic:"No se pudieron leer los datos: ",noaccess:"Pide acceso a la hoja del directorio a quien coordina producción.",allow:"Permitir"},
   foot:"Lee la hoja de datos del directorio con tu conector de Google Sheets y se actualiza cada cinco minutos. Desde aquí solo se escribe la decisión de cada candidato y de cada propuesta, con tu nombre.",
@@ -270,7 +270,7 @@ var T={
      approve:"Approve",discard:"Discard",by:function(w){return "by "+w},answer:"Answer",alert:"Alert",certSoon:function(c,d,n){return c+" expires on "+d+", "+plural(n,"day","days")+" after the shoot"},certNoDoc:function(c){return c+" has no supporting document"}},
   p:{kicker:"Proposals",title:"Proposals to approve",lead:"Additions, people not to call again and role changes waiting for the approver. The directory applies what is approved on its next session or run.",
      none:"No proposals are waiting for approval.",by:function(w,d){return "Proposed by "+(w||"a person")+" on "+d},
-     readOnly:"Only the person who published this board can approve or discard proposals. You see them read only.",approve:"Approve",discard:"Discard",reason:"Reason to discard",reasonHint:"Write why it is discarded; it stays in the sheet.",confirm:"Confirm discard",cancel:"Cancel",decided:function(s,w){return s+" "+w}},
+     owner:"You published this board",readOnly:"Only the person who published this board can approve or discard proposals. You see them read only.",approve:"Approve",discard:"Discard",reason:"Reason to discard",reasonHint:"Write why it is discarded; it stays in the sheet.",confirm:"Confirm discard",cancel:"Cancel",decided:function(s,w){return s+" "+w}},
   anon:"a person on the board",saved:"Saved. The sheet is read again.",demoSaved:"DEMO: the change stays on this page only.",
   err:{nomcp:"Open this board in Claude to see live data.",server_not_connected:"Connect Google Sheets in Claude (Settings, Connectors) to see this board.",needs_reauth:"Reconnect Google Sheets in Claude (Settings, Connectors).",selection_required:"Choose which Google Sheets connection this board uses in Claude's prompt.",not_in_manifest:"This board may not use Google Sheets in your view.",blocked_by_policy:"Your organization's policy does not let this board use Google Sheets.",approval_required:"This board needs your permission to read Google Sheets.",tool_error:"Google Sheets did not return the tab: ",write:"Google Sheets refused the change: check you can edit the directory's sheet. ",changed:"That row changed since you opened the board. It was read again: check it once more.",unsure:"It is not known whether the change was saved. The sheet was read again: check it before repeating.",generic:"The data could not be read: ",noaccess:"Ask the production coordinator for access to the directory's sheet.",allow:"Allow"},
   foot:"Reads the directory's data sheet with your Google Sheets connector and refreshes every five minutes. The only things written from here are the decision on each candidate and on each proposal, with your name.",
@@ -349,6 +349,7 @@ function meta(){
   m.appendChild(el("span",{"class":"tag "+(cfg.mode==="demo"?"demo":"live"),text:cfg.mode==="demo"?L.demo:L.live}));
   if(cfg.mode!=="demo"&&stamp)m.appendChild(el("span",{"class":"tag",text:L.updated+" "+new Date(stamp).toLocaleTimeString(L.loc,{hour:"2-digit",minute:"2-digit"})}));
   if(me.name)m.appendChild(el("span",{"class":"tag",text:L.who(me.name)}));
+  if(me.isOwner)m.appendChild(el("span",{"class":"tag ok",text:L.p.owner}));
 }
 function render(){
   meta();
@@ -683,7 +684,7 @@ function boot(c){
   cfg.directory=cfg.directory||(cfg.lang==="en"?"Directory":"Directorio");
   design(cfg.design);
   text();render();
-  use("user").then(function(u){if(!u)return;return Promise.all([u.me(),u.isOwner()]).then(function(x){me.name=(x[0]&&x[0].name)||"";me.isOwner=!!x[1];render()})}).catch(function(){});
+  use("user").then(function(u){if(!u)return;return Promise.all([u.me(),u.isOwner()]).then(function(x){me.name=(x[0]&&x[0].name)||"";me.isOwner=x[1]===true;try{console.info("tablero: isOwner",x[1])}catch(e){}render()})}).catch(function(){});
   if(cfg.mode==="demo"){
     fetch("tablero-demo.json").then(function(r){return r.json()}).then(function(dm){var tabs=(dm&&dm.tabs)||{};KEYS.forEach(function(k){data[k]=parse(k,tabs[k]||[])});render()})
     .catch(function(e){KEYS.forEach(function(k){data[k]=parse(k,[])});errs.productions={code:"generic",message:String(e)};render()});

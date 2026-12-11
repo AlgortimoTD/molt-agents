@@ -1,9 +1,8 @@
 {
   "agent": "directorio-freelancers",
-  "plugin_version": "0.2.0",
-  "generated_on": "2026-11-17",
+  "plugin_version": "0.3.0",
+  "generated_on": "2026-12-11",
   "artifact_url": "https://claude.ai/artifact/X4R66cdbGFJizFvy5DBkSN",
-  "storage": "google-drive",
   "cover": {
     "title": {
       "es": "Cómo usar el directorio de freelancers",
@@ -20,8 +19,8 @@
       "en": "Where to use it"
     },
     "appears": {
-      "es": "En el computador, con la carpeta abierta en Code, haces todo. En el teléfono, desde el proyecto de claude.ai, preguntas.",
-      "en": "On the computer, with the folder open in Code, you do everything. On the phone, from the claude.ai project, you ask."
+      "es": "En el computador, en Code, haces todo. En el teléfono, desde el proyecto de claude.ai, preguntas.",
+      "en": "On the computer, in Code, you do everything. On the phone, from the claude.ai project, you ask."
     },
     "picture": {
       "motif": "surfaces",
@@ -37,7 +36,7 @@
           "directory folder"
         ]
       },
-      "shows": "a computer and a phone both reaching the same Drive folder; the computer arrow writes, the phone arrow only reads"
+      "shows": "a computer and a phone both reaching the same shared drive folder through the connectors; the computer arrow writes, the phone arrow only reads"
     },
     "connectors": [
       {
@@ -389,8 +388,8 @@
         "en": "show me the board"
       },
       "appears": {
-        "es": "Una página con las producciones por etapa, los candidatos para aprobar y el panel de uso.",
-        "en": "A page with the shoots by stage, the candidates to approve and the usage panel."
+        "es": "Una página con las producciones por etapa, los candidatos y las propuestas para decidir y el panel de uso.",
+        "en": "A page with the shoots by stage, the candidates and proposals to decide and the usage panel."
       },
       "picture": {
         "motif": "folder",
@@ -408,9 +407,45 @@
             "usage panel"
           ]
         },
-        "shows": "a board with stage columns holding shoot cards, approve and discard buttons on a candidate, and a small usage bar chart on top"
+        "shows": "a board with stage columns holding shoot cards, approve and discard buttons on a candidate and on a proposal, and a small usage bar chart on top"
       },
       "covers": [
+        "directorio-freelancers-board"
+      ]
+    },
+    {
+      "id": "register-the-design",
+      "kind": "feature",
+      "title": {
+        "es": "Registra tu sistema de diseño",
+        "en": "Register your design system"
+      },
+      "phrase": {
+        "es": "registra el sistema de diseño",
+        "en": "register the design system"
+      },
+      "appears": {
+        "es": "Lee el sistema de diseño de tu organización y el tablero se ve con tus colores, letras y logo.",
+        "en": "It reads your organization's design system and the board wears your colours, fonts and logo."
+      },
+      "picture": {
+        "motif": "before-after",
+        "labels": {
+          "es": [
+            "tema neutro",
+            "tus colores",
+            "tu logo"
+          ],
+          "en": [
+            "neutral theme",
+            "your colours",
+            "your logo"
+          ]
+        },
+        "shows": "two panels of the same board: on the left a plain neutral theme, on the right the same board in the organization's colours with its logo"
+      },
+      "covers": [
+        "directorio-freelancers-setup",
         "directorio-freelancers-board"
       ]
     },
@@ -947,11 +982,12 @@
           "en": "Install the directory"
         },
         "goal": {
-          "es": "Al terminar, el directorio vive en una carpeta de una unidad compartida, con las fichas de tu pool, las dos rutinas corriendo y los permisos de cada persona aplicados.",
-          "en": "When you finish, the directory lives in a folder of a shared drive, with your pool's cards, both routines running and each person's permissions applied."
+          "es": "Al terminar, el agente vive en una carpeta normal de tu computador y el directorio en una unidad compartida, con las fichas, las dos rutinas y los permisos aplicados.",
+          "en": "When you finish, the agent lives in a normal folder of your computer and the directory in a shared drive folder, with the cards, both routines and the permissions applied."
         },
         "cards": [
-          "getting-started"
+          "getting-started",
+          "register-the-design"
         ],
         "before": [
           {
@@ -973,93 +1009,31 @@
         ],
         "steps": [
           {
-            "drive": "drive-install",
             "do": {
-              "es": "Descarga e instala Google Drive para computadoras desde la ayuda de Google: GoogleDriveSetup.exe en Windows, GoogleDrive.dmg en Mac. Sigue las instrucciones en pantalla.",
-              "en": "Download and install Google Drive for desktop from Google's help: GoogleDriveSetup.exe on Windows, GoogleDrive.dmg on Mac. Follow the on-screen steps."
+              "es": "Crea en tu computador una carpeta normal para el agente, por ejemplo en Documentos. No la pongas dentro de Google Drive ni de OneDrive.",
+              "en": "Create a normal folder for the agent on your computer, for example in Documents. Do not put it inside Google Drive or OneDrive."
             },
             "appears": {
-              "es": "El ícono de Drive aparece en la bandeja del sistema (Windows, abajo a la derecha) o en la barra de menú (Mac, arriba a la derecha).",
-              "en": "The Drive icon shows in the system tray (Windows, bottom right) or in the menu bar (Mac, top right)."
+              "es": "Una carpeta vacía en tu computador.",
+              "en": "An empty folder on your computer."
             },
             "check": {
-              "es": "Ves el ícono de Drive junto al reloj o en la barra de menú.",
-              "en": "You see the Drive icon next to the clock or in the menu bar."
+              "es": "La ruta de la carpeta no pasa por Google Drive ni por OneDrive.",
+              "en": "The folder path goes through neither Google Drive nor OneDrive."
             }
           },
           {
-            "drive": "drive-sign-in",
             "do": {
-              "es": "Abre Google Drive para computadoras, haz clic en Comenzar y luego en Acceder, y entra con la cuenta de Google de la organización.",
-              "en": "Open Google Drive for desktop, click Get started and then Sign in, and use the organization's Google account."
-            },
-            "appears": {
-              "es": "El menú de Drive muestra tu foto y tu correo.",
-              "en": "The Drive menu shows your photo and your email."
-            },
-            "check": {
-              "es": "El correo del menú de Drive es el de la organización, no uno personal.",
-              "en": "The email in the Drive menu is the organization's, not a personal one."
-            }
-          },
-          {
-            "drive": "drive-locate",
-            "do": {
-              "es": "Abre el Explorador de archivos (Windows) o Finder (Mac) y busca Google Drive; adentro están Mi unidad y Unidades compartidas.",
-              "en": "Open File Explorer (Windows) or Finder (Mac) and look for Google Drive; inside are My Drive and Shared drives."
-            },
-            "appears": {
-              "es": "Unidades compartidas, con las unidades de tu organización.",
-              "en": "Shared drives, with your organization's drives."
-            },
-            "check": {
-              "es": "Las unidades que ves son las mismas que en drive.google.com, Unidades compartidas.",
-              "en": "The drives you see are the same as in drive.google.com, Shared drives."
-            }
-          },
-          {
-            "drive": "folder-create",
-            "do": {
-              "es": "En drive.google.com, entra a Unidades compartidas. Usa la unidad de producción que ya tengan o crea una con Nuevo, con quien aprueba altas y bajas como administrador. Dentro, crea la carpeta, por ejemplo \"Directorio de producción <Empresa>\".",
-              "en": "In drive.google.com, go to Shared drives. Use the production drive you already have or create one with New, with the approver as manager. Inside it, create the folder, for example \"<Company> production directory\"."
-            },
-            "appears": {
-              "es": "Una carpeta vacía dentro de la unidad compartida.",
-              "en": "An empty folder inside the shared drive."
-            },
-            "check": {
-              "es": "La carpeta aparece también en el Explorador o en Finder, en Google Drive, Unidades compartidas.",
-              "en": "The folder also shows in File Explorer or Finder, under Google Drive, Shared drives."
-            }
-          },
-          {
-            "drive": "folder-offline",
-            "do": {
-              "es": "Haz clic derecho sobre la carpeta y márcala como disponible sin conexión, en el menú de Drive del clic derecho.",
-              "en": "Right-click the folder and make it available offline, from the Drive menu of the right click."
-            },
-            "appears": {
-              "es": "La carpeta queda guardada también en tu computador.",
-              "en": "The folder is also stored on your computer."
-            },
-            "check": {
-              "es": "La carpeta muestra la marca de disponible sin conexión.",
-              "en": "The folder shows the available offline mark."
-            }
-          },
-          {
-            "drive": "folder-open",
-            "do": {
-              "es": "Abre la app de escritorio de Claude, entra a Code, elige abrir una carpeta y busca la tuya en Google Drive, Unidades compartidas. Si el computador pregunta si Claude puede acceder a la carpeta, elige Permitir.",
-              "en": "Open the Claude desktop app, go to Code, choose to open a folder and find yours under Google Drive, Shared drives. If the computer asks whether Claude can access the folder, choose Allow."
+              "es": "Abre la app de escritorio de Claude, entra a Code, elige abrir una carpeta y busca la que creaste. Si el computador pregunta si Claude puede acceder, elige Permitir.",
+              "en": "Open the Claude desktop app, go to Code, choose to open a folder and pick the one you created. If the computer asks whether Claude may access it, choose Allow."
             },
             "appears": {
               "es": "Un chat vacío con el nombre de la carpeta.",
-              "en": "An empty chat with the folder's name."
+              "en": "An empty chat with the folder name."
             },
             "check": {
               "es": "El nombre de la carpeta aparece arriba del chat.",
-              "en": "The folder's name shows above the chat."
+              "en": "The folder name shows above the chat."
             }
           },
           {
@@ -1082,8 +1056,8 @@
           },
           {
             "do": {
-              "es": "Dile esto. Te pregunta en qué idioma trabajará el directorio; la respuesta es definitiva. Cuando te pregunte el nombre de la carpeta, dale el de la carpeta que abriste.",
-              "en": "Say this. It asks which language the directory will work in; the answer is final. When it asks the folder's name, give the name of the folder you opened."
+              "es": "Dile esto. Te pregunta en qué idioma trabajará el directorio; la respuesta es definitiva. Luego te pide la unidad compartida y el nombre de la carpeta, y la crea él.",
+              "en": "Say this. It asks which language the directory will work in; the answer is final. Then it asks for the shared drive and the folder name, and creates the folder itself."
             },
             "say": {
               "es": "quiero instalarlo",
@@ -1091,7 +1065,7 @@
             },
             "appears": {
               "es": "Te dice que todo quedará en ese idioma y te lee la ruta completa de la carpeta en Drive para que la confirmes.",
-              "en": "It says everything will be in that language and reads back the folder's full Drive path for you to confirm."
+              "en": "It says everything will stay in that language and reads you the full Drive path of the folder to confirm."
             },
             "check": {
               "es": "La ruta que te leyó empieza en la unidad compartida y termina en tu carpeta.",
@@ -1110,6 +1084,20 @@
             "check": {
               "es": "En Configuración, Conectores, las tres de Google aparecen conectadas.",
               "en": "In Settings, Connectors, the three Google ones show as connected."
+            }
+          },
+          {
+            "do": {
+              "es": "Cuando te lo pida, en drive.google.com entra a Unidades compartidas y usa la unidad de producción que ya tengan, o crea una con Nuevo, con quien aprueba altas y bajas como administrador.",
+              "en": "When it asks, go to Shared drives on drive.google.com and use the production drive you already have, or create one with New, with the approver as its manager."
+            },
+            "appears": {
+              "es": "La unidad compartida, lista para que el directorio cree su carpeta adentro.",
+              "en": "The shared drive, ready for the directory to create its folder inside."
+            },
+            "check": {
+              "es": "La ruta que te leyó empieza en la unidad compartida y termina en la carpeta del directorio.",
+              "en": "The path it read you starts at the shared drive and ends at the directory folder."
             }
           },
           {
@@ -1141,7 +1129,24 @@
             }
           },
           {
-            "drive": "folder-share",
+            "do": {
+              "es": "Cuando te pregunte por el sistema de diseño, dale el link del que tu organización tiene como predeterminado en Claude. Si no hay uno, dilo.",
+              "en": "When it asks about the design system, give it the link to the one your organization marks as default in Claude. If there is none, say so."
+            },
+            "say": {
+              "es": "registra el sistema de diseño",
+              "en": "register the design system"
+            },
+            "appears": {
+              "es": "Te muestra los colores, las letras y el logo que leyó y los guarda en _config/diseno.md. Sin sistema de diseño, el tablero usa un tema neutro y lo dice.",
+              "en": "It shows you the colours, fonts and logo it read and saves them in _config/design.md. With no design system, the board uses a neutral theme and says so."
+            },
+            "check": {
+              "es": "El pie del tablero nombra tu sistema de diseño, o dice que usa un tema neutro.",
+              "en": "The board footer names your design system, or says it uses a neutral theme."
+            }
+          },
+          {
             "do": {
               "es": "Abre Google Drive en el navegador con la cuenta de quien aprueba altas y bajas. El directorio te muestra el plan de permisos por persona y carpeta; revísalo y di que sí. Él los aplica y los vuelve a leer.",
               "en": "Open Google Drive in the browser with the approver's account. The directory shows the permissions plan per person and folder; review it and say yes. It applies them and reads them back."
@@ -1209,6 +1214,16 @@
           },
           {
             "when": {
+              "es": "Te dice que tu copia está dentro de una carpeta que Drive sincroniza.",
+              "en": "It says your copy is inside a folder that Drive syncs."
+            },
+            "then": {
+              "es": "Acepta que la pase a una carpeta normal; tus datos siguen en Drive.",
+              "en": "Let it move the copy to a normal folder; your data stays in Drive."
+            }
+          },
+          {
+            "when": {
               "es": "Claude no puede abrir la carpeta.",
               "en": "Claude cannot open the folder."
             },
@@ -1227,8 +1242,8 @@
           "en": "Join the team"
         },
         "goal": {
-          "es": "Al terminar, tienes la carpeta del directorio en tu computador y funciona en ella con tu rol, igual que para quien la instaló.",
-          "en": "When you finish, you have the directory's folder on your computer and it works there with your role, as it does for whoever installed it."
+          "es": "Al terminar, el agente funciona en tu computador sobre el directorio del equipo, con tu rol, igual que para quien lo instaló.",
+          "en": "When you finish, the agent works on your computer over the team's directory, with your role, as it does for whoever installed it."
         },
         "cards": [
           "getting-started"
@@ -1245,63 +1260,17 @@
         ],
         "steps": [
           {
-            "drive": "share-accept",
             "do": {
-              "es": "Ve a drive.google.com y entra a Compartidos conmigo. No llega correo: los permisos se dan sin aviso.",
-              "en": "Go to drive.google.com and open Shared with me. No email arrives: access is granted without notice."
+              "es": "Ve a drive.google.com y busca la carpeta del directorio en Unidades compartidas o en Compartidos conmigo. No llega correo: los permisos se dan sin aviso.",
+              "en": "Go to drive.google.com and find the directory folder in Shared drives or in Shared with me. No email arrives: access is given silently."
             },
             "appears": {
-              "es": "La carpeta del directorio en Compartidos conmigo.",
-              "en": "The directory's folder in Shared with me."
+              "es": "La carpeta del directorio con el nombre que te dijeron.",
+              "en": "The directory folder with the name you were told."
             },
             "check": {
-              "es": "Ves la carpeta con el nombre que te dijeron.",
-              "en": "You see the folder with the name you were told."
-            }
-          },
-          {
-            "drive": "share-shortcut",
-            "do": {
-              "es": "Haz clic derecho sobre la carpeta, luego Organizar y Agregar acceso directo, y elige Mi unidad. Si eres miembro de la unidad compartida, sáltate este paso: ya aparece en Unidades compartidas.",
-              "en": "Right-click the folder, then Organize and Add shortcut, and choose My Drive. If you are a member of the shared drive, skip this step: it already shows in Shared drives."
-            },
-            "appears": {
-              "es": "La carpeta aparece en tu Mi unidad con el ícono de acceso directo.",
-              "en": "The folder shows in your My Drive with the shortcut icon."
-            },
-            "check": {
-              "es": "La ves en Mi unidad. Sin este paso no llega a tu computador.",
-              "en": "You see it in My Drive. Without this step it never reaches your computer."
-            }
-          },
-          {
-            "drive": "drive-install",
-            "do": {
-              "es": "Instala Google Drive para computadoras: GoogleDriveSetup.exe en Windows, GoogleDrive.dmg en Mac.",
-              "en": "Install Google Drive for desktop: GoogleDriveSetup.exe on Windows, GoogleDrive.dmg on Mac."
-            },
-            "appears": {
-              "es": "El ícono de Drive en la bandeja del sistema o en la barra de menú.",
-              "en": "The Drive icon in the system tray or in the menu bar."
-            },
-            "check": {
-              "es": "Ves el ícono de Drive junto al reloj o en la barra de menú.",
-              "en": "You see the Drive icon next to the clock or in the menu bar."
-            }
-          },
-          {
-            "drive": "drive-sign-in",
-            "do": {
-              "es": "Abre Drive, haz clic en Comenzar y en Acceder, y entra con la cuenta con la que te dieron acceso a la carpeta.",
-              "en": "Open Drive, click Get started and Sign in, and use the account you were given access with."
-            },
-            "appears": {
-              "es": "En el Explorador de archivos o en Finder, Google Drive con Mi unidad.",
-              "en": "In File Explorer or Finder, Google Drive with My Drive."
-            },
-            "check": {
-              "es": "La carpeta del directorio está en tu computador, en Mi unidad o en Unidades compartidas.",
-              "en": "The directory's folder is on your computer, in My Drive or in Shared drives."
+              "es": "Abres la carpeta y ves freelancers, salidas y la hoja directorio-datos.",
+              "en": "You open the folder and see freelancers, outputs and the directorio-datos sheet."
             }
           },
           {
@@ -1319,10 +1288,9 @@
             }
           },
           {
-            "drive": "plugin-install",
             "do": {
-              "es": "En la app de escritorio de Claude, entra a Code, abre la carpeta del directorio desde Google Drive, eligiendo Permitir si el computador pregunta, y pega este mensaje.",
-              "en": "In the Claude desktop app, go to Code, open the directory's folder from Google Drive, choosing Allow if the computer asks, and paste this message."
+              "es": "En tu computador, crea una carpeta normal, fuera de Google Drive y de OneDrive. En la app de Claude, entra a Code, ábrela eligiendo Permitir si el computador pregunta, y pega este mensaje.",
+              "en": "On your computer, create a normal folder, outside Google Drive and OneDrive. In the Claude app, go to Code, open it choosing Allow if the computer asks, and paste this message."
             },
             "say": {
               "es": "Instala el directorio de freelancers de producción de mi empresa. Viene del marketplace AlgortimoTD/molt-agents, plugin directorio-freelancers. Deja listo todo lo que necesite para funcionar y avísame cuando esté, sin explicarme los detalles técnicos.",
@@ -1338,10 +1306,9 @@
             }
           },
           {
-            "drive": "folder-open",
             "do": {
-              "es": "Pregúntale algo sobre lo que ya hay en la carpeta, para comprobar que ve la del equipo. Cuando te pregunte tu nombre, dáselo: así sabe tu rol.",
-              "en": "Ask it about what is already in the folder, to check it sees the team's. When it asks your name, give it: that is how it knows your role."
+              "es": "Pregúntale algo sobre lo que ya hay en el directorio. Cuando te pregunte el nombre de la carpeta en Drive o tu nombre, dáselos: así la encuentra y sabe tu rol.",
+              "en": "Ask it something about what is already in the directory. When it asks for the folder name in Drive or your name, give them: that is how it finds it and knows your role."
             },
             "say": {
               "es": "¿quién edita con detalle?",
@@ -1360,12 +1327,12 @@
         "if_not": [
           {
             "when": {
-              "es": "La carpeta no aparece en tu computador.",
-              "en": "The folder does not show on your computer."
+              "es": "No ves la carpeta en Drive.",
+              "en": "You do not see the folder in Drive."
             },
             "then": {
-              "es": "Revisa el acceso directo en Mi unidad y que Drive esté abierto con la cuenta con la que te dieron acceso.",
-              "en": "Check the shortcut in My Drive and that Drive is running with the account you were given access with."
+              "es": "Revisa que entraste con la cuenta con la que te dieron acceso; si sigue sin aparecer, quien aprueba revisa tu permiso con el directorio.",
+              "en": "Check you signed in with the account you were given access with; if it still does not show, the approver checks your access with the directory."
             }
           },
           {
@@ -1376,16 +1343,6 @@
             "then": {
               "es": "Es tu rol: consulta solo lee. Si vas a coordinar, quien aprueba dice \"a partir de hoy <persona> coordina producción\" y el directorio ajusta tu permiso.",
               "en": "It is your role: a viewer only reads. If you will coordinate, the approver says \"<person> coordinates production from today\" and the directory adjusts your access."
-            }
-          },
-          {
-            "when": {
-              "es": "Un archivo aparece dos veces, uno con \"(1)\".",
-              "en": "A file shows twice, one with \"(1)\"."
-            },
-            "then": {
-              "es": "Dos personas cambiaron el mismo archivo a la vez; dile al directorio cuál es el bueno y se queda con uno.",
-              "en": "Two people changed the same file at the same time; tell the directory which one is right and it keeps one."
             }
           }
         ]
@@ -1753,6 +1710,16 @@
             "then": {
               "es": "Queda anotado y te pregunta si lo apruebas antes de darle el trabajo.",
               "en": "It is logged and it asks whether you approve them before giving them the job."
+            }
+          },
+          {
+            "when": {
+              "es": "Te dice que otra persona está editando el directorio desde otro computador.",
+              "en": "It says another person is editing the directory from another computer."
+            },
+            "then": {
+              "es": "Espera a que termine, o dile que ya se pusieron de acuerdo. Nunca escribe encima en silencio.",
+              "en": "Wait until they finish, or tell it you already agreed. It never writes over them in silence."
             }
           }
         ]

@@ -30,7 +30,7 @@ What changes lives in one Google Sheet, `directorio-datos`, with seven tabs (fre
 
 ## Installation
 
-In Claude Code (desktop app, Code tab), with an empty folder in the organization's shared drive open as the project (the setup asks its name and uses it as the directory's root), paste this and approve the permission prompts:
+In Claude Code (desktop app, Code tab), with an empty normal folder of the computer open as the project (never inside Google Drive or OneDrive: the directory lives in the organization's shared drive and the agent reaches it through the connectors), paste this and approve the permission prompts:
 
 > "Instala el directorio de freelancers de producción de mi empresa. Viene del marketplace AlgortimoTD/molt-agents, plugin directorio-freelancers. Deja listo todo lo que necesite para funcionar y avísame cuando esté, sin explicarme los detalles técnicos."
 
