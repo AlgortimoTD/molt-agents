@@ -6,16 +6,9 @@
 
 ## Data
 
-```
-name: Hugo Pinel
-channel: WhatsApp
-contact: "NB Production" group on WhatsApp
-language: Spanish
-status: paused
-```
+Hugo Pinel's row in `data/freelancers.csv`; certifications in `data/certifications.csv`.
 
-Status `paused` from 2026-09-30 until 2026-11-15: out of the country. (said by Lucía
-Arredondo on 2026-09-30)
+Paused from 2026-09-30 until 2026-11-15: out of the country. (said by Lucía Arredondo on 2026-09-30)
 
 ## Specialties
 
@@ -24,10 +17,6 @@ Arredondo on 2026-09-30)
 ## Assignment limits
 
 No limits recorded.
-
-## Certifications
-
-No certifications recorded; his work requires none.
 
 ## Reliability (facts)
 
@@ -42,6 +31,23 @@ No certifications recorded; his work requires none.
 No notes.
 
 ## History
+
+### 2026-10-01 · Data and Certifications
+
+Migration to version 2.0.0 of the directory (asked by Lucía Arredondo): the data block moved to Hugo Pinel's row in `data/freelancers.csv` and the certifications table to `data/certifications.csv`; the Certifications section is no longer on the card. Previous text of both sections:
+
+```
+name: Hugo Pinel
+channel: WhatsApp
+contact: "NB Production" group on WhatsApp
+language: Spanish
+status: paused
+```
+
+Status `paused` from 2026-09-30 until 2026-11-15: out of the country. (said by Lucía
+Arredondo on 2026-09-30)
+
+No certifications recorded; his work requires none.
 
 ### 2026-09-30 · Data
 

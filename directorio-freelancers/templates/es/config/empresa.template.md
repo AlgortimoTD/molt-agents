@@ -22,11 +22,11 @@ altas y bajas (puede ser la misma). Esta tabla manda sobre la de `CLAUDE.md`.
 
 <Cuántos freelancers tiene la organización hoy, en qué especialidades (fotografía, video,
 edición, dirección de fotografía, sonido, dron, ...), y por qué canal responden. Lo que no se
-sepa queda como hueco en `memoria.md`, no se inventa.>
+sepa queda como hueco en `memoria`, no se inventa.>
 
 ## Zona horaria
 
-<Zona IANA, por ejemplo America/Chicago.> Las horas de las solicitudes y de los reportes van
+<zona IANA> Las horas de las solicitudes y de los reportes van
 en esta zona.
 
 ## Historial

@@ -7,7 +7,7 @@
 ## Who they are
 
 Video and photography production company for construction firms, industry and corporate
-events, based in Port City. Twelve years of work, three permanent people and a pool of eight
+events, based in Port City. Twelve years of work, four permanent people and a pool of eight
 freelancers they call depending on the job.
 
 ## Team and roles
@@ -17,6 +17,7 @@ freelancers they call depending on the job.
 | Lucía Arredondo | Production coordinator | production coordinator | 2026-09-15 |
 | Mateo Salcedo | Managing director | approver | 2026-09-15 |
 | Valentina Ortuño | Executive producer | viewer | 2026-09-15 |
+| Nora Villegas | Production assistant | viewer | 2026-10-01 |
 
 There is always at least one person as production coordinator and exactly one approver (it
 can be the same person). This table outranks the one in `CLAUDE.md`.
@@ -34,4 +35,19 @@ America/Chicago. The times in requests and reports use this zone.
 
 ## History
 
-No entries. This file is born on 2026-09-15 with the installation.
+This file is born on 2026-09-15 with the installation.
+
+### 2026-10-01 · Who they are and Team and roles
+
+Nora Villegas, production assistant, joins with the viewer role (asked by Mateo Salcedo, the
+approver). Previous text:
+
+> Video and photography production company for construction firms, industry and corporate
+> events, based in Port City. Twelve years of work, three permanent people and a pool of eight
+> freelancers they call depending on the job.
+>
+> | Person | Title | Role in the directory | Since |
+> |---|---|---|---|
+> | Lucía Arredondo | Production coordinator | production coordinator | 2026-09-15 |
+> | Mateo Salcedo | Managing director | approver | 2026-09-15 |
+> | Valentina Ortuño | Executive producer | viewer | 2026-09-15 |

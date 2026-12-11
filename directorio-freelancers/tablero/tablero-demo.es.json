@@ -1,0 +1,675 @@
+{
+ "tabs": {
+  "candidates": [
+   [
+    "Producción",
+    "Persona",
+    "Orden",
+    "Por qué",
+    "Alerta",
+    "Decisión",
+    "Respuesta",
+    "Hora",
+    "Decidido por"
+   ],
+   [
+    "2026-09-19-fotografia-nave-industrial",
+    "Ariel Quintero",
+    "1",
+    "preferido del tipo según las reglas",
+    "",
+    "aprobado",
+    "sí",
+    "2026-09-18T08:20:00-05:00",
+    "Lucía Arredondo · 2026-09-18"
+   ],
+   [
+    "2026-09-19-fotografia-nave-industrial",
+    "Bel Casas",
+    "2",
+    "segunda principal",
+    "",
+    "aprobado",
+    "no",
+    "2026-09-18T08:48:00-05:00",
+    "Lucía Arredondo · 2026-09-18"
+   ],
+   [
+    "2026-09-19-fotografia-nave-industrial",
+    "Dani Rueda",
+    "3",
+    "tercer principal",
+    "",
+    "propuesto",
+    "no se le escribió (quedó Ariel antes)",
+    "",
+    ""
+   ],
+   [
+    "2026-09-19-fotografia-nave-industrial",
+    "Greta Molano",
+    "4",
+    "hace fotografía de obra según su ficha, no es principal",
+    "curso de seguridad en obra sin soporte (vence 2027-01-20)",
+    "propuesto",
+    "no se le escribió (quedó Ariel antes)",
+    "",
+    ""
+   ],
+   [
+    "2026-09-26-tomas-dron-bodega-oriente",
+    "Greta Molano",
+    "1",
+    "preferida y única principal del tipo según las reglas",
+    "",
+    "aprobado",
+    "no",
+    "2026-09-24T09:55:00-05:00",
+    "Lucía Arredondo · 2026-09-24"
+   ],
+   [
+    "2026-10-09-video-foro-proveedores",
+    "Dani Rueda",
+    "1",
+    "segundo principal del tipo; el preferido, Hugo Pinel, está en pausa",
+    "",
+    "aprobado",
+    "sí",
+    "2026-10-01T11:25:00-05:00",
+    "Lucía Arredondo · 2026-10-01"
+   ],
+   [
+    "2026-10-14-fotografia-cimentacion-torre-bahia",
+    "Ariel Quintero",
+    "1",
+    "preferido del tipo según las reglas",
+    "",
+    "propuesto",
+    "",
+    "",
+    ""
+   ],
+   [
+    "2026-10-14-fotografia-cimentacion-torre-bahia",
+    "Greta Molano",
+    "2",
+    "hace fotografía de obra según su ficha, no es principal",
+    "curso de seguridad en obra sin soporte (vence 2027-01-20)",
+    "propuesto",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "certifications": [
+   [
+    "Persona",
+    "Certificación",
+    "Emisor",
+    "Vence",
+    "Soporte",
+    "Vigencia",
+    "Registrada",
+    "Por"
+   ],
+   [
+    "Ariel Quintero",
+    "curso de trabajo en alturas",
+    "Centro de Formación Industrial de Ciudad Puerto",
+    "2027-03-15",
+    "ariel-quintero-curso-alturas-2027-03.pdf",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Ariel Quintero",
+    "curso de seguridad en obra",
+    "Cámara de la Construcción de Ciudad Puerto",
+    "2026-11-30",
+    "ariel-quintero-curso-seguridad-obra-2026-11.pdf",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Bel Casas",
+    "curso de seguridad en obra",
+    "Cámara de la Construcción de Ciudad Puerto",
+    "2026-10-10",
+    "bel-casas-curso-seguridad-obra-2026-10.pdf",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Dani Rueda",
+    "curso de seguridad en obra",
+    "Cámara de la Construcción de Ciudad Puerto",
+    "2026-09-28",
+    "dani-rueda-curso-seguridad-obra-2026-09.pdf",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Fausto Vera",
+    "curso de trabajo en alturas",
+    "Centro de Formación Industrial de Ciudad Puerto",
+    "2026-12-01",
+    "fausto-vera-curso-alturas-2026-12.pdf",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Fausto Vera",
+    "curso de seguridad en obra",
+    "no registrado",
+    "sin fecha",
+    "sin soporte",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Greta Molano",
+    "licencia de dron",
+    "Autoridad Aeronáutica de Ciudad Puerto",
+    "2028-05-02",
+    "greta-molano-licencia-dron-2028-05.pdf",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Greta Molano",
+    "curso de seguridad en obra",
+    "Cámara de la Construcción de Ciudad Puerto",
+    "2027-01-20",
+    "sin soporte",
+    "vigente",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ]
+  ],
+  "state": [
+   [
+    "Corrida",
+    "Fecha y hora",
+    "Reporte",
+    "Fichas",
+    "Certificaciones",
+    "Resultado",
+    "Versión del método"
+   ],
+   [
+    "revisión semanal",
+    "2026-09-22T08:00:00-05:00",
+    "salidas/vencimientos-2026-09-22.md",
+    "8",
+    "8",
+    "bien",
+    "certification-expiry-tracker 1.0.0"
+   ],
+   [
+    "revisión semanal",
+    "2026-09-29T08:00:00-05:00",
+    "salidas/vencimientos-2026-09-29.md",
+    "8",
+    "8",
+    "bien",
+    "certification-expiry-tracker 1.0.0"
+   ]
+  ],
+  "freelancers": [
+   [
+    "Nombre",
+    "Estado",
+    "Especialidades",
+    "Canal",
+    "Contacto",
+    "Idioma",
+    "Ficha",
+    "Actualizada",
+    "Por"
+   ],
+   [
+    "Ariel Quintero",
+    "activo",
+    "director de fotografía; fotografía de obra",
+    "Messenger",
+    "perfil \"Faro Norte Producción\" en Messenger",
+    "español",
+    "freelancers/ariel-quintero.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Bel Casas",
+    "activo",
+    "fotografía de obra; fotografía de producto",
+    "WhatsApp",
+    "grupo \"Producción FN\" en WhatsApp",
+    "inglés",
+    "freelancers/bel-casas.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Dani Rueda",
+    "activo",
+    "camarógrafo; fotografía de obra",
+    "WhatsApp",
+    "grupo \"Producción FN\" en WhatsApp",
+    "español",
+    "freelancers/dani-rueda.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Emma Loiza",
+    "activo",
+    "edición de video; corrección de color",
+    "WhatsApp",
+    "grupo \"Producción FN\" en WhatsApp",
+    "español",
+    "freelancers/emma-loiza.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Fausto Vera",
+    "activo",
+    "fotografía industrial; fotografía de obra",
+    "Messenger",
+    "perfil \"Faro Norte Producción\" en Messenger",
+    "inglés",
+    "freelancers/fausto-vera.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Greta Molano",
+    "activo",
+    "operadora de dron; fotografía de obra",
+    "WhatsApp",
+    "grupo \"Producción FN\" en WhatsApp",
+    "español",
+    "freelancers/greta-molano.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Hugo Pinel",
+    "en pausa",
+    "camarógrafo de eventos",
+    "WhatsApp",
+    "grupo \"Producción FN\" en WhatsApp",
+    "español",
+    "freelancers/hugo-pinel.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Inés Robledo",
+    "activo",
+    "motion graphics; edición de video",
+    "WhatsApp",
+    "grupo \"Producción FN\" en WhatsApp",
+    "inglés",
+    "freelancers/ines-robledo.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ]
+  ],
+  "productions": [
+   [
+    "Id",
+    "Fecha",
+    "Proyecto",
+    "Rol",
+    "Requisitos",
+    "Modo",
+    "Etapa",
+    "Responsable",
+    "Propuesta (Notion)",
+    "Solicitud",
+    "Actualizada"
+   ],
+   [
+    "2026-09-19-fotografia-nave-industrial",
+    "2026-09-19",
+    "Fotografía nave industrial",
+    "fotógrafo de obra (1)",
+    "curso de seguridad en obra vigente al 2026-09-19",
+    "secuencial",
+    "cerrada",
+    "Lucía Arredondo",
+    "https://notion.example/faro-norte/fotografia-nave-industrial",
+    "solicitudes/2026-09-19-fotografia-nave-industrial.md",
+    "2026-09-20T17:30:00-05:00"
+   ],
+   [
+    "2026-09-26-tomas-dron-bodega-oriente",
+    "2026-09-26",
+    "Tomas de dron bodega oriente",
+    "operador de dron (1)",
+    "licencia de dron vigente al 2026-09-26",
+    "secuencial",
+    "sin cubrir",
+    "Lucía Arredondo",
+    "https://notion.example/faro-norte/tomas-dron-bodega-oriente",
+    "solicitudes/2026-09-26-tomas-dron-bodega-oriente.md",
+    "2026-09-24T10:05:00-05:00"
+   ],
+   [
+    "2026-10-09-video-foro-proveedores",
+    "2026-10-09",
+    "Video foro de proveedores",
+    "camarógrafo de evento (1)",
+    "ninguna",
+    "simultáneo",
+    "confirmado",
+    "Lucía Arredondo",
+    "https://notion.example/faro-norte/video-foro-proveedores",
+    "solicitudes/2026-10-09-video-foro-proveedores.md",
+    "2026-10-01T11:30:00-05:00"
+   ],
+   [
+    "2026-10-14-fotografia-cimentacion-torre-bahia",
+    "2026-10-14",
+    "Fotografía cimentación torre Bahía",
+    "fotógrafo de obra (1)",
+    "curso de seguridad en obra vigente al 2026-10-14",
+    "secuencial",
+    "candidatos propuestos",
+    "Lucía Arredondo",
+    "https://notion.example/faro-norte/fotografia-cimentacion-torre-bahia",
+    "solicitudes/2026-10-14-fotografia-cimentacion-torre-bahia.md",
+    "2026-10-05T10:30:00-05:00"
+   ],
+   [
+    "2026-10-20-fotografia-ampliacion-muelle-3",
+    "2026-10-20",
+    "Fotografía ampliación muelle 3",
+    "fotógrafo de obra (1)",
+    "curso de seguridad en obra vigente al 2026-10-20",
+    "secuencial",
+    "por cubrir",
+    "Lucía Arredondo",
+    "https://notion.example/faro-norte/fotografia-ampliacion-muelle-3",
+    "",
+    "2026-10-02T12:30:00-05:00"
+   ]
+  ],
+  "proposals": [
+   [
+    "Fecha",
+    "Tipo",
+    "Persona",
+    "Propuesto por",
+    "Razón",
+    "Estado",
+    "Decidido por",
+    "Decisión"
+   ],
+   [
+    "2026-09-24",
+    "alta",
+    "Inés Robledo",
+    "Lucía Arredondo",
+    "Ficha creada por coordinación; queda activa y espera la revisión de quien aprueba altas y bajas.",
+    "por aprobar",
+    "",
+    ""
+   ],
+   [
+    "2026-09-26",
+    "no volver a llamar",
+    "Dani Rueda",
+    "Valentina Ortuño",
+    "Entregó el video del lanzamiento de la cooperativa un día después de lo acordado (ficha, 2026-08-22).",
+    "descartada",
+    "Mateo Salcedo · 2026-09-29",
+    "2026-09-29: descartada. Un día de retraso, con su hecho en la ficha, no es razón para sacarlo del pool."
+   ]
+  ],
+  "usage": [
+   [
+    "Fecha y hora",
+    "Qué",
+    "Quién",
+    "Superficie",
+    "Resultado",
+    "Conteos",
+    "Versión del método"
+   ],
+   [
+    "2026-09-15T10:40:00-05:00",
+    "ficha",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "fichas=8 certificaciones=8 huecos=2",
+    "directorio-freelancers-setup 1.0.0"
+   ],
+   [
+    "2026-09-16T12:10:00-05:00",
+    "consulta",
+    "Valentina Ortuño",
+    "claude.ai",
+    "bien",
+    "",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-18T08:05:00-05:00",
+    "solicitud abierta",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "lista=4 excluidos=1 mensajes=4",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-18T08:52:00-05:00",
+    "ficha",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "respuestas=2 fichas=2",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-20T17:30:00-05:00",
+    "solicitud cerrada",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "fichas=1",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-22T08:00:00-05:00",
+    "barrido",
+    "Lucía Arredondo",
+    "rutina",
+    "bien",
+    "fichas=8 certificaciones=8 vencidas=0 vence7=1 vence30=1 vence60=0 sinfecha=1 sinsoporte=1",
+    "certification-expiry-tracker 1.0.0"
+   ],
+   [
+    "2026-09-22T15:05:00-05:00",
+    "consulta",
+    "Mateo Salcedo",
+    "claude.ai",
+    "bien",
+    "",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-24T09:10:00-05:00",
+    "solicitud abierta",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "lista=1 excluidos=0 mensajes=1",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-24T10:05:00-05:00",
+    "solicitud cerrada",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "etapa=sin-cubrir respuestas=1 fichas=1",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-24T11:30:00-05:00",
+    "ficha",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "propuestas=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-26T09:40:00-05:00",
+    "ficha",
+    "Valentina Ortuño",
+    "Claude Code",
+    "bien",
+    "propuestas=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-29T08:00:00-05:00",
+    "barrido",
+    "Lucía Arredondo",
+    "rutina",
+    "bien",
+    "fichas=8 certificaciones=8 vencidas=1 vence7=0 vence30=1 vence60=0 sinfecha=1 sinsoporte=1",
+    "certification-expiry-tracker 1.0.0"
+   ],
+   [
+    "2026-09-29T09:15:00-05:00",
+    "ficha",
+    "Mateo Salcedo",
+    "Claude Code",
+    "bien",
+    "propuestas-decididas=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-30T10:00:00-05:00",
+    "ficha",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "fichas=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-10-01T09:00:00-05:00",
+    "instalación",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "migracion=2.0.0 fichas=8 certificaciones=8 producciones=2 candidatos=5 propuestas=2",
+    "directorio-freelancers-setup 2.0.0"
+   ],
+   [
+    "2026-10-01T09:40:00-05:00",
+    "lista de la mañana",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "proyectos=0 hoy=0 manana=0 sin-confirmar=0 sin-respuesta=0 ventanas-vencidas=0 certificaciones=0 por-decidir=0 propuestas=1 notion=leida movidas=0",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-01T11:00:00-05:00",
+    "solicitud abierta",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "lista=1 excluidos=1 mensajes=1 alertas=0",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-01T11:30:00-05:00",
+    "solicitud actualizada",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "respuestas=1 fichas=1 etapa=confirmado",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-02T07:00:00-05:00",
+    "falla",
+    "Lucía Arredondo",
+    "rutina",
+    "falla",
+    "paso=notion error=sin-conector",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-02T07:00:00-05:00",
+    "lista de la mañana",
+    "Lucía Arredondo",
+    "rutina",
+    "bien",
+    "proyectos=1 hoy=0 manana=0 sin-confirmar=0 sin-respuesta=0 ventanas-vencidas=0 certificaciones=0 por-decidir=0 propuestas=1 notion=no-leida movidas=0",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-02T12:30:00-05:00",
+    "solicitud abierta",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "etapa=por-cubrir lista=0",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-03T10:15:00-05:00",
+    "consulta",
+    "Valentina Ortuño",
+    "claude.ai",
+    "bien",
+    "",
+    "certification-expiry-tracker 2.0.0"
+   ],
+   [
+    "2026-10-05T07:00:00-05:00",
+    "lista de la mañana",
+    "Lucía Arredondo",
+    "rutina",
+    "bien",
+    "proyectos=2 hoy=0 manana=0 sin-confirmar=0 sin-respuesta=0 ventanas-vencidas=0 certificaciones=2 por-decidir=0 propuestas=1 notion=leida movidas=0",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-05T10:30:00-05:00",
+    "solicitud abierta",
+    "Lucía Arredondo",
+    "Claude Code",
+    "bien",
+    "lista=2 excluidos=3 mensajes=2 alertas=1",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-05T16:45:00-05:00",
+    "consulta",
+    "Mateo Salcedo",
+    "claude.ai",
+    "bien",
+    "",
+    "production-pool-roster 2.0.0"
+   ]
+  ]
+ }
+}

@@ -1,9 +1,9 @@
 # Certificaciones
 
 Las certificaciones que <Organización> reconoce, con el nombre que usa el equipo. El
-rastreador de vencimientos compara las fichas contra esta lista y los tramos de abajo; una
-certificación que aparezca en una ficha y no esté acá se reporta para que el equipo decida si
-entra.
+rastreador de vencimientos compara las filas de la pestaña `certificaciones` de
+`directorio-datos` contra esta lista y los tramos de abajo; una certificación que aparezca en
+la hoja y no esté acá se reporta para que el equipo decida si entra.
 
 <!-- Vigente desde AAAA-MM-DD (origen: entrevista de instalación) -->
 
@@ -17,8 +17,8 @@ entra.
 
 ## Tramos de aviso
 
-El barrido semanal clasifica cada certificación de cada ficha en exactamente uno de estos
-tramos, contando desde el día del barrido:
+La revisión semanal clasifica cada fila vigente de la pestaña `certificaciones` en exactamente
+uno de estos tramos, contando desde el día de la revisión:
 
 | Tramo | Significa |
 |---|---|
@@ -26,10 +26,10 @@ tramos, contando desde el día del barrido:
 | vence en 7 días | vence en los próximos 7 días |
 | vence en 30 días | vence entre 8 y 30 días |
 | vence en 60 días | vence entre 31 y 60 días |
-| sin fecha | la ficha la nombra pero no dice cuándo vence; nunca cuenta como vigente |
+| sin fecha | la fila no dice cuándo vence; nunca cuenta como vigente |
 | sin soporte | tiene fecha pero no hay documento en `freelancers/soportes/` |
 
-Lo que vence después de 60 días no se reporta; sigue en la ficha.
+Lo que vence después de 60 días no se reporta; sigue en la hoja.
 
 ## Regla de vigencia
 

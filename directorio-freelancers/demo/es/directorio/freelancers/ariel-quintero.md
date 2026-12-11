@@ -6,13 +6,7 @@
 
 ## Datos
 
-```
-nombre: Ariel Quintero
-canal: Messenger
-contacto: perfil "Faro Norte Producción" en Messenger
-idioma: español
-estado: activo
-```
+Fila de Ariel Quintero en `datos/freelancers.csv`; certificaciones en `datos/certificaciones.csv`.
 
 ## Especialidades
 
@@ -24,13 +18,6 @@ estado: activo
 - No asignarle edición con plazo corto. (2026-09-15, lo dijo Lucía Arredondo)
 - No asignarle gráficas con texto. (2026-09-15, lo dijo Lucía Arredondo; Reformulado como restricción de asignación el 2026-09-15)
 
-## Certificaciones
-
-| Certificación | Emisor | Vence | Soporte |
-|---|---|---|---|
-| curso de trabajo en alturas | Centro de Formación Industrial de Ciudad Puerto | 2027-03-15 | `soportes/ariel-quintero-curso-alturas-2027-03.pdf` |
-| curso de seguridad en obra | Cámara de la Construcción de Ciudad Puerto | 2026-11-30 | `soportes/ariel-quintero-curso-seguridad-obra-2026-11.pdf` |
-
 ## Confiabilidad (hechos)
 
 - 2026-09-18 · Respondió en 12 minutos a la solicitud de la nave industrial. (lo registró coordinación)
@@ -39,6 +26,7 @@ estado: activo
 ## Producciones
 
 - 2026-09-19 · fotografía nave industrial · en lista corta, posición 1 · respondió sí · quedó
+- 2026-10-14 · fotografía cimentación torre Bahía · en lista corta, posición 1 · propuesto, espera la decisión de coordinación
 
 ## Notas del equipo
 
@@ -46,4 +34,21 @@ estado: activo
 
 ## Historial
 
-Sin entradas. Esta ficha nace el 2026-09-15.
+Esta ficha nace el 2026-09-15.
+
+### 2026-10-01 · Datos y Certificaciones
+
+Migración a la versión 2.0.0 del directorio (lo pidió Lucía Arredondo): el bloque de datos pasó a la fila de Ariel Quintero en `datos/freelancers.csv` y la tabla de certificaciones a `datos/certificaciones.csv`; la sección Certificaciones ya no va en la ficha. Texto anterior de las dos secciones:
+
+```
+nombre: Ariel Quintero
+canal: Messenger
+contacto: perfil "Faro Norte Producción" en Messenger
+idioma: español
+estado: activo
+```
+
+| Certificación | Emisor | Vence | Soporte |
+|---|---|---|---|
+| curso de trabajo en alturas | Centro de Formación Industrial de Ciudad Puerto | 2027-03-15 | `soportes/ariel-quintero-curso-alturas-2027-03.pdf` |
+| curso de seguridad en obra | Cámara de la Construcción de Ciudad Puerto | 2026-11-30 | `soportes/ariel-quintero-curso-seguridad-obra-2026-11.pdf` |

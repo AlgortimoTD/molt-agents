@@ -33,7 +33,7 @@ por línea.>
 - Una certificación exigida vencida o sin fecha a la fecha de la producción. Siempre.
 - Un límite de asignación de su ficha que choque con el trabajo (por ejemplo "no editar con
   plazo corto" para una edición de un día).
-- Estado `en pausa` o `no volver a llamar` en su ficha.
+- Estado `en pausa` o `no volver a llamar` en su fila de la pestaña `freelancers`.
 - <Cualquier otra regla propia de la organización.>
 
 ## Historial

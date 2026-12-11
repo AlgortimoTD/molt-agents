@@ -34,7 +34,7 @@ pastes and sends it from their phone.
 
 ## Example (English, WhatsApp)
 
-> Hi Bel, are you available tomorrow, Tuesday October 7, from 7:00 to 11:00 to photograph
+> Hi Bel, are you available tomorrow, Wednesday October 7, from 7:00 to 11:00 to photograph
 > the beams of the new bridge on the north road? A valid safety course is required. Could
 > you confirm before 9:00 today? Thanks, Lucía.
 

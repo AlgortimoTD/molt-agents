@@ -1,0 +1,675 @@
+{
+ "tabs": {
+  "candidates": [
+   [
+    "Production",
+    "Person",
+    "Order",
+    "Why",
+    "Alert",
+    "Decision",
+    "Answer",
+    "Time",
+    "Decided by"
+   ],
+   [
+    "2026-09-19-industrial-warehouse-photography",
+    "Ariel Quintero",
+    "1",
+    "preferred for the type per the rules",
+    "",
+    "approved",
+    "yes",
+    "2026-09-18T08:20:00-05:00",
+    "Lucía Arredondo · 2026-09-18"
+   ],
+   [
+    "2026-09-19-industrial-warehouse-photography",
+    "Bel Casas",
+    "2",
+    "second principal",
+    "",
+    "approved",
+    "no",
+    "2026-09-18T08:48:00-05:00",
+    "Lucía Arredondo · 2026-09-18"
+   ],
+   [
+    "2026-09-19-industrial-warehouse-photography",
+    "Dani Rueda",
+    "3",
+    "third principal",
+    "",
+    "proposed",
+    "not written to (Ariel got it first)",
+    "",
+    ""
+   ],
+   [
+    "2026-09-19-industrial-warehouse-photography",
+    "Greta Molano",
+    "4",
+    "does construction site photography per her card, not a principal",
+    "construction safety course with no supporting document (expires 2027-01-20)",
+    "proposed",
+    "not written to (Ariel got it first)",
+    "",
+    ""
+   ],
+   [
+    "2026-09-26-east-warehouse-drone-footage",
+    "Greta Molano",
+    "1",
+    "preferred and only principal of the type per the rules",
+    "",
+    "approved",
+    "no",
+    "2026-09-24T09:55:00-05:00",
+    "Lucía Arredondo · 2026-09-24"
+   ],
+   [
+    "2026-10-09-supplier-forum-video",
+    "Dani Rueda",
+    "1",
+    "second principal of the type; the preferred one, Hugo Pinel, is paused",
+    "",
+    "approved",
+    "yes",
+    "2026-10-01T11:25:00-05:00",
+    "Lucía Arredondo · 2026-10-01"
+   ],
+   [
+    "2026-10-14-bahia-tower-foundation-photography",
+    "Ariel Quintero",
+    "1",
+    "preferred for the type per the rules",
+    "",
+    "proposed",
+    "",
+    "",
+    ""
+   ],
+   [
+    "2026-10-14-bahia-tower-foundation-photography",
+    "Greta Molano",
+    "2",
+    "does construction site photography per her card, not a principal",
+    "construction safety course with no supporting document (expires 2027-01-20)",
+    "proposed",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "certifications": [
+   [
+    "Person",
+    "Certification",
+    "Issuer",
+    "Expires",
+    "Document",
+    "Standing",
+    "Recorded",
+    "By"
+   ],
+   [
+    "Ariel Quintero",
+    "heights course",
+    "Port City Industrial Training Center",
+    "2027-03-15",
+    "ariel-quintero-heights-course-2027-03.pdf",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Ariel Quintero",
+    "construction safety course",
+    "Port City Construction Chamber",
+    "2026-11-30",
+    "ariel-quintero-construction-safety-course-2026-11.pdf",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Bel Casas",
+    "construction safety course",
+    "Port City Construction Chamber",
+    "2026-10-10",
+    "bel-casas-construction-safety-course-2026-10.pdf",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Dani Rueda",
+    "construction safety course",
+    "Port City Construction Chamber",
+    "2026-09-28",
+    "dani-rueda-construction-safety-course-2026-09.pdf",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Fausto Vera",
+    "heights course",
+    "Port City Industrial Training Center",
+    "2026-12-01",
+    "fausto-vera-heights-course-2026-12.pdf",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Fausto Vera",
+    "construction safety course",
+    "not recorded",
+    "undated",
+    "no supporting document",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Greta Molano",
+    "drone license",
+    "Port City Aeronautical Authority",
+    "2028-05-02",
+    "greta-molano-drone-license-2028-05.pdf",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ],
+   [
+    "Greta Molano",
+    "construction safety course",
+    "Port City Construction Chamber",
+    "2027-01-20",
+    "no supporting document",
+    "current",
+    "2026-09-15",
+    "Lucía Arredondo"
+   ]
+  ],
+  "freelancers": [
+   [
+    "Name",
+    "Status",
+    "Specialties",
+    "Channel",
+    "Contact",
+    "Language",
+    "Card",
+    "Updated",
+    "By"
+   ],
+   [
+    "Ariel Quintero",
+    "active",
+    "director of photography; construction site photography",
+    "Messenger",
+    "\"North Beacon Production\" profile on Messenger",
+    "Spanish",
+    "freelancers/ariel-quintero.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Bel Casas",
+    "active",
+    "construction site photography; product photography",
+    "WhatsApp",
+    "\"NB Production\" group on WhatsApp",
+    "English",
+    "freelancers/bel-casas.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Dani Rueda",
+    "active",
+    "camera operator; construction site photography",
+    "WhatsApp",
+    "\"NB Production\" group on WhatsApp",
+    "Spanish",
+    "freelancers/dani-rueda.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Emma Loiza",
+    "active",
+    "video editing; color correction",
+    "WhatsApp",
+    "\"NB Production\" group on WhatsApp",
+    "Spanish",
+    "freelancers/emma-loiza.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Fausto Vera",
+    "active",
+    "industrial photography; construction site photography",
+    "Messenger",
+    "\"North Beacon Production\" profile on Messenger",
+    "English",
+    "freelancers/fausto-vera.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Greta Molano",
+    "active",
+    "drone operator; construction site photography",
+    "WhatsApp",
+    "\"NB Production\" group on WhatsApp",
+    "Spanish",
+    "freelancers/greta-molano.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Hugo Pinel",
+    "paused",
+    "event camera operator",
+    "WhatsApp",
+    "\"NB Production\" group on WhatsApp",
+    "Spanish",
+    "freelancers/hugo-pinel.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ],
+   [
+    "Inés Robledo",
+    "active",
+    "motion graphics; video editing",
+    "WhatsApp",
+    "\"NB Production\" group on WhatsApp",
+    "English",
+    "freelancers/ines-robledo.md",
+    "2026-10-01",
+    "Lucía Arredondo"
+   ]
+  ],
+  "productions": [
+   [
+    "Id",
+    "Date",
+    "Project",
+    "Role",
+    "Requirements",
+    "Mode",
+    "Stage",
+    "Owner",
+    "Proposal (Notion)",
+    "Request",
+    "Updated"
+   ],
+   [
+    "2026-09-19-industrial-warehouse-photography",
+    "2026-09-19",
+    "Industrial warehouse photography",
+    "construction site photographer (1)",
+    "construction safety course valid on 2026-09-19",
+    "sequential",
+    "closed",
+    "Lucía Arredondo",
+    "https://notion.example/north-beacon/industrial-warehouse-photography",
+    "requests/2026-09-19-industrial-warehouse-photography.md",
+    "2026-09-20T17:30:00-05:00"
+   ],
+   [
+    "2026-09-26-east-warehouse-drone-footage",
+    "2026-09-26",
+    "East warehouse drone footage",
+    "drone operator (1)",
+    "drone license valid on 2026-09-26",
+    "sequential",
+    "unfilled",
+    "Lucía Arredondo",
+    "https://notion.example/north-beacon/east-warehouse-drone-footage",
+    "requests/2026-09-26-east-warehouse-drone-footage.md",
+    "2026-09-24T10:05:00-05:00"
+   ],
+   [
+    "2026-10-09-supplier-forum-video",
+    "2026-10-09",
+    "Supplier forum video",
+    "event camera operator (1)",
+    "none",
+    "simultaneous",
+    "confirmed",
+    "Lucía Arredondo",
+    "https://notion.example/north-beacon/supplier-forum-video",
+    "requests/2026-10-09-supplier-forum-video.md",
+    "2026-10-01T11:30:00-05:00"
+   ],
+   [
+    "2026-10-14-bahia-tower-foundation-photography",
+    "2026-10-14",
+    "Bahía tower foundation photography",
+    "construction site photographer (1)",
+    "construction safety course valid on 2026-10-14",
+    "sequential",
+    "candidates proposed",
+    "Lucía Arredondo",
+    "https://notion.example/north-beacon/bahia-tower-foundation-photography",
+    "requests/2026-10-14-bahia-tower-foundation-photography.md",
+    "2026-10-05T10:30:00-05:00"
+   ],
+   [
+    "2026-10-20-pier-3-expansion-photography",
+    "2026-10-20",
+    "Pier 3 expansion photography",
+    "construction site photographer (1)",
+    "construction safety course valid on 2026-10-20",
+    "sequential",
+    "to staff",
+    "Lucía Arredondo",
+    "https://notion.example/north-beacon/pier-3-expansion-photography",
+    "",
+    "2026-10-02T12:30:00-05:00"
+   ]
+  ],
+  "proposals": [
+   [
+    "Date",
+    "Type",
+    "Person",
+    "Proposed by",
+    "Reason",
+    "State",
+    "Decided by",
+    "Decision"
+   ],
+   [
+    "2026-09-24",
+    "addition",
+    "Inés Robledo",
+    "Lucía Arredondo",
+    "Card created by the coordinator; it stays active and waits for the approver's review.",
+    "to approve",
+    "",
+    ""
+   ],
+   [
+    "2026-09-26",
+    "do not call",
+    "Dani Rueda",
+    "Valentina Ortuño",
+    "Delivered the cooperative launch video one day after the agreed date (card, 2026-08-22).",
+    "discarded",
+    "Mateo Salcedo · 2026-09-29",
+    "2026-09-29: discarded. One day late, with its fact on the card, is no reason to take him out of the pool."
+   ]
+  ],
+  "state": [
+   [
+    "Run",
+    "Date and time",
+    "Report",
+    "Cards",
+    "Certifications",
+    "Result",
+    "Method version"
+   ],
+   [
+    "weekly run",
+    "2026-09-22T08:00:00-05:00",
+    "outputs/expiries-2026-09-22.md",
+    "8",
+    "8",
+    "ok",
+    "certification-expiry-tracker 1.0.0"
+   ],
+   [
+    "weekly run",
+    "2026-09-29T08:00:00-05:00",
+    "outputs/expiries-2026-09-29.md",
+    "8",
+    "8",
+    "ok",
+    "certification-expiry-tracker 1.0.0"
+   ]
+  ],
+  "usage": [
+   [
+    "Date and time",
+    "What",
+    "Who",
+    "Surface",
+    "Result",
+    "Counts",
+    "Method version"
+   ],
+   [
+    "2026-09-15T10:40:00-05:00",
+    "card",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "cards=8 certifications=8 gaps=2",
+    "directorio-freelancers-setup 1.0.0"
+   ],
+   [
+    "2026-09-16T12:10:00-05:00",
+    "question",
+    "Valentina Ortuño",
+    "claude.ai",
+    "ok",
+    "",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-18T08:05:00-05:00",
+    "request opened",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "shortlist=4 excluded=1 messages=4",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-18T08:52:00-05:00",
+    "card",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "answers=2 cards=2",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-20T17:30:00-05:00",
+    "request closed",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "cards=1",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-22T08:00:00-05:00",
+    "sweep",
+    "Lucía Arredondo",
+    "routine",
+    "ok",
+    "cards=8 certifications=8 expired=0 within7=1 within30=1 within60=0 undated=1 nodocument=1",
+    "certification-expiry-tracker 1.0.0"
+   ],
+   [
+    "2026-09-22T15:05:00-05:00",
+    "question",
+    "Mateo Salcedo",
+    "claude.ai",
+    "ok",
+    "",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-24T09:10:00-05:00",
+    "request opened",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "shortlist=1 excluded=0 messages=1",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-24T10:05:00-05:00",
+    "request closed",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "stage=unfilled answers=1 cards=1",
+    "availability-request-drafter 1.0.0"
+   ],
+   [
+    "2026-09-24T11:30:00-05:00",
+    "card",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "proposals=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-26T09:40:00-05:00",
+    "card",
+    "Valentina Ortuño",
+    "Claude Code",
+    "ok",
+    "proposals=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-29T08:00:00-05:00",
+    "sweep",
+    "Lucía Arredondo",
+    "routine",
+    "ok",
+    "cards=8 certifications=8 expired=1 within7=0 within30=1 within60=0 undated=1 nodocument=1",
+    "certification-expiry-tracker 1.0.0"
+   ],
+   [
+    "2026-09-29T09:15:00-05:00",
+    "card",
+    "Mateo Salcedo",
+    "Claude Code",
+    "ok",
+    "proposals-decided=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-09-30T10:00:00-05:00",
+    "card",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "cards=1",
+    "production-pool-roster 1.0.0"
+   ],
+   [
+    "2026-10-01T09:00:00-05:00",
+    "setup",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "migration=2.0.0 cards=8 certifications=8 productions=2 candidates=5 proposals=2",
+    "directorio-freelancers-setup 2.0.0"
+   ],
+   [
+    "2026-10-01T09:40:00-05:00",
+    "morning list",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "projects=0 today=0 tomorrow=0 unconfirmed=0 unanswered=0 expired-windows=0 certifications=0 to-decide=0 proposals=1 notion=read moved=0",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-01T11:00:00-05:00",
+    "request opened",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "shortlist=1 excluded=1 messages=1 alerts=0",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-01T11:30:00-05:00",
+    "request updated",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "answers=1 cards=1 stage=confirmed",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-02T07:00:00-05:00",
+    "failure",
+    "Lucía Arredondo",
+    "routine",
+    "failed",
+    "step=notion error=no-connector",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-02T07:00:00-05:00",
+    "morning list",
+    "Lucía Arredondo",
+    "routine",
+    "ok",
+    "projects=1 today=0 tomorrow=0 unconfirmed=0 unanswered=0 expired-windows=0 certifications=0 to-decide=0 proposals=1 notion=not-read moved=0",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-02T12:30:00-05:00",
+    "request opened",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "stage=to-staff shortlist=0",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-03T10:15:00-05:00",
+    "question",
+    "Valentina Ortuño",
+    "claude.ai",
+    "ok",
+    "",
+    "certification-expiry-tracker 2.0.0"
+   ],
+   [
+    "2026-10-05T07:00:00-05:00",
+    "morning list",
+    "Lucía Arredondo",
+    "routine",
+    "ok",
+    "projects=2 today=0 tomorrow=0 unconfirmed=0 unanswered=0 expired-windows=0 certifications=2 to-decide=0 proposals=1 notion=read moved=0",
+    "production-daily-brief 1.0.0"
+   ],
+   [
+    "2026-10-05T10:30:00-05:00",
+    "request opened",
+    "Lucía Arredondo",
+    "Claude Code",
+    "ok",
+    "shortlist=2 excluded=3 messages=2 alerts=1",
+    "availability-request-drafter 2.0.0"
+   ],
+   [
+    "2026-10-05T16:45:00-05:00",
+    "question",
+    "Mateo Salcedo",
+    "claude.ai",
+    "ok",
+    "",
+    "production-pool-roster 2.0.0"
+   ]
+  ]
+ }
+}

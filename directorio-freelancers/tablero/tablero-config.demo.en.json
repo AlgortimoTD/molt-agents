@@ -1,0 +1,49 @@
+{
+ "lang": "en",
+ "directory": "North Beacon Productions production directory",
+ "mode": "demo",
+ "today": "2026-10-06",
+ "timezone": "America/Chicago",
+ "spreadsheetId": "",
+ "tabs": {
+  "freelancers": "freelancers",
+  "certifications": "certifications",
+  "productions": "productions",
+  "candidates": "candidates",
+  "proposals": "proposals",
+  "usage": "usage",
+  "state": "state"
+ },
+ "states": {
+  "stageToStaff": "to staff",
+  "stageProposed": "candidates proposed",
+  "stageApproved": "approved",
+  "stageConfirmed": "confirmed",
+  "stageInProduction": "in production",
+  "stageClosed": "closed",
+  "stageUnfilled": "unfilled",
+  "decisionProposed": "proposed",
+  "decisionApproved": "approved",
+  "decisionDiscarded": "discarded",
+  "proposalPending": "to approve",
+  "proposalApproved": "approved",
+  "proposalDiscarded": "discarded",
+  "resultGood": "ok",
+  "resultNoChange": "no change",
+  "resultFailed": "failed",
+  "usageQuestion": "question",
+  "usageSweep": "sweep",
+  "usageAudit": "audit",
+  "usageBrief": "morning list",
+  "usageRequestOpen": "request opened",
+  "usageRequestUpdate": "request updated",
+  "usageRequestClose": "request closed",
+  "usageCard": "card",
+  "usageSetup": "setup",
+  "usageFailure": "failure",
+  "usageBoard": "board"
+ },
+ "links": {
+  "brief": ""
+ }
+}

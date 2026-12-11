@@ -22,11 +22,11 @@ can be the same person). This table outranks the one in `CLAUDE.md`.
 
 <How many freelancers the organization has today, in which specialties (photography, video,
 editing, cinematography, sound, drone, ...), and through which channel they answer. What is
-not known stays as a gap in `memory.md`; it is not invented.>
+not known stays as a gap in `memory`; it is not invented.>
 
 ## Time zone
 
-<IANA zone, for example America/Chicago.> The times in requests and reports use this zone.
+<IANA zone> The times in requests and reports use this zone.
 
 ## History
 

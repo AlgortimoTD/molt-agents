@@ -6,13 +6,7 @@
 
 ## Data
 
-```
-name: Fausto Vera
-channel: Messenger
-contact: "North Beacon Production" profile on Messenger
-language: English
-status: active
-```
+Fausto Vera's row in `data/freelancers.csv`; certifications in `data/certifications.csv`.
 
 ## Specialties
 
@@ -22,13 +16,6 @@ status: active
 ## Assignment limits
 
 No limits recorded.
-
-## Certifications
-
-| Certification | Issuer | Expires | Document |
-|---|---|---|---|
-| heights course | Port City Industrial Training Center | 2026-12-01 | `documents/fausto-vera-heights-course-2026-12.pdf` |
-| construction safety course | not recorded | undated | no supporting document |
 
 ## Reliability (facts)
 
@@ -44,4 +31,21 @@ No shoots recorded in the directory.
 
 ## History
 
-No entries. This card is born on 2026-09-15.
+This card is born on 2026-09-15.
+
+### 2026-10-01 · Data and Certifications
+
+Migration to version 2.0.0 of the directory (asked by Lucía Arredondo): the data block moved to Fausto Vera's row in `data/freelancers.csv` and the certifications table to `data/certifications.csv`; the Certifications section is no longer on the card. Previous text of both sections:
+
+```
+name: Fausto Vera
+channel: Messenger
+contact: "North Beacon Production" profile on Messenger
+language: English
+status: active
+```
+
+| Certification | Issuer | Expires | Document |
+|---|---|---|---|
+| heights course | Port City Industrial Training Center | 2026-12-01 | `documents/fausto-vera-heights-course-2026-12.pdf` |
+| construction safety course | not recorded | undated | no supporting document |

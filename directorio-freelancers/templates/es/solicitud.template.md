@@ -1,13 +1,13 @@
 # <Producción> · <AAAA-MM-DD>
 
-Estado: abierta
 Abierta el AAAA-MM-DD HH:MM por <quién, de la tabla de roles>
+Producción en la hoja: `AAAA-MM-DD-<produccion>`, fila de la pestaña `producciones` de `directorio-datos`. La etapa y los candidatos viven en la hoja, no en este documento.
 
 ## Requisitos
 
 | Qué | Valor |
 |---|---|
-| Fecha y hora | AAAA-MM-DD HH:MM a HH:MM (zona <America/Chicago>) |
+| Fecha y hora | AAAA-MM-DD HH:MM a HH:MM (zona <zona IANA>) |
 | Lugar | <lugar> |
 | Trabajo | <qué se va a hacer> |
 | Rol que se necesita | <fotógrafo, camarógrafo, editor, ...> y cuántas personas |
@@ -28,7 +28,7 @@ Abierta el AAAA-MM-DD HH:MM por <quién, de la tabla de roles>
 
 | Persona | Razón |
 |---|---|
-| <Nombre> | <curso de seguridad vencido el AAAA-MM-DD (ficha)> |
+| <Nombre> | <curso de seguridad vencido el AAAA-MM-DD (pestaña certificaciones)> |
 | <Nombre> | <límite de asignación: no editar con plazo corto (ficha, AAAA-MM-DD)> |
 
 ## Mensajes
@@ -41,9 +41,7 @@ Abierta el AAAA-MM-DD HH:MM por <quién, de la tabla de roles>
 
 ## Respuestas
 
-| Hora | Persona | Respuesta | Registrada por |
-|---|---|---|---|
-| HH:MM | <Nombre> | <sí | no | sin respuesta en la ventana> | <quién> |
+- HH:MM · <persona> · <sí | no | sin respuesta> · registró <quién>
 
 ## Quién quedó
 
@@ -59,9 +57,7 @@ Abierta el AAAA-MM-DD HH:MM por <quién, de la tabla de roles>
 
 Cerrada el AAAA-MM-DD por <quién>.
 
-| Persona | Cómo entregó (hecho con fecha) | Pasó a su ficha |
-|---|---|---|
-| <Nombre> | <entregó el material el AAAA-MM-DD, a tiempo> | sí |
+- <persona> · <hecho con fecha: entregó el material el AAAA-MM-DD, a tiempo> · pasó a su ficha
 
 ## Historial
 

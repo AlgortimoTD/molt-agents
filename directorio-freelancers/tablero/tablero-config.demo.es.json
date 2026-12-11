@@ -1,0 +1,49 @@
+{
+ "lang": "es",
+ "directory": "Directorio de producción de Faro Norte Producciones",
+ "mode": "demo",
+ "today": "2026-10-06",
+ "timezone": "America/Chicago",
+ "spreadsheetId": "",
+ "tabs": {
+  "freelancers": "freelancers",
+  "certifications": "certificaciones",
+  "productions": "producciones",
+  "candidates": "candidatos",
+  "proposals": "propuestas",
+  "usage": "uso",
+  "state": "estado"
+ },
+ "states": {
+  "stageToStaff": "por cubrir",
+  "stageProposed": "candidatos propuestos",
+  "stageApproved": "aprobado",
+  "stageConfirmed": "confirmado",
+  "stageInProduction": "en producción",
+  "stageClosed": "cerrada",
+  "stageUnfilled": "sin cubrir",
+  "decisionProposed": "propuesto",
+  "decisionApproved": "aprobado",
+  "decisionDiscarded": "descartado",
+  "proposalPending": "por aprobar",
+  "proposalApproved": "aprobada",
+  "proposalDiscarded": "descartada",
+  "resultGood": "bien",
+  "resultNoChange": "sin cambios",
+  "resultFailed": "falla",
+  "usageQuestion": "consulta",
+  "usageSweep": "barrido",
+  "usageAudit": "auditoría",
+  "usageBrief": "lista de la mañana",
+  "usageRequestOpen": "solicitud abierta",
+  "usageRequestUpdate": "solicitud actualizada",
+  "usageRequestClose": "solicitud cerrada",
+  "usageCard": "ficha",
+  "usageSetup": "instalación",
+  "usageFailure": "falla",
+  "usageBoard": "tablero"
+ },
+ "links": {
+  "brief": ""
+ }
+}

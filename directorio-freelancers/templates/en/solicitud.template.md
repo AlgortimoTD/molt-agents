@@ -1,13 +1,13 @@
 # <Shoot> · <YYYY-MM-DD>
 
-Status: open
 Opened on YYYY-MM-DD HH:MM by <who, from the roles table>
+Shoot in the sheet: `YYYY-MM-DD-<shoot>`, row of the `productions` tab of `directory-data`. The stage and the candidates live in the sheet, not in this document.
 
 ## Requirements
 
 | What | Value |
 |---|---|
-| Date and time | YYYY-MM-DD HH:MM to HH:MM (zone <America/Chicago>) |
+| Date and time | YYYY-MM-DD HH:MM to HH:MM (zone <IANA zone>) |
 | Place | <place> |
 | Job | <what will be done> |
 | Role needed | <photographer, camera operator, editor, ...> and how many people |
@@ -28,7 +28,7 @@ Opened on YYYY-MM-DD HH:MM by <who, from the roles table>
 
 | Person | Reason |
 |---|---|
-| <Name> | <safety course expired on YYYY-MM-DD (card)> |
+| <Name> | <safety course expired on YYYY-MM-DD (certifications tab)> |
 | <Name> | <assignment limit: no short-deadline editing (card, YYYY-MM-DD)> |
 
 ## Messages
@@ -41,9 +41,7 @@ Opened on YYYY-MM-DD HH:MM by <who, from the roles table>
 
 ## Answers
 
-| Time | Person | Answer | Logged by |
-|---|---|---|---|
-| HH:MM | <Name> | <yes | no | no answer within the window> | <who> |
+- HH:MM · <person> · <yes | no | no answer> · logged by <who>
 
 ## Who got it
 
@@ -59,9 +57,7 @@ Opened on YYYY-MM-DD HH:MM by <who, from the roles table>
 
 Closed on YYYY-MM-DD by <who>.
 
-| Person | How they delivered (dated fact) | Went to their card |
-|---|---|---|
-| <Name> | <delivered the material on YYYY-MM-DD, on time> | yes |
+- <person> · <dated fact: delivered the material on YYYY-MM-DD, on time> · went to their card
 
 ## History
 

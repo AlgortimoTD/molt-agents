@@ -39,7 +39,7 @@ Abierta el 2026-09-18 08:05 por Lucía Arredondo (coordinación de producción)
 
 > BORRADOR: para pegar y enviar desde tu teléfono. Este agente no envía nada.
 >
-> Hola Ariel, ¿tienes disponible mañana viernes 19 de septiembre de 9:00 a 13:00 para
+> Hola Ariel, ¿tienes disponible mañana sábado 19 de septiembre de 9:00 a 13:00 para
 > fotografiar la estructura de la nave del parque logístico del sur? Exige curso de seguridad
 > en obra vigente. ¿Me confirmas antes de las 10:00 de hoy? Gracias, Lucía.
 
@@ -47,7 +47,7 @@ Abierta el 2026-09-18 08:05 por Lucía Arredondo (coordinación de producción)
 
 > BORRADOR: para pegar y enviar desde tu teléfono. Este agente no envía nada.
 >
-> Hi Bel, are you available tomorrow, Friday September 19, from 9:00 to 13:00 to photograph
+> Hi Bel, are you available tomorrow, Saturday September 19, from 9:00 to 13:00 to photograph
 > the finished structure at the south logistics park? A valid safety course is required.
 > Could you confirm within the next two hours? Thanks, Lucía.
 
@@ -55,7 +55,7 @@ Abierta el 2026-09-18 08:05 por Lucía Arredondo (coordinación de producción)
 
 > BORRADOR: para pegar y enviar desde tu teléfono. Este agente no envía nada.
 >
-> Hola Dani, ¿tienes disponible mañana viernes 19 de septiembre de 9:00 a 13:00 para
+> Hola Dani, ¿tienes disponible mañana sábado 19 de septiembre de 9:00 a 13:00 para
 > fotografiar la estructura de la nave del parque logístico del sur? Exige curso de seguridad
 > en obra vigente. ¿Me confirmas en las próximas dos horas? Gracias, Lucía.
 
@@ -63,16 +63,14 @@ Abierta el 2026-09-18 08:05 por Lucía Arredondo (coordinación de producción)
 
 > BORRADOR: para pegar y enviar desde tu teléfono. Este agente no envía nada.
 >
-> Hola Greta, ¿tienes disponible mañana viernes 19 de septiembre de 9:00 a 13:00 para
+> Hola Greta, ¿tienes disponible mañana sábado 19 de septiembre de 9:00 a 13:00 para
 > fotografiar la estructura de la nave del parque logístico del sur? Exige curso de seguridad
 > en obra vigente. ¿Me confirmas en las próximas dos horas? Gracias, Lucía.
 
 ## Respuestas
 
-| Hora | Persona | Respuesta | Registrada por |
-|---|---|---|---|
-| 08:20 | Ariel Quintero | sí | Lucía Arredondo |
-| 08:48 | Bel Casas | no (el mensaje salió a la vez porque Lucía prefirió asegurar; se registra igual) | Lucía Arredondo |
+- 08:20 · Ariel Quintero · sí · registró Lucía Arredondo
+- 08:48 · Bel Casas · no (el mensaje salió a la vez porque Lucía prefirió asegurar; se registra igual) · registró Lucía Arredondo
 
 ## Quién quedó
 
@@ -82,7 +80,7 @@ Ariel Quintero, confirmado el 2026-09-18 08:20.
 
 > BORRADOR: para pegar y enviar desde tu teléfono. Este agente no envía nada.
 >
-> Fotografía nave industrial · viernes 19 de septiembre de 2026, 9:00 a 13:00 · parque
+> Fotografía nave industrial · sábado 19 de septiembre de 2026, 9:00 a 13:00 · parque
 > logístico del sur, nave principal · fotógrafo: Ariel Quintero · requisito: curso de
 > seguridad en obra vigente · contacto en sitio: Lucía.
 
@@ -90,9 +88,7 @@ Ariel Quintero, confirmado el 2026-09-18 08:20.
 
 Cerrada el 2026-09-20 por Lucía Arredondo.
 
-| Persona | Cómo entregó (hecho con fecha) | Pasó a su ficha |
-|---|---|---|
-| Ariel Quintero | entregó el material el 2026-09-20, el mismo día acordado | sí |
+- Ariel Quintero · entregó el material el 2026-09-20, el mismo día acordado · pasó a su ficha
 
 ## Historial
 

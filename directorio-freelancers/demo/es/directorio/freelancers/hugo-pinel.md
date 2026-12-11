@@ -6,16 +6,9 @@
 
 ## Datos
 
-```
-nombre: Hugo Pinel
-canal: WhatsApp
-contacto: grupo "Producción FN" en WhatsApp
-idioma: español
-estado: en pausa
-```
+Fila de Hugo Pinel en `datos/freelancers.csv`; certificaciones en `datos/certificaciones.csv`.
 
-Estado `en pausa` desde el 2026-09-30 hasta el 2026-11-15: fuera del país. (lo dijo Lucía
-Arredondo el 2026-09-30)
+En pausa desde el 2026-09-30 hasta el 2026-11-15: fuera del país. (lo dijo Lucía Arredondo el 2026-09-30)
 
 ## Especialidades
 
@@ -24,10 +17,6 @@ Arredondo el 2026-09-30)
 ## Límites de asignación
 
 Sin límites registrados.
-
-## Certificaciones
-
-Sin certificaciones registradas; su trabajo no exige ninguna.
 
 ## Confiabilidad (hechos)
 
@@ -42,6 +31,23 @@ Sin certificaciones registradas; su trabajo no exige ninguna.
 Sin notas.
 
 ## Historial
+
+### 2026-10-01 · Datos y Certificaciones
+
+Migración a la versión 2.0.0 del directorio (lo pidió Lucía Arredondo): el bloque de datos pasó a la fila de Hugo Pinel en `datos/freelancers.csv` y la tabla de certificaciones a `datos/certificaciones.csv`; la sección Certificaciones ya no va en la ficha. Texto anterior de las dos secciones:
+
+```
+nombre: Hugo Pinel
+canal: WhatsApp
+contacto: grupo "Producción FN" en WhatsApp
+idioma: español
+estado: en pausa
+```
+
+Estado `en pausa` desde el 2026-09-30 hasta el 2026-11-15: fuera del país. (lo dijo Lucía
+Arredondo el 2026-09-30)
+
+Sin certificaciones registradas; su trabajo no exige ninguna.
 
 ### 2026-09-30 · Datos
 

@@ -1,26 +1,34 @@
 {
-  "stamped_at": "2026-10-05T22:21:16Z",
+  "stamped_at": "2026-11-17T20:04:02Z",
   "source": "catalogs/global/<slug>/skill in the platform monorepo",
   "skills": {
     "directorio-freelancers-setup": {
-      "version": "1.0.0",
-      "skill_md_sha256": "842f17b79be4a837d6c1d9301fa7cede3a924e593cf96028bd758dd8325e460f"
+      "version": "2.0.0",
+      "skill_md_sha256": "688fdfe161c5264343851345e7fb13cf200d75618f90e8cd00a068f567924cd4"
     },
     "directorio-freelancers-audit": {
-      "version": "1.0.0",
-      "skill_md_sha256": "a17c83987fad8c745e87eb50febc11548234f723ef3649b71ca86d73cdd5a45a"
+      "version": "2.0.0",
+      "skill_md_sha256": "f79b49b76c5e77ed015228d5eb057d78dcf311d8d054fe810d4e179a28981a82"
     },
     "production-pool-roster": {
-      "version": "1.0.0",
-      "skill_md_sha256": "18b53479a4738163385d72ce5114b147239dd5f444a8657f421fe9b9d901c607"
+      "version": "2.0.0",
+      "skill_md_sha256": "670cd4e54af90781944bd91b85614ba1ff5b66c5caec1a0cf424bfa48e17e84b"
     },
     "certification-expiry-tracker": {
-      "version": "1.0.0",
-      "skill_md_sha256": "d66165db94d5b323cca5b2a957a19f66b2e5cf016fcf81475743f36b00cc6b4a"
+      "version": "2.0.0",
+      "skill_md_sha256": "8253bc87698e36c3f390752370d8d8178a02c299e83e934b2b9ca7f8d5dc3c81"
     },
     "availability-request-drafter": {
+      "version": "2.0.0",
+      "skill_md_sha256": "ebb327c44864ffb8bbc97faa6b135db9d8c286bb2201d8d812eda3b44b011016"
+    },
+    "production-daily-brief": {
       "version": "1.0.0",
-      "skill_md_sha256": "b51c232ba2b1c518f48fd78d1062e7547f40a1b5838dddad51a074a11b0c6ee8"
+      "skill_md_sha256": "d96ef2988d3c6b604ac4548e186378fae5a76c0867e93e47ecdbe6d4252469d2"
+    },
+    "directorio-freelancers-board": {
+      "version": "1.0.0",
+      "skill_md_sha256": "7ab4b6cdfadfae8f8397266383841580d4bd807d90b11ef8024f942151d78cfb"
     }
   }
 }

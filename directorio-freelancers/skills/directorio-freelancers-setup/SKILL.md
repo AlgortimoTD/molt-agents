@@ -1,39 +1,49 @@
 ---
 name: directorio-freelancers-setup
 description: >-
-  v1.0.0 · Zero-command onboarding of a production team's freelancer directory in Spanish or
-  English. Asks the language first (mandatory, final) and writes every file and field in it.
-  Mounts the Google Drive folder, interviews the team (who coordinates and approves, the pool
-  person by person, job types with principals and required certifications, tone per channel),
-  turns a pasted list into cards, schedules the weekly certification sweep and runs it once as
-  the heartbeat, then says what the directory knows and does not. Also seeds the demo company.
-  The person never runs a command. Use it whenever someone wants to install, set up or try the
+  v2.0.0 · Zero-command onboarding of a production team's freelancer directory in Spanish or
+  English. Asks the language first (mandatory, final) and writes every name in it. Puts the
+  directory in a Google shared drive with its data sheet (seven tabs) and one Google Doc per
+  card, interviews the team (roles, the pool person by person, job types, certifications, tone,
+  the two routines, the Notion proposals), copies into the folder the method the routines
+  follow, schedules the weekly review and the morning list with their literal prompts and runs
+  each twice as the heartbeat, applies every role's Drive permissions in the browser and reads
+  them back, publishes the board, and says what the directory knows and does not. Also changes
+  who holds a role (approver only), refreshes the method copy, migrates leftover 1.x files and
+  seeds the demo company. The
+  person never runs a command. Use it whenever someone wants to install, set up or try the
   freelancer directory, or when another skill cannot find a directory folder. Triggers: "quiero
   instalarlo", "instala el directorio de freelancers", "configura el directorio de producción",
-  "puebla el directorio con la productora de ejemplo", "install the freelancer directory", "seed
-  the demo production company". [v1.0.0]
+  "puebla el directorio con la productora de ejemplo", "a partir de hoy <persona> coordina
+  producción", "actualiza el método", "migra los archivos 1.x", "install the freelancer
+  directory", "seed the demo production company", "<person> coordinates production from today",
+  "update the method", "migrate the 1.x files".
+  [v2.0.0]
 ---
 
 # directorio-freelancers-setup
 
-## Version 1.0.0
+## Version 2.0.0
 
 A production team's freelancer directory is a folder with memory: who they can call, for what,
-with which certifications and how each person has delivered, kept in files the team can read
-and correct. This skill creates that folder for a new organization, with the person doing
+with which certifications and how each person has delivered, kept where the team can read and
+correct it. This skill creates that folder for a new organization, with the person doing
 nothing but answering questions, pasting the list they already have, and clicking where their
-own identity is needed. When it finishes, the directory exists in the organization's Google
-Drive, readable and writable from every surface (Cowork, Claude Code, claude.ai on the web and
-on the phone), it already holds one card per freelancer the team named, the weekly sweep is
-scheduled and has run once, and the person knows exactly what the directory does not know yet.
+own identity is needed. When it finishes, the directory lives in a shared drive of the
+organization's Google Drive; what changes is in one Google Sheet and one Google Doc per card;
+the method the routines follow is copied inside the folder; the weekly review and the morning
+list are scheduled and have each run twice; every person has the Drive access of their role,
+applied and read back; the board is published; and the person knows exactly what the directory
+does not know yet.
 
 ## Guiding principle
 
 **The person does not run commands, does not create folders and does not edit files.** You
-execute everything executable and create every folder and file. The person only does the
-clicks that require their identity (signing in, authorizing a connector, confirming a time
-slot, sharing a folder), hands over what they already have, and answers the interview. You
-never ask for or type a password.
+execute everything executable and create every folder, file, sheet and Doc. The person only
+does the clicks that require their identity (signing in, authorizing a connector, confirming a
+routine's slot), hands over what they already have, and answers the interview. Sharing the
+folder is not one of those clicks: you apply the Drive permissions yourself in the browser,
+with the approver signed in (Phase 6). You never ask for or type a password.
 
 **Plain language, always.** The person installing may know nothing about computers. Do not
 name a language, package, repository, marketplace, connector protocol or error code to them;
@@ -41,28 +51,36 @@ say what the thing does. Whenever you find yourself about to ask the person to i
 configure something, install or configure it instead and ask only for the permission prompt.
 
 **Idempotent.** Phase 0 detects what already exists and skips it. Running this skill on an
-existing directory never creates a second one.
+existing directory never creates a second one, a second data sheet or a second card for the
+same person: search by name before every create.
 
 **Nothing of any organization lives in this skill.** Names, channels, job types, certifications
 and rules come from the interview and land in the directory's own files. Where this skill says
-"the production coordinator", the directory's `CLAUDE.md` says who that is.
+"the production coordinator" or "the approver", the directory's `{company}` says who that is.
 
 ## Where the pieces are
 
-This skill ships inside the `directorio-freelancers` plugin. Next to the plugin's `skills/`
-folder you will find:
+This skill ships with the `directorio-freelancers` agent, either as a plugin or as a package
+unpacked inside the directory folder (skills in `.claude/skills/`, everything else in
+`.claude/agentes/directorio-freelancers/`). Look in the package location first, then next to
+the plugin's `skills/` folder. In either place you will find:
 
 - `templates/es/` and `templates/en/`: what you fill to create the directory. Read
   `templates/README.md` first: it lists what each template becomes.
-- `templates/vocabulary.md`: the dictionary of every folder, file, heading, data field, state,
-  tier and role name, by key, in each language.
+- `templates/vocabulary.md`: the dictionary of every folder, file, tab, heading, state, tier and
+  role name, by key, in each language.
+- `templates/storage.md`: how the directory stores what changes (the data sheet, cards and
+  requests as Docs, reports created once, the usage row, the order of a run, the routines).
+  **Read it before your first write**, and follow it for every write of this skill.
+- the SKILL.md of `certification-expiry-tracker`, `directorio-freelancers-audit` and
+  `production-daily-brief`: the method you copy into the folder (Phase 3).
 - `demo/es/directorio/` and `demo/en/directory/`: the fictional production company for demo
-  mode, once per language, each with the names of its vocabulary column.
+  mode, once per language.
 - `docs/es/como-operar-el-directorio.md` and `docs/en/how-to-operate-the-directory.md`: the
   operating guide you copy into the directory.
 
-If you cannot find them (this skill was installed alone, without the plugin), stop and tell
-the person the directory comes as a plugin, then give them the one message to paste:
+If you cannot find them (this skill was installed alone), stop and tell the person the
+directory comes as a plugin, then give them the one message to paste:
 
 > Instala el directorio de freelancers de producción de mi empresa. Viene del marketplace
 > AlgortimoTD/molt-agents, plugin directorio-freelancers. Deja listo todo lo que necesite para
@@ -71,6 +89,17 @@ the person the directory comes as a plugin, then give them the one message to pa
 (In English: "Install my company's production freelancer directory. It comes from the
 marketplace AlgortimoTD/molt-agents, plugin directorio-freelancers. Get everything it needs
 ready and tell me when it is done, without explaining the technical details.")
+
+## Where the directory is used
+
+- **Claude Code, in the Claude desktop app (Code tab), with the directory folder open**: where
+  the team works (cards, requests, questions) and where this skill runs.
+- **A claude.ai project**: to consult from the phone. It reads the folder and the data sheet
+  through the connectors and writes nothing but its own `{tab-usage}` row.
+- **Two routines in the cloud**: the weekly review and the morning list, which run with every
+  computer off and follow the method copied in `{method}`.
+
+There is no other surface. Say it this way when the person asks where to use the directory.
 
 ## Language comes first, and it is final
 
@@ -82,103 +111,135 @@ until it is answered.
 1. **Detect** the language of the person's first message, and ask in it.
 2. **Ask one explicit question** and say that the answer is final. In Spanish: "¿En qué idioma
    quieres que trabaje el directorio, español o inglés? Todo va a quedar en ese idioma: los
-   nombres de las carpetas, las fichas, las solicitudes, los reportes y mis respuestas. Después
-   no se cambia." In English: "Which language should the directory work in, Spanish or
-   English? Everything will be in that language: the folder names, the cards, the requests,
+   nombres de las carpetas, las fichas, la hoja de datos, los reportes y mis respuestas.
+   Después no se cambia." In English: "Which language should the directory work in, Spanish or
+   English? Everything will be in that language: the folder names, the cards, the data sheet,
    the reports and my answers. It does not change later."
 3. **Do not proceed on an unclear answer.** "Both", "whatever you think" or silence get the
-   question again, once, with the reason: every file and folder name depends on it.
+   question again, once, with the reason: every file, tab and folder name depends on it.
 4. **Do not ask a second language question.** The language each freelancer writes in is a
-   field of that person's card, filled in the interview person by person, and the messages go
-   out in it. The folder has one language; the people in it may have another, and that is
-   recorded where it belongs.
+   column of that person's row, filled in the interview person by person, and the messages go
+   out in it.
 
-The answer picks the template set (`templates/es/` or `templates/en/`), the operating guide and
-the vocabulary column. Do not mix sets and do not translate a template on the fly: a directory
-born in English gets every file from `templates/en/`.
+The answer picks the template set (`templates/es/` or `templates/en/`), the operating guide, the
+vocabulary column and the column of headers in `storage.md`. Do not mix sets and do not
+translate a template on the fly: a directory born in English gets every file from
+`templates/en/`.
 
 ### The vocabulary
 
 Every name in the directory comes from `templates/vocabulary.md`, in the chosen language. This
-skill refers to them by key, in braces: `{freelancers}` is the folder of cards, `{rules}` the
-assignment rules, `{index}` the regenerated index, `{history}` the heading that keeps replaced
-text. The root `CLAUDE.md` template already ends with the vocabulary block of its language;
-keep it intact and complete, because the other four skills resolve every name from it,
-including in cloud sessions that cannot reach the plugin. The only language-neutral pieces are
-the marker `<!-- directorio-freelancers -->` on line 1 and the JSON keys of `{state}`.
+skill refers to them by key, in braces: `{freelancers}` is the folder of cards, `{data-sheet}`
+the Google Sheet, `{tab-usage}` its usage tab, `{history}` the heading that keeps replaced text.
+The root `CLAUDE.md` template already ends with the vocabulary block of its language, with
+`write-mode: native`; copy it as it is. The block is generated from `vocabulary.md` by the
+maintainers' tool (`scripts/gen-vocabulary-block.py` in the marketplace repository), never
+written or edited by hand, and nobody runs that tool during an installation. The other skills
+resolve every name from the block, including routines that cannot reach the plugin. The only
+language-neutral pieces are the marker `<!-- directorio-freelancers -->` on line 1, the
+`write-mode` value and the `demo-today` date (demo only).
 
 ## Phase 0: diagnosis (silent)
 
 Before saying anything about steps, look:
 
-- Is there already a folder whose `CLAUDE.md` starts with `<!-- directorio-freelancers -->`?
-  Check the working folder first, then the platform memory entry
-  `directorio-freelancers: <folder>`. If there is one, the directory is mounted: offer the
-  audit (`directorio-freelancers-audit`) or help with what is missing, and stop here. Never
+- **An existing directory.** Is there a folder whose `CLAUDE.md` starts with
+  `<!-- directorio-freelancers -->`? Check the working folder first, then the platform memory
+  entry `directorio-freelancers: <Drive path>`. If there is one, the directory is mounted: offer
+  the audit (`directorio-freelancers-audit`) or help with what is missing, and stop here. Never
   create a second directory. A folder named `Directorio (demo)` or `Directory (demo)` does not
-  count: it is the sample company, and its presence never blocks a real install.
-- Is Google Drive for desktop installed and syncing on this machine (a mounted drive with the
-  person's files)? Is the Google Drive connector available in the app? Is the Google Calendar
-  connector available (optional: the shoot's date and clashes)? Is the plugin installed (this
-  skill running is evidence that it is)?
+  count: it is the sample company, and its presence never blocks a real install. Three requests
+  on an existing directory are this skill's own and continue below: a role change ("Changing who
+  holds a role"), "actualiza el método" (Phase 3) and "migra los archivos 1.x" ("Migrating a
+  leftover 1.x file").
+- **A directory from 1.x.** Its vocabulary block has no `write-mode` line, or it has an
+  `_estado/ultimo-barrido.json` / `_state/last-sweep.json` and no `{data-sheet}`. Its routine
+  cannot work from the cloud. Propose the move in one sentence ("tu directorio todavía guarda
+  los datos en archivos que la revisión semanal no puede editar; los paso a una hoja de Google
+  y a documentos, sin borrar nada") and, on a yes, follow "Moving a 1.x directory" below.
+- **The demo comes first.** When the package is still in demo mode (`.orbital/mode.json` says
+  `demo`, if the package has one) and the demo was never seeded (no `Directorio (demo)` or
+  `Directory (demo)` folder), offer it once, before the real installation, in one sentence:
+  "Antes de configurar tu directorio, ¿quieres verlo funcionar con una productora de ejemplo?
+  Son unos minutos y después seguimos." If they skip it, do not offer it again in this
+  conversation. If they accept, go to "Demo mode".
+- **Drive and the connectors.** Is Google Drive for desktop installed and syncing on this
+  machine? Which connectors does the app have: **Google Drive, Google Sheets and Google Docs**
+  (required), Notion and Google Calendar (optional)? A missing required one is connected in
+  Phase 1, not a reason to stop.
+- **A browser you can drive.** Claude in Chrome, or the Claude app's own browser. It is a
+  requirement of the installation: the permissions of Phase 6 are applied with it. If neither
+  answers, guide the install before Phase 1 in plain words: open a normal Chrome tab, search
+  "Claude Chrome extension", open the result whose address is `chromewebstore.google.com` (say
+  why: a look-alike page can install something else), add it, sign in with the organization's
+  account, come back. Without either, stop and say why in one sentence.
 - Then ask the language (above), and present the map in one sentence, in that language:
-  "Vamos a hacer cinco cosas: la carpeta en Drive, la entrevista sobre tu equipo y tus
-  freelancers, las fichas, el barrido semanal de certificaciones y, al final, te digo qué sabe
-  el directorio y qué le falta." Nothing more technical than that.
+  "Vamos a hacer siete cosas: la carpeta en una unidad compartida de Drive, la entrevista sobre
+  tu equipo y tus freelancers, las fichas y la hoja de datos, las dos rutinas (la revisión
+  semanal y la lista de la mañana), los permisos de cada persona, el tablero y, al final, te
+  digo qué sabe el directorio y qué le falta." Nothing more technical than that.
 
-## Phase 1: Google Drive (the storage backbone)
+## Phase 1: the shared drive and the connectors
 
-The directory lives in Google Drive so the same files are available to every surface: local
-sessions read the synced folder, cloud sessions (claude.ai, the phone, the weekly sweep) read
-and write it through the Drive connector, with the computer off.
+The directory lives in a **shared drive** of the organization's Google Drive, never in someone's
+"My Drive". A folder in "My Drive" belongs to that person: when their account is suspended, the
+directory goes with it, and its subfolders inherit every editor, so nobody can protect the
+configuration. Say that in one sentence.
 
 1. **Google account.** If they do not have one, guide its creation. Never handle the password.
-2. **Google Drive for desktop**, for the machines that will consult the directory locally:
-   guide the install and sign-in, and locate the mounted drive.
-3. **Create the root folder** yourself, once the drive is mounted. Ask only where and what
-   name; suggest `Directorio de producción <Organización>` in Spanish,
-   `<Organization> production directory` in English.
-4. **Mark it "available offline"**: guide the right-click. It makes local sessions robust to
-   connectivity.
-5. **Connect the Google Drive connector** in the Claude app (Settings, Connectors, Google
-   Drive, authorize): the person's click. It is what lets the sweep and the phone reach the
-   folder.
-6. **Offer the Google Calendar connector**, read-only, if the team keeps its shoots in a
-   calendar: it lets the request drafter read the date, the duration and the clashes. If they
-   keep no such calendar, skip it and say nothing more; the drafter works from what the person
-   types.
-7. Explain the sync contract in one sentence: the cloud wins on doubt, duplicates with `(1)`
-   are name clashes, and nothing stays loose because everything that arrives gets filed.
+2. **Google Drive for desktop**, for the machines that will work in Claude Code: guide the
+   install and sign-in, and locate the mounted drive.
+3. **The shared drive.** Use the one the team already has for production, or create one in the
+   browser (Drive, Shared drives, New) with the approver as its manager. If Shared drives does
+   not appear (some Google plans do not offer it), say so, use the approver's "My Drive", and
+   write the consequence in `{sources}` with its date: `_config/` and `{method}` cannot be
+   limited, and the rule that only the approver changes `{method}` rests on the trail alone.
+4. **The root folder**, created by you inside the shared drive. Ask only what name; suggest
+   `Directorio de producción <Organización>` in Spanish, `<Organization> production directory`
+   in English. Then **read back its full Drive path** through the Drive connector (shared drive
+   name and every folder, for example `Unidades compartidas/Producción/Directorio de producción`)
+   and confirm it with the person: the two routine prompts name that path, and a routine finds
+   the folder only by it.
+5. **Mark it "available offline"** in Drive for desktop (right-click, Make available offline).
+   It makes local sessions robust to connectivity.
+6. **Connect Google Drive, Google Sheets and Google Docs** in the Claude app (Settings,
+   Connectors, each one, authorize with the organization's account): the person's clicks. Say
+   why in one sentence: Drive finds and creates the files, Sheets keeps the data that changes,
+   Docs edits the cards and requests, and the routines can only write through them.
+7. **Notion, only if the team keeps its proposals there.** Ask; on a yes, connect it (read
+   only for the directory). The morning list reads each proposal's state and never writes in
+   Notion. On a no, skip it and say nothing more.
+8. **Google Calendar, optional**, read only, if the team keeps its shoots in a calendar: the
+   request drafter reads the date, the duration and the clashes. If not, skip it.
+9. Explain the sync contract in one sentence: the cloud wins on doubt, duplicates with `(1)` are
+   name clashes, and nothing stays loose because everything that arrives gets filed.
 
 Create `{supports}` right away with its README (`soportes-README.template.md`), so the person
 has somewhere to drop certificate photos while you go on.
-
-## Phase 1b: environment
-
-**Nothing to install.** The directory is Markdown, one JSON state file, connectors and a
-scheduled task. Say nothing about this phase to the person; it exists so every agent of the
-marketplace has the same shape. If a future version of any skill of this directory ever needs
-a program on the machine, it declares it in a manifest and installs it outside the plugin
-folder, and this phase gains a self-check the person can ask for ("¿qué te falta?").
 
 ## Phase 2: the organization's context (the interview)
 
 This is the heart of the install and the part Molt accompanies in person in the first
 instances. Conduct it yourself in every instance, so the organization can repeat it alone
 later. Ask in blocks, one round each, in the directory's language, and fill the templates as
-you go. Every fact you write cites its source (interview and date, or the pasted list);
-nothing is inferred silently. What they cannot say firmly becomes a `{gap}` line in `{memory}`,
-never a guess.
+you go. Every fact you write cites its source (interview and date, or the pasted list); nothing
+is inferred silently. What they cannot say firmly becomes a `{gap}` line in `{memory}`, never a
+guess.
 
 | Block | Ask about | Fills |
 |---|---|---|
 | Who they are | what the organization produces, for whom, since when, how many people | `{company}` |
-| The people and their roles | each person and their title; then who is the **production coordinator** (at least one: operates daily, creates and edits cards, opens and closes requests), who is the **approver** (exactly one: decides who enters the pool and who is marked `{status-do-not-call}`), and who only **consults** | `{company}` roles table, the table in `CLAUDE.md` |
-| The pool, person by person | for each freelancer: name, the channel they actually answer on, the handle or group the coordinator uses there, the language they write in, their specialties with a level in the team's words, what not to ask of them, their certifications with the expiry date and whether a document exists. Accept a pasted list, a spreadsheet export or a photo of a note and turn it into cards; ask only for what the list does not say | one card per freelancer from `ficha.template.md` under `{freelancers}` |
-| Job types | the kinds of work they staff; for each, the principals in order (the first is the preferred one), whether they ask one at a time with a wait window (`{mode-sequential}`) or everyone at once (`{mode-simultaneous}`), and which certification the job requires; what they do when nobody answers | `{rules}` |
-| Certifications | every certification named in the pool block or the job types block, as the team calls it, who requires it, typical validity, which document they keep; confirm the notice tiers (expired, 7, 30, 60 days, undated, no document) as written in the template | `{certifications}` |
+| The people and their roles | each person, their title and their Google account; then who is the **production coordinator** (at least one: operates daily, creates and edits cards, opens and closes requests, decides on the board), who is the **approver** (exactly one: decides the rows of `{tab-proposals}`, the only person who changes `{method}`; coordination also edits `_config/`, where it corrects the rules and the message templates), and who only **consults** | the roles table of `{company}` (the source) and the table in `CLAUDE.md` |
+| The pool, person by person | for each freelancer: name, the channel they actually answer on, the handle or group the coordinator uses there, the language they write in, their specialties with a level in the team's words, what not to ask of them, their certifications with the expiry date and whether a document exists. Accept a pasted list, a spreadsheet export or a photo of a note; ask only for what the list does not say | one card Doc per freelancer, one row in `{tab-freelancers}`, one row per certification in `{tab-certifications}` (below) |
+| Job types | the kinds of work they staff; for each, the principals in order (the first is the preferred one), `{mode-sequential}` with a wait window or `{mode-simultaneous}`, and which certification the job requires; what they do when nobody answers | `{rules}` |
+| Certifications | every certification named so far, as the team calls it, who requires it, typical validity, which document they keep; confirm the notice tiers | `{certifications}` |
 | How they write to freelancers | the tone per channel and per language, how long a message is, who signs; confirm the seven things a message always carries | `{message-templates}` |
-| Time zone and the routine | their IANA time zone; in whose account the weekly sweep runs and on which day and time; which calendar, if any, holds the shoots | `{sources}` (the literal prompt is already in the template), `{state}` |
+| Time zone | their IANA time zone | `{company}`, `{sources}` |
+| Where the folder lives | the full Drive path read back in Phase 1 | `{sources}`, section "where everything is" |
+| The weekly review | whose account runs it (the coordinator's or a team account), the day and the hour | `{sources}`, the weekly routine table |
+| The morning list | the coordinator's account, the working days and the hour (early, before the team starts) | `{sources}`, the morning list table |
+| Notion | whether the proposals live in a Notion database; if so, its name or link and the property that holds each proposal's state; otherwise "ninguna" / "none" | `{sources}`, Notion section |
+| Calendar | which calendar, if any, holds the shoots | `{sources}`, calendar section |
 
 Three rules inside this interview carry the whole product:
 
@@ -186,104 +247,321 @@ Three rules inside this interview carry the whole product:
   condition ("no le pongan a hacer gráficas con texto porque es disléxico"), write only the
   constraint it implies ("no asignarle gráficas con texto"), add `{rephrased}` with the date
   next to it, and tell the person in one sentence why: the card describes a third party who is
-  not in the room, and the constraint is all the directory needs to staff a shoot.
-- **Reliability is dated facts.** If the team says "Dani siempre entrega tarde", ask for the
+  not in the room, and the constraint is all the directory needs to staff a shoot. The
+  condition is never written, not even in `{history}`.
+- **Reliability is dated facts.** If the team says "<persona> siempre entrega tarde", ask for the
   last time it happened and write that occurrence with its date and who said it. An adjective
   with no occurrence behind it is not written.
-- **No date, no validity.** A certification the team believes exists but cannot date goes on
-  the card as `{tier-undated}` and in `{memory}` as a `{gap}`; the sweep will keep asking. The
-  same for a dated certification with no document: on the card as `{tier-unsupported}`.
+- **No date, no validity.** A certification the team believes exists but cannot date gets
+  `Vence` = `{tier-undated}` in its row and a `{gap}` line in `{memory}`; it never counts as
+  valid. A dated certification with no document gets `Soporte` = `{tier-unsupported}`.
+
+The contact is the profile or group the coordinator writes to, not a phone number the person
+did not want written: third-party data in its minimal useful form.
 
 Do not leave the roles block without an approver. If nobody wants the role, explain in one
-sentence why it exists (without someone who decides who is in and who is out, the pool grows
-by accident and nobody can mark a person as not to be called) and ask again; if it still has
-no owner, write `{gap}` and it becomes the first gap of Phase 6.
+sentence why it exists (without someone who decides who is in and who is out, the pool grows by
+accident and nobody can mark a person as not to be called) and ask again; if it still has no
+owner, write a `{gap}` line and it becomes the first gap of Phase 6.
 
-Then create the rest of the structure from the templates: `CLAUDE.md` (first line is the
-marker, exactly `<!-- directorio-freelancers -->`; last lines the vocabulary block), `{memory}`
-with its first dated line, `{state}` with the time zone and null watermarks, the READMEs of
-`{supports}` and `{outputs}`, and the operating guide of the chosen language copied to
-`{guide}`. Write the marker even if nothing else were written: it is what every other skill and
-Phase 0 recognize.
+## Phase 2b: creating the directory
 
-**Save the folder to memory** as `directorio-freelancers: <folder name or Drive path>`, so a
-session opened elsewhere (the phone, claude.ai) finds it without asking twice.
+Follow `storage.md` for every write: search by name before creating, Docs created from Markdown
+with Drive `create_file` (conversion on) after turning each `{current-since}` HTML comment into
+a visible italic first line, rows appended with Sheets `append_values`.
 
-## Phase 3: the plugin
+1. **`CLAUDE.md`** from `CLAUDE.root.template.md`: line 1 is the marker, exactly
+   `<!-- directorio-freelancers -->`; the roles table filled; the vocabulary block at the end,
+   untouched. Write the marker even if nothing else were written: it is what every other skill
+   and Phase 0 recognize.
+2. **`_config/`**: `{company}`, `{rules}`, `{certifications}`, `{message-templates}` and
+   `{sources}` from their templates, as Markdown (written once; later changes keep the old text
+   under `{history}`). In `{sources}`, fill the full Drive path everywhere the template says
+   `<ruta completa>` / `<full path>`, including inside both literal prompts, plus the zone, the
+   accounts and hours, the Notion base and the calendar.
+3. **`{data-sheet}`** at the root, once: Drive `create_file` with the spreadsheet type, the
+   first tab renamed and the other six added (Sheets `update_spreadsheet`), then the header row
+   of each tab (Sheets `append_values`), in the order and with the headers of `storage.md`, in
+   the directory's language. Right after, set the spreadsheet's locale and time zone (Sheets
+   `update_spreadsheet`): locale `es_CO` for a Spanish directory unless the interview says
+   otherwise, `en_US` for an English one, and the directory's IANA time zone from the interview;
+   a new sheet is born `en_US` and `Etc/GMT`, which shifts dates and times. Read back the seven
+   header rows, the locale and the time zone (`get_spreadsheet`) and compare them with
+   `storage.md` and the interview; a difference is fixed before any data row goes in. Write the
+   sheet's link in `{sources}`.
+4. **The cards.** For each freelancer, in this order: the card Doc in `{freelancers}`, named
+   like the person, from `ficha.template.md` (its `{card-data}` section is the one line pointing
+   to the rows, with the sheet's link); then the person's row in `{tab-freelancers}` (`Estado`
+   `{status-active}` unless the team said otherwise, `Ficha` the Doc's link, `Actualizada` today,
+   `Por` who gave the information); then one row per certification in `{tab-certifications}`
+   (`Vigencia` `{cert-current}`, `Registrada` today, `Por` who said it). A pasted list you
+   cannot fully read: create the cards you can, and list the rest as gaps instead of guessing a
+   channel or a date.
+5. **The rest**: `{memory}` as a **Google Doc** at the root (Drive `create_file` from
+   `memoria.template.md` with conversion on, named exactly as the block gives it, without `.md`),
+   with its first dated line in place of the template's example lines; every later line is
+   appended as `storage.md` says ("Appending a line to a Doc"). Then `{requests}` empty,
+   the READMEs of `{supports}` and `{outputs}`, and the operating guide of the chosen language
+   copied to `{guide}`.
 
-The plugin is already installed if this skill is running. Verify it can see `templates/`,
-`demo/` and `docs/` (Phase 0 did), and tell the person how updates arrive: on the computer,
-"actualiza el plugin directorio-freelancers" in the chat; on claude.ai, automatically.
+**Save the folder to memory** as `directorio-freelancers: <full Drive path>`, so a session
+opened elsewhere finds it without asking twice.
 
-## Phase 4: the weekly sweep
+## Phase 3: the method inside the folder
 
-Create the scheduled task on the platform, in the account the person chose, with the literal
-prompt written in `{sources}` (never paraphrase it), weekly on the chosen day and time. The
-person only confirms the slot. Explain in one sentence that it only reads the cards and the
-certifications catalog, writes the report and the index inside the folder, and sends nothing
-to anyone.
+A routine in the cloud cannot load a plugin: it follows only what it can read through the
+connectors. So the method lives inside the folder, in `{method}`:
 
-If the team has no certifications at all (a pool of editors, say), schedule it anyway: a sweep
-that finds nothing leaves a one-line report, and the first certification someone adds is
-covered from the next Monday without anyone remembering to set it up.
+| Source | Copy in the folder |
+|---|---|
+| `certification-expiry-tracker/SKILL.md` | `{method}certification-expiry-tracker.md` |
+| `directorio-freelancers-audit/SKILL.md` | `{method}directorio-freelancers-audit.md` |
+| `production-daily-brief/SKILL.md` | `{method}production-daily-brief.md` |
+| `templates/storage.md` | `{method-storage}` |
 
-## Phase 5: the first sweep (the heartbeat)
+Each copy starts with one line, `Método: <skill> <versión>` (the version from the skill's
+`## Version` heading; for `{method-storage}`, `Método: storage <versión>` with the version of the
+plugin or package that shipped it), then a blank line, then the source file unchanged. The line
+is an identifier the reports and the audit read, so it stays the same in both languages, like
+the copied text itself.
 
-The first run is not left to the calendar. Run `certification-expiry-tracker` (same plugin)
-by hand, from the account the routine will use, and check the three outputs together with the
-person: the `{expiry-report}` with every certification of every card in exactly one tier, the
-`{index}` regenerated with one row per card, and `{state}` with the watermark advanced. Then
-run it a second time, immediately, and show that nothing changed: the same report date, the
-same index, the same watermark. If those two runs behave, the system is alive and the weekly
-task will do the same thing on its own.
+**Copy, never retype.** With the drive mounted locally, copy each file byte for byte and add the
+first line; then compare the copy with the source (same length plus the first line). Without a
+local drive, create it through the Drive connector, read it back as `storage.md` says ("Reading a
+file": the Drive download tool, then the local file it leaves; `read_file_content` returns the
+Markdown escaped, or empty right after creation, so with only that tool unescape it and retry an
+empty read once) and compare its length, its first heading and its last line with the source. An
+empty or escaped read is not a mismatch to fix by writing again: read it the right way first. A copy that does not match is not left in
+place: say which one, and write a `{gap}` line instead of scheduling a routine that would follow
+a broken method. Write the versions in `{sources}` ("Método de las rutinas").
 
-If a certification lands in a tier the person did not expect, do not fix the card from here:
-note what the card says, and let the coordinator correct it through `production-pool-roster`
-("Dani renovó su curso, vence el ...") so the change carries its trail.
+**Refreshing the method ("actualiza el método").** Run it after the plugin or package is
+updated, when the audit report says a copy is behind the installed skill, or when the person
+asks. It runs in the approver's session (only the approver edits `{method}`). For each of the
+four files, compare the copy (without its first line) with the source. When they differ, rename
+the old copy to `<skill>-<old version>.md` (it is never deleted), create the new one as above,
+and add a dated line in the `{history}` of `{sources}` with both versions. Say in one sentence
+which routines now follow which version. Then append the `{tab-usage}` row (see "The usage
+row").
 
-## Phase 6: what the directory knows and what it does not
+## Phase 4: the two routines
 
-The risk of a new directory is not being empty; it is being half full while someone trusts it
-as complete, and staffing a shoot from it. Close the installation by saying it out loud, in
-the directory's language, without technical words. Build it from the folder, not from memory:
-count the cards; the certifications with a date and a document, with a date and no document,
-and with no date; the job types with principals and the ones without; the people with a
-channel and the ones without; then list what is missing. Its shape:
+Create two scheduled routines in the cloud, with the literal prompts of `{sources}` after
+filling the path (never paraphrase them: a routine follows only what its prompt names, and
+skips any step the prompt leaves out). Routines are created from the Claude desktop app or at
+claude.ai/code/routines, in the account that will run them, never from the phone.
+
+| Routine | Account | When | Connectors it gets |
+|---|---|---|---|
+| The weekly review | the one chosen in the interview | weekly, the day and hour of `{sources}` | Google Drive, Google Sheets, Google Docs |
+| The morning list | the production coordinator's | every working day, the hour of `{sources}` | Google Drive, Google Sheets, Google Docs, and Notion when `{sources}` names a proposals database |
+
+1. **In the right account.** A routine belongs to the account that creates it and is never
+   shared. When the session runs in another account, the person who owns the routine's account
+   opens claude.ai/code/routines in theirs and pastes the prompt; guide each click. The person
+   only confirms the slot.
+2. **Only the connectors it uses.** When the platform attaches every connector of the account,
+   remove the rest (mail, calendars, anything else): the routines write only inside the folder,
+   so they have no reason to hold a tool that can write elsewhere.
+3. **Its own cloud environment**, one per routine, named after the directory and the routine
+   (for example "Directorio <organización>, lista de la mañana"), network access Limited, no
+   extra domain, never shared with another routine, so changing another routine's rules never
+   touches this one.
+4. **Write both routines in `{sources}`**: account, slot, environment and the date.
+
+Explain in one sentence: the weekly review reads the sheet, writes the expiry report and the
+audit report and its rows, and sends nothing to anyone; the morning list reads the sheet and
+the Notion proposals, writes the day's list and its row, and never writes in Notion.
+
+If the team has no certifications at all (a pool of editors, say), schedule the weekly review
+anyway: a sweep that finds nothing leaves a one-line report, the audit still runs, and the first
+certification someone adds is covered the next week without anyone remembering to set it up.
+
+## Phase 5: the heartbeat
+
+The first run is not left to the calendar, and "it works in the chat" does not prove a routine.
+For each routine:
+
+1. **Run it once by hand from the routine's own account** ("Run now" in claude.ai/code/routines),
+   so it runs exactly as it will run alone: from the cloud, through the connectors, with the
+   method in `{method}`.
+2. **Check the outputs together with the person**, read from the folder and the sheet, not from
+   the routine's chat:
+   - the weekly review: `{expiry-report}` for today, opening with `{for-each-role}`, every
+     certification row in exactly one tier, and naming the method version; the `{audit-report}`
+     for today; one `{tab-state}` row; its `{tab-usage}` rows with `{result-good}` and the
+     method version;
+   - the morning list: `{daily-brief}` for today, opening with `{for-each-role}`, saying in its first
+     line, in the directory's language, that Notion was not read today if Notion did not answer
+     (and then its `{usage-failure}` row); its `{tab-usage}` row.
+3. **Run it a second time, the same day**, and show that it wrote nothing but `{tab-usage}` rows
+   with `{result-no-change}` (two for the weekly review, the sweep's and the audit's; one for the
+   morning list): no second report, no new `{tab-state}` row. If
+   those two runs behave, each routine will do the same thing alone.
+
+A run that leaves a `{usage-failure}` row is read with the person: the row says which step and
+why. Fix the cause (a connector missing in the routine, a wrong path in the prompt, a method
+copy that does not match) and run again; never edit the row.
+
+If a certification lands in a tier the person did not expect, do not fix the row from here:
+note what the sheet says, and let the coordinator correct it through `production-pool-roster`
+("<persona> renovó su curso, vence el ...") so the change carries its trail.
+
+## Phase 6: what the directory knows, and who can open it
+
+### The inventory
+
+The risk of a new directory is not being empty; it is being half full while someone trusts it as
+complete, and staffing a shoot from it. Say it out loud, in the directory's language, without
+technical words. Build it from the sheet and the folder, not from memory: count the rows of
+`{tab-freelancers}`; the certification rows with a date and a document, with a date and no
+document, and undated; the job types with principals and without; the people with a channel and
+without; whether Notion was read; then list what is missing. Its shape:
 
 > Tu directorio ya tiene: ocho fichas, cinco con sus certificaciones al día y con documento,
 > una con un curso sin fecha y una con un curso sin documento; cuatro tipos de trabajo con sus
-> principales; y el barrido de los lunes ya corrió una vez.
-> Todavía no tiene: el curso de seguridad de Fausto con fecha (sin fecha no cuenta), el
-> documento del curso de Greta, y nadie como principal para producción con dron fuera de una
+> principales; la revisión semanal y la lista de la mañana ya corrieron dos veces cada una.
+> Todavía no tiene: el curso de seguridad de <persona> con fecha (sin fecha no cuenta), el
+> documento del curso de <persona>, y nadie como principal para producción con dron fuera de una
 > sola persona.
-> Mientras eso siga así, cuando pidas un fotógrafo con curso de seguridad para mañana, Fausto
+> Mientras eso siga así, cuando pidas un fotógrafo con curso de seguridad para mañana, <persona>
 > no va a aparecer en la lista aunque diga que lo tiene. Eso es a propósito.
 
-Write the same inventory in `{memory}`: one dated line per gap, each starting with `{gap}`, so
+Write the same inventory in `{memory}`: one dated line per gap, each starting with `{gap}`,
+appended to the `{memory}` Doc one by one as `storage.md` says ("Appending a line to a Doc":
+`insertText` at the end of the body, then that paragraph set to normal text), so
 `directorio-freelancers-audit` chases them from the first week.
 
-Then give the **Drive permissions** that match the roles, as the table in `{sources}` says and
-as a short list the person applies with their own clicks (sharing is their identity): the
-production coordinator and the approver as editors of the folder, the viewers as viewers, the
-routine's account as editor. Say why in one sentence: the directory cannot tell who is writing
-to it, so the folder's permissions are what decide who can change it.
+### The permissions
 
-Close by showing what they can ask for from now on, in their language: "necesito un fotógrafo
-mañana a las 7 en <lugar>, exige <certificación>", "<persona> dijo que sí", "agrega a
-<persona>", "<persona> renovó su curso", "¿quién sabe hacer X?", "¿qué certificaciones
-vencen?", "organiza la carpeta".
+**This step is mandatory and it is done in the browser.** The installation is not finished
+until every person of the roles table has exactly the access of their role, applied by you and
+read back. Say why in one sentence: the directory cannot tell who is writing to it, so the
+Drive permissions decide who can change it, and a permission set by hand is a permission nobody
+checked.
+
+1. **Sign-in.** "Ahora pongo los permisos de cada persona. Abre Google Drive en el navegador con
+   la cuenta de quien aprueba altas y bajas y dime cuando esté." The approver signs in; you
+   never type a password or a code.
+2. **The plan, before touching anything.** Build it from the roles table of `{company}` and the
+   permissions table of `{sources}`, person by person and folder by folder, with each person's
+   account, and show it as a short table: who, which role, what access in the directory folder,
+   what access in `_config/` and `{method}`, plus the routines' accounts. Apply it only after
+   one explicit yes from the approver. A no is not a skip: ask what is wrong, fix the roles
+   table with the approver, and show it again.
+3. **Apply it** in Drive's Share dialog, exactly as the plan says. Untick the notification
+   email; never change General access to "anyone with the link"; never add anyone who is not in
+   the roles table or a routine's account.
+4. **`{method}`: only the approver edits. `_config/`: the approver and coordination edit**, as
+   the permissions table of `{sources}` says. `{method}` holds the method the routines follow;
+   `_config/` holds the roles, the rules and the message templates, which coordination corrects.
+   Limiting a folder inside a shared drive depends on Google's limited-access folders: **check
+   Google's official Drive Help documentation at install time** for whether this organization's
+   edition offers it, and how. If it does: for each of the two folders, limit its access first,
+   then right away add back everyone of the roles table and the routines' accounts with the access
+   of that table (the approver as editor of both; in `{method}`, everyone else as viewer; in
+   `_config/`, the coordinators as editors and everyone else as viewer). Limited access keeps only the people added
+   directly, and a person who cannot read `_config/` gets answers without the rules. If it does
+   not, write it in `{sources}` with its date and say the consequence: every editor of the folder
+   (the routines' accounts included) can change the rules and the method by hand, and the rule
+   that only the approver changes `{method}` rests on the trail (the agent asking who asks, the
+   history, the audit).
+5. **Read it back.** After each folder, open its Share list again and compare it with the plan,
+   person by person. Report what was applied and **say every difference**, with Drive's own
+   words for anything it refused.
+6. **Only when Drive refuses a change** (a domain policy, an account outside the organization),
+   and only for that change, give the person the exact click to do it, and write the refusal and
+   its date in `{sources}`. Everything Drive accepted stays applied by you.
+
+Say two limits plainly. `CLAUDE.md` sits at the root, so every editor of the folder can edit it;
+the audit checks its marker and its vocabulary block every week. And **marking someone "do not
+call" is a trail, not access control**: it keeps them off every shortlist with a dated reason,
+and it does not stop anyone from calling them.
+
+## Phase 7: the board, the phone and the close
+
+1. **The board.** Run `directorio-freelancers-board` to publish the board (the shoots by stage,
+   the candidates with the why, the proposals for the approver, the usage panel). The board
+   belongs to the approver: it publishes only when the person in the session is the approver,
+   because the page's owner is who decides the proposals. If the person installing is not the
+   approver, do not publish it from here: name the step for the approver ("publica el tablero",
+   in a session of theirs with this folder open) and write a `{gap}` line until it is done. The
+   board writes its link in `{sources}`, its configuration in `{board}` and its own
+   `{tab-usage}` row. The approver shares it with the coordinators; acting on it needs the
+   Google Sheets connector and edit access to `{data-sheet}`.
+2. **The claude.ai project, for the phone.** One project named after the directory whose
+   instructions say where the folder is (the full Drive path) and to read its `CLAUDE.md` first,
+   from the package's `claude-ai/PROYECTO.md` when it has one. On a Team or Enterprise plan the
+   approver creates it once and shares it; on a Pro or Max plan each person creates their own
+   with the same instructions. Say which applies. It reads; it writes only its usage row.
+3. **The usage row of the installation** (below), appended last.
+4. **What they can ask from now on**, in their language: "necesito un fotógrafo mañana a las 7
+   en <lugar>, exige <certificación>", "<persona> dijo que sí", "agrega a <persona>",
+   "<persona> renovó su curso", "¿quién sabe hacer X?", "¿qué certificaciones vencen?", "¿qué
+   hay para hoy?", "muéstrame el tablero", "repara la ficha de <persona>", "a partir de hoy
+   <persona> coordina producción", "organiza la carpeta". Then point to `{guide}`.
+
+## Changing who holds a role
+
+Trigger: "a partir de hoy <persona> coordina producción", "<persona> ya no aprueba altas", "agrega a
+<persona> como consulta", "<person> coordinates production from today". A person new to the roles
+table is a role change too.
+
+**Only the approver applies it.** First know who is asking: if you do not already know in this
+conversation, ask the name and look it up in the roles table of `{company}`.
+
+- **Asked by anyone else:** apply nothing. Append a row to `{tab-proposals}`: `Fecha` today,
+  `Tipo` `{proposal-role-change}`, `Persona` whose role changes, `Propuesto por` who asked,
+  `Razón` the change in one line (from which role to which, and the reason they gave), `Estado`
+  `{proposal-pending}`, the last two cells empty. Say in one sentence that the approver decides
+  it on the board or in the chat, and that nothing changes until then.
+- **Discarded by the approver** (in the chat, or found on the board): the row gets `Estado`
+  `{proposal-discarded}`, `Decidido por` `<nombre> · AAAA-MM-DD` and the reason in `Decisión`.
+  Nothing else changes.
+- **Asked by the approver, or an approved `{proposal-role-change}` row whose `Decisión` is
+  still empty** (look for them every time this skill runs in the approver's session):
+  1. Show the change: the roles table before and after, and the permissions plan it implies
+     (who gains or loses access in the folder, `_config/` and `{method}`). One yes covers both.
+     If the change would leave no approver or no coordinator, say so and stop.
+  2. In `{company}`: move the old roles table under `{history}` with the date, who asked and
+     the proposal row if there is one, then write the new table under its `{current-since}`
+     line. In `CLAUDE.md`: replace the table in "who works with me" with the same rows (its old
+     version is the one just kept in `{company}`'s history). Never touch the vocabulary block.
+  3. Apply the permissions plan in the browser and read it back, exactly as Phase 6.
+  4. The routines: when the coordinator who owned the morning list changes, the new coordinator
+     creates their own morning list in their account (Phase 4, in their session, then the
+     heartbeat), and the previous one pauses theirs; nobody can do either for someone else's
+     account. Update the routines table of `{sources}`.
+  5. Write `Estado` `{proposal-approved}`, `Decidido por` `<nombre> · AAAA-MM-DD` (the
+     approver and the day they approved; keep what the board wrote if it is already there) and
+     `Decisión` (the date it was applied and what changed) in the proposal row; a change the
+     approver asked directly gets a new row already decided, so every role change leaves its
+     row.
+  6. Append the usage row.
+
+## The usage row
+
+Every use of this skill appends exactly one row to `{tab-usage}` at the end, including when it
+fails: `Fecha y hora` now with the directory's offset, `Qué` `{usage-setup}` (the installation, a
+role change, a method refresh), `Quién` the person in the session, `Superficie` `{surface-code}`, `Resultado`
+`{result-good}`, `Conteos` short `clave=valor` pairs in the directory's language saying what the
+setup did (`instalacion=1 fichas=8 certificaciones=11 huecos=3`, `cambio-de-rol=1`,
+`metodo=2.0.0`), `Versión del método` `directorio-freelancers-setup 2.0.0`. A step that failed
+appends `{usage-failure}` with `{result-failed}` and the step in `Conteos` before stopping. The
+row never carries a freelancer's data. Before `{data-sheet}` exists there is nowhere to write it:
+an installation that fails before Phase 2b says so in the chat only.
 
 ## Demo mode: seed the fictional production company
 
 Trigger: "puebla el directorio con la productora de ejemplo", "seed the demo production
 company", or a person who wants to learn or demo before having a real pool. Everything in
-`demo/` is invented, so it can be shown to anyone.
+`demo/` is invented and marked fictional, so it can be shown to anyone.
 
 1. **Pick the language of the demo.** It is the language of the person's directory when they
    have one (the `lang:` line of its vocabulary block). Without a directory, ask the same
-   explicit question as the installation, in the language of their message, but say that this
-   answer is only for the demo and does not fix the language of a future directory. Never copy
-   one language and translate on the fly: each copy is already written in its own vocabulary.
+   explicit question as the installation, but say that this answer is only for the demo and
+   does not fix the language of a future directory. Never copy one language and translate on
+   the fly.
 
    | Language | Copy from | Into Drive as |
    |---|---|---|
@@ -291,53 +569,117 @@ company", or a person who wants to learn or demo before having a real pool. Ever
    | English | `demo/en/directory/` | `Directory (demo)/` |
 
 2. Copy it into the person's Drive, **next to** their real directory if they have one, never
-   inside it.
-3. Do not edit the copied files. The folder is already consistent: eight cards whose
-   certifications cross every tier, the rules of a team that staffs by priority, one closed
-   request, a sweep report and an index dated the Monday before, and a watermark that matches
-   them. The copy's own vocabulary block resolves those names, like in any directory.
-4. Say what to try, in order and in the demo's language, exactly as `demo/README.md` lists it:
-   the bridge case ("necesito un fotógrafo mañana a las 7:00 para las vigas del puente nuevo
-   en la vía norte, exige curso de seguridad en obra": three on the shortlist, two excluded
-   with reasons, three drafts), the answers ("Ariel no puede; Bel dijo que sí a las 3:40"),
-   who knows what ("¿quién edita con detalle?", "¿quién hace gráficas con texto?"), the sweep
-   twice, a renewal ("Dani renovó su curso de seguridad, vence el 2027-09-28"), and the audit.
-5. **Do not save the demo folder to memory.** The `directorio-freelancers: <folder>` entry is
-   for the organization's real directory only; pointing it at the demo would make Phase 0 of
-   the real install find "an existing directory" and refuse to create the company's own.
-6. When they are done, offer to delete the demo folder; nothing else references it.
+   inside it. Copy, never retype.
+3. Do not edit the copied files. The demo runs in `write-mode: markdown`: its tabs are CSV files
+   under `{data-folder}`, its cards and requests Markdown, and its vocabulary block carries
+   `demo-today`, the date every skill uses as today so the story reads the same any day. The
+   demo has no data sheet to create, no routine to schedule and no permission to apply.
+4. Say what to try, in order and in the demo's language, exactly as `demo/README.md` lists it,
+   one step per thing the directory does (the bridge case, the answers, who knows what, the
+   sweep twice, the morning list, the board, a card repair, a role change, a proposal for the
+   approver).
+5. **Do not save the demo folder to memory.** The `directorio-freelancers: <path>` entry is for
+   the organization's real directory only; pointing it at the demo would make Phase 0 of the
+   real install find "an existing directory" and refuse to create the company's own.
+6. When they are done, offer to delete the copied demo folder, with their confirmation; nothing
+   else references it, and the seed in `demo/` is never touched. Right after, offer the real
+   installation in one sentence ("¿Ahora configuramos el directorio de tu empresa?").
+
+## Moving a 1.x directory
+
+Only on the person's yes, in the approver's session, nothing deleted:
+
+1. Phase 1 steps 6 to 8 (connectors), and the move to a shared drive if the folder is in "My
+   Drive" (the folder is moved, never copied, so its links keep working).
+2. Create `{data-sheet}` (Phase 2b, step 3). For each card, append its row to
+   `{tab-freelancers}` from its old data block and one row per line of its old certifications
+   table to `{tab-certifications}`; read the rows back and compare them with the cards.
+3. Create each card as a Doc next to the Markdown file, with `{card-data}` as the one line;
+   rename the old file with the suffix `-1x` so nothing points to two cards. The same for the
+   memory: create the `{memory}` Doc from the old `memoria.md` / `memory.md` content, every line
+   kept, and rename the old file with `-1x`. Open requests: one
+   row in `{tab-productions}` each, with the stage their old state implies.
+4. Replace the vocabulary block of `CLAUDE.md` with the one of the current root template of its
+   language (generated, copied as it is). The old index and state files stay where they are; the
+   audit reports them as retired and never deletes them.
+5. Phases 3 to 7 as in a new installation.
+
+## Migrating a leftover 1.x file
+
+Trigger: "migra los archivos 1.x", "migrate the 1.x files", or the line of the audit report that
+points here. The directory is already 2.0.0 (its block has `write-mode` and `{data-sheet}` exists)
+and the audit found a retired 1.x file in it. Only in the approver's session, on a yes, nothing
+deleted:
+
+1. Re-read the file and the tabs it touches.
+2. By kind:
+   - **The index** (`salidas/directorio.md` / `outputs/directory.md`): its values are a copy of the
+     cards and the tabs, so nothing moves. Rename it with the suffix `-1x`.
+   - **The JSON watermark** (`_estado/ultimo-barrido.json` / `_state/last-sweep.json`): nothing
+     moves either; never write a `{tab-state}` row from it (the next sweep writes the first one and
+     says so). Rename it with the suffix `-1x`.
+   - **A card's certifications table or fenced data block**: hand the card to
+     `production-pool-roster` ("Migrating a 1.x card"), which moves the values to
+     `{tab-freelancers}` and `{tab-certifications}` with a history note and no duplicate rows.
+   - **1.x keys in the vocabulary block**: replace the block as in "Moving a 1.x directory", step 4.
+3. A rename is Drive's rename: the file keeps its content and its link. A rename the connector
+   refuses is said, and the file stays as it is.
+4. Say what was migrated and what the next audit will still report, then append the usage row
+   (`{usage-setup}`, `migracion=<n>`). A file renamed with `-1x` is not a finding any more.
 
 ## Error handling
 
-- **Drive not mounted locally:** cloud-only mode still works through the connector; say that
-  local sessions need Drive for desktop and continue.
-- **Connector not authorized:** go back to Phase 1, step 5; the sweep and the phone cannot
-  reach the folder without it.
-- **Calendar connector declined or absent:** nothing breaks; the request drafter reads the date
-  from the person and writes "no se leyó" in the calendar line of each request.
+- **Drive not mounted locally:** the connectors still reach the folder; say that working in
+  Claude Code needs Drive for desktop and continue.
+- **A required connector not authorized:** go back to Phase 1, step 6. Without Sheets or Docs
+  the directory can read but not record; say so and ask for the missing click before going on.
+- **Notion declined or not answering:** nothing breaks; the morning list says "Notion no se leyó
+  hoy" in its first line and leaves its `{usage-failure}` row.
+- **Calendar declined or absent:** the request drafter reads the date from the person and writes
+  "no se leyó" in the calendar line of each request.
+- **No shared drives in the plan:** Phase 1, step 3; the consequence is written in `{sources}`.
+- **Limited access not available, or Drive refuses a permission:** Phase 6; written in
+  `{sources}` with its date, never worked around.
 - **Plugin missing its templates:** see "Where the pieces are".
-- **A pasted list you cannot parse** (a photo too blurry, a spreadsheet with no headers): say
-  which rows you could read, create those cards, and list the rest as gaps instead of guessing
-  a channel or a date.
 - **The person gets lost on a web step:** ask for a screenshot and guide from what they see.
+
+## The failure to watch for
+
+Three shortcuts look like progress and leave a directory that does not run alone. Rewriting a
+routine prompt "more clearly" drops a step the routine then skips: copy the literal prompt and
+fill only the path. Handing the person a list of permissions to apply "later" leaves a folder
+anyone or no one can open: apply them, read them back and say what differs. Declaring the
+routines alive because the chat ran the skill proves nothing about the cloud: run each routine
+from its own account, twice, and read what it left in the sheet.
 
 ## Done means
 
-- The language was asked first and answered; one folder with the marker on line 1 of its
-  `CLAUDE.md` and the complete vocabulary block at its end, every file and folder name, every
-  heading and every data field in that language, nothing from the other set.
+- The language was asked first and answered; one folder in a shared drive (or the reason it is
+  not, in `{sources}`) with the marker on line 1 of its `CLAUDE.md` and the generated vocabulary
+  block at its end, `write-mode: native`, every name in that language, nothing from the other
+  set.
 - `{company}` has a roles table with at least one production coordinator and exactly one
   approver, or the missing approver is the first gap; no rule in `CLAUDE.md` names a person
   where it should name a role.
-- One card per freelancer the team named, each with its five data fields or the missing ones
-  listed as gaps; every limit written as a constraint; every reliability line a dated fact;
-  every certification dated or marked undated.
-- `{rules}`, `{certifications}` and `{message-templates}` filled from the interview, every gap
+- `{data-sheet}` with its seven tabs and the headers of `storage.md`, read back; one card Doc
+  per freelancer the team named, with its row in `{tab-freelancers}` and its certifications in
+  `{tab-certifications}`; every limit a constraint, every reliability line a dated fact, every
+  certification dated or `{tier-undated}`.
+- `{rules}`, `{certifications}`, `{message-templates}` and `{sources}` filled from the
+  interview (the full Drive path, the routines, Notion or "none", the calendar), every gap
   marked, not guessed.
-- The folder name saved to memory.
-- The weekly sweep scheduled with the literal prompt, and run twice by hand with the second run
-  changing nothing.
-- The inventory said to the person, one `{gap}` line per gap in `{memory}`, and the Drive
-  permissions list given.
+- `{method}` holds the three skill copies and `{method-storage}`, each starting with its
+  `Método:` line, compared with the source.
+- The full Drive path saved to memory; the demo never saved.
+- Both routines scheduled with the literal prompts, in their accounts, with only their
+  connectors; each run by hand from its account, and its second run the same day leaving only a
+  `{result-no-change}` row.
+- The inventory said, one `{gap}` line per gap in `{memory}`; the Drive permissions shown as a
+  plan, applied with one yes in the browser and read back, with every difference said,
+  `{method}` limited to the approver and `_config/` to the approver and coordination, or the
+  reason they are not written in `{sources}`.
+- The board published from the approver's session and its link in `{sources}`, or its step
+  named for the approver with a `{gap}` line; the claude.ai project explained.
+- One `{tab-usage}` row for the installation.
 - The person never typed a command, never created a folder, and never heard the name of a
   tool.

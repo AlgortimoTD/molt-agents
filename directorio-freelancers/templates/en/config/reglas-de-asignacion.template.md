@@ -32,7 +32,7 @@ principal, ask a contact at another production company, tell the client. One rul
 - A required certification expired or undated on the date of the shoot. Always.
 - An assignment limit on their card that clashes with the job (for example "no
   short-deadline editing" for a one-day edit).
-- Status `paused` or `do not call` on their card.
+- Status `paused` or `do not call` in their row of the `freelancers` tab.
 - <Any other rule of the organization's own.>
 
 ## History

@@ -1,7 +1,7 @@
 {
   "agent": "directorio-freelancers",
-  "plugin_version": "0.1.0",
-  "generated_on": "2026-10-05",
+  "plugin_version": "0.2.0",
+  "generated_on": "2026-11-17",
   "artifact_url": "https://claude.ai/artifact/X4R66cdbGFJizFvy5DBkSN",
   "storage": "google-drive",
   "cover": {
@@ -10,8 +10,154 @@
       "en": "How to use the freelancer directory"
     },
     "line": {
-      "es": "Una frase por cosa que hace. Dísela tal cual en el chat de la carpeta.",
-      "en": "One phrase per thing it does. Say it as it is in the folder's chat."
+      "es": "Una frase por cosa que hace. Dísela tal cual en Claude Code o en el proyecto de claude.ai.",
+      "en": "One phrase per thing it does. Say it as is in Claude Code or the claude.ai project."
+    }
+  },
+  "surfaces": {
+    "title": {
+      "es": "Dónde usarlo",
+      "en": "Where to use it"
+    },
+    "appears": {
+      "es": "En el computador, con la carpeta abierta en Code, haces todo. En el teléfono, desde el proyecto de claude.ai, preguntas.",
+      "en": "On the computer, with the folder open in Code, you do everything. On the phone, from the claude.ai project, you ask."
+    },
+    "picture": {
+      "motif": "surfaces",
+      "labels": {
+        "es": [
+          "Claude Code",
+          "proyecto en claude.ai",
+          "carpeta del directorio"
+        ],
+        "en": [
+          "Claude Code",
+          "claude.ai project",
+          "directory folder"
+        ]
+      },
+      "shows": "a computer and a phone both reaching the same Drive folder; the computer arrow writes, the phone arrow only reads"
+    },
+    "connectors": [
+      {
+        "name": "Google Drive",
+        "who": "everyone",
+        "why": {
+          "es": "Encuentra la carpeta y crea los archivos.",
+          "en": "It finds the folder and creates the files."
+        }
+      },
+      {
+        "name": "Google Sheets",
+        "who": "everyone",
+        "why": {
+          "es": "Lee y escribe la hoja de datos.",
+          "en": "It reads and writes the data sheet."
+        }
+      },
+      {
+        "name": "Google Docs",
+        "who": "everyone",
+        "why": {
+          "es": "Edita las fichas y las solicitudes.",
+          "en": "It edits the cards and the requests."
+        }
+      },
+      {
+        "name": "Notion",
+        "who": "some",
+        "why": {
+          "es": "Solo si sus propuestas viven ahí; solo lectura, en la cuenta de coordinación.",
+          "en": "Only if your proposals live there; read only, in the coordinator's account."
+        }
+      },
+      {
+        "name": "Google Calendar",
+        "who": "some",
+        "why": {
+          "es": "Opcional, solo lectura: fecha y choques de cada producción.",
+          "en": "Optional, read only: date and clashes of each shoot."
+        }
+      }
+    ],
+    "matrix": [
+      {
+        "action": {
+          "es": "Preguntar quién sabe hacer algo",
+          "en": "Ask who can do something"
+        },
+        "code": "yes",
+        "project": "yes"
+      },
+      {
+        "action": {
+          "es": "Preguntar quién está vigente en una fecha",
+          "en": "Ask who is valid on a date"
+        },
+        "code": "yes",
+        "project": "yes"
+      },
+      {
+        "action": {
+          "es": "Ver qué hay para hoy",
+          "en": "See what's on today"
+        },
+        "code": "yes",
+        "project": "yes"
+      },
+      {
+        "action": {
+          "es": "Preguntar en qué va una solicitud",
+          "en": "Ask how a request is going"
+        },
+        "code": "yes",
+        "project": "yes"
+      },
+      {
+        "action": {
+          "es": "Armar una producción y anotar respuestas",
+          "en": "Staff a shoot and log answers"
+        },
+        "code": "yes",
+        "project": "no"
+      },
+      {
+        "action": {
+          "es": "Agregar o corregir una ficha",
+          "en": "Add or correct a card"
+        },
+        "code": "yes",
+        "project": "no"
+      },
+      {
+        "action": {
+          "es": "Registrar una renovación o un certificado",
+          "en": "Record a renewal or a certificate"
+        },
+        "code": "yes",
+        "project": "read"
+      },
+      {
+        "action": {
+          "es": "Publicar el tablero",
+          "en": "Publish the board"
+        },
+        "code": "yes",
+        "project": "no"
+      },
+      {
+        "action": {
+          "es": "Organizar la carpeta",
+          "en": "Tidy up the folder"
+        },
+        "code": "yes",
+        "project": "no"
+      }
+    ],
+    "project_instructions": {
+      "es": "Trabajas con el directorio de freelancers cuya carpeta está en Google Drive en <ruta de tu carpeta>. Lee primero su CLAUDE.md y sigue sus reglas. Responde solo con lo escrito en la carpeta y su hoja de datos, citando archivo y fecha. Aquí solo se consulta: para un cambio, di que se hace desde Claude Code con la carpeta abierta.",
+      "en": "You work with the freelancer directory whose folder is in Google Drive at <your folder's path>. Read its CLAUDE.md first and follow its rules. Answer only from what the folder and its data sheet say, citing file and date. Here people only ask: for a change, say it is made from Claude Code with the folder open."
     }
   },
   "cards": [
@@ -27,24 +173,26 @@
         "en": "install the freelancer directory"
       },
       "appears": {
-        "es": "Te pregunta el idioma, entrevista al equipo y deja la carpeta con las fichas lista.",
-        "en": "It asks the language, interviews the team and leaves the folder with the cards ready."
+        "es": "Te pregunta el idioma, entrevista al equipo, deja la carpeta en la unidad compartida y programa las dos rutinas.",
+        "en": "It asks the language, interviews the team, sets up the shared drive folder and schedules the two routines."
       },
       "picture": {
         "motif": "chat",
         "labels": {
           "es": [
-            "quién coordina",
-            "tu pool de hoy",
-            "carpeta lista"
+            "entrevista",
+            "unidad compartida",
+            "dos rutinas",
+            "permisos"
           ],
           "en": [
-            "who coordinates",
-            "your pool today",
-            "folder ready"
+            "interview",
+            "shared drive",
+            "two routines",
+            "permissions"
           ]
         },
-        "shows": "the phrase bubble, a roles card and a list of people handed over, an arrow into a ready folder with cards"
+        "shows": "the phrase bubble turning into a folder inside a shared drive, two small clocks for the routines and a lock for the permissions"
       },
       "covers": [
         "directorio-freelancers-setup"
@@ -62,26 +210,61 @@
         "en": "I need a photographer tomorrow at 7, safety course required"
       },
       "appears": {
-        "es": "La lista corta en el orden del equipo, los excluidos con su razón y un mensaje por persona.",
-        "en": "The shortlist in the team's order, the excluded with their reason and one message per person."
+        "es": "La solicitud con lista corta en tu orden, excluidos con su razón y un mensaje por persona para pegar.",
+        "en": "The request with a shortlist in your order, exclusions with their reason and one message per person to paste."
       },
       "picture": {
         "motif": "folder",
         "labels": {
           "es": [
-            "pedido",
             "lista corta",
             "excluidos",
-            "mensajes"
+            "mensajes",
+            "vigente ese día"
           ],
           "en": [
-            "request",
             "shortlist",
             "excluded",
-            "messages"
+            "messages",
+            "valid that day"
           ]
         },
-        "shows": "the request bubble, a file with three numbered person rows, a dashed box with a crossed row, and three small message bubbles"
+        "shows": "a request document with a numbered shortlist, a struck-through excluded name with its reason, and message drafts fanning out"
+      },
+      "covers": [
+        "availability-request-drafter"
+      ]
+    },
+    {
+      "id": "approve-candidates",
+      "kind": "feature",
+      "title": {
+        "es": "Decide a quién preguntar",
+        "en": "Decide who to ask"
+      },
+      "phrase": {
+        "es": "aprueba a <persona>; descarta a <persona>",
+        "en": "approve <person>; discard <person>"
+      },
+      "appears": {
+        "es": "Anota tu decisión, pasa la producción a aprobado y te dice qué mensaje sale primero.",
+        "en": "It records your decision, moves the shoot to approved and tells you which message goes first."
+      },
+      "picture": {
+        "motif": "before-after",
+        "labels": {
+          "es": [
+            "propuesto",
+            "aprobado",
+            "sale primero"
+          ],
+          "en": [
+            "proposed",
+            "approved",
+            "goes first"
+          ]
+        },
+        "shows": "before: three candidates marked proposed; after: two approved with a check, the first one flagged as the message that goes first"
       },
       "covers": [
         "availability-request-drafter"
@@ -91,16 +274,16 @@
       "id": "log-answers",
       "kind": "feature",
       "title": {
-        "es": "Registra quién respondió",
-        "en": "Log who answered"
+        "es": "Cuéntale quién respondió",
+        "en": "Tell it who answered"
       },
       "phrase": {
-        "es": "Ariel no puede; Bel dijo que sí a las 3:40",
-        "en": "Ariel cannot; Bel said yes at 3:40"
+        "es": "<persona> no puede; <persona> dijo que sí a las 3:40",
+        "en": "<person> can't; <person> said yes at 3:40"
       },
       "appears": {
-        "es": "Anota hora y respuesta, marca quién quedó y deja el texto de la invitación para que la envíes.",
-        "en": "It logs time and answer, marks who got it and leaves the invite text for you to send."
+        "es": "Anota cada respuesta con la hora, marca quién quedó y deja el texto de la invitación para que la envíes.",
+        "en": "It logs each answer with the time, marks who got it and leaves the invite text for you to send."
       },
       "picture": {
         "motif": "before-after",
@@ -116,7 +299,7 @@
             "invite"
           ]
         },
-        "shows": "before: an empty answers table; after: two rows with a cross and a check, the winner highlighted, and an invite card"
+        "shows": "before: an empty answers table; after: two timed answers, one name under who got it and an invite draft"
       },
       "covers": [
         "availability-request-drafter"
@@ -130,12 +313,12 @@
         "en": "Close the shoot"
       },
       "phrase": {
-        "es": "cierra la producción del puente; Bel entregó a tiempo",
-        "en": "close the bridge shoot; Bel delivered on time"
+        "es": "cierra la del puente; <persona> entregó a tiempo",
+        "en": "close the bridge shoot; <person> delivered on time"
       },
       "appears": {
-        "es": "Marca la solicitud como cerrada y pasa cómo entregó cada persona, con fecha, a su ficha.",
-        "en": "It marks the request closed and sends how each person delivered, dated, to their card."
+        "es": "Escribe el cierre y lleva cómo entregó cada persona a su ficha, como un hecho con fecha.",
+        "en": "It writes the closure and carries how each person delivered to their card, as a dated fact."
       },
       "picture": {
         "motif": "folder",
@@ -151,63 +334,100 @@
             "card"
           ]
         },
-        "shows": "a request file stamped closed, an arrow carrying one dated line into a person's card"
+        "shows": "a closure table in the request with an arrow carrying one dated line into a freelancer card"
       },
       "covers": [
         "availability-request-drafter"
       ]
     },
     {
-      "id": "add-a-freelancer",
+      "id": "morning-list",
       "kind": "feature",
       "title": {
-        "es": "Agrega a alguien al pool",
-        "en": "Add someone to the pool"
+        "es": "Mira qué hay para hoy",
+        "en": "See what's on today"
       },
       "phrase": {
-        "es": "agrega a Nora Beltrán, camarógrafa de eventos, WhatsApp, español",
-        "en": "add Nora Beltrán, event camera operator, WhatsApp, Spanish"
+        "es": "¿qué hay para hoy?",
+        "en": "what's on today?"
       },
       "appears": {
-        "es": "Crea su ficha con datos, especialidades y certificaciones; lo que falte queda como hueco, no inventado.",
-        "en": "It creates the card with data, specialties and certifications; what is missing stays a gap, never invented."
+        "es": "La lista de la mañana: primero lo que te toca y luego, por proyecto, lo de hoy y mañana.",
+        "en": "The morning list: what is yours first, then today and tomorrow per project."
       },
       "picture": {
-        "motif": "chat",
+        "motif": "clock",
         "labels": {
           "es": [
-            "datos",
-            "especialidades",
-            "certificaciones",
-            "hueco"
+            "cada día hábil",
+            "lo que te toca",
+            "hoy y mañana",
+            "Notion, si usan"
           ],
           "en": [
-            "data",
-            "specialties",
-            "certifications",
-            "gap"
+            "every working day",
+            "what is yours",
+            "today and tomorrow",
+            "Notion, if used"
           ]
         },
-        "shows": "the phrase bubble and a new card with three filled sections and one dashed empty row marked with a question mark"
+        "shows": "a morning clock leaving a dated list whose top three lines are highlighted, with a dotted read-only line from a Notion page"
       },
       "covers": [
-        "production-pool-roster"
+        "production-daily-brief"
+      ]
+    },
+    {
+      "id": "open-the-board",
+      "kind": "feature",
+      "title": {
+        "es": "Abre el tablero",
+        "en": "Open the board"
+      },
+      "phrase": {
+        "es": "muéstrame el tablero",
+        "en": "show me the board"
+      },
+      "appears": {
+        "es": "Una página con las producciones por etapa, los candidatos para aprobar y el panel de uso.",
+        "en": "A page with the shoots by stage, the candidates to approve and the usage panel."
+      },
+      "picture": {
+        "motif": "folder",
+        "labels": {
+          "es": [
+            "por cubrir",
+            "propuestos",
+            "confirmado",
+            "panel de uso"
+          ],
+          "en": [
+            "to staff",
+            "proposed",
+            "confirmed",
+            "usage panel"
+          ]
+        },
+        "shows": "a board with stage columns holding shoot cards, approve and discard buttons on a candidate, and a small usage bar chart on top"
+      },
+      "covers": [
+        "directorio-freelancers-board"
       ]
     },
     {
       "id": "ask-who-can",
       "kind": "feature",
       "title": {
-        "es": "Pregunta quién sabe hacer qué",
-        "en": "Ask who can do what"
+        "es": "Pregunta quién sabe hacer algo",
+        "en": "Ask who can do something"
       },
       "phrase": {
         "es": "¿quién edita con detalle?",
         "en": "who edits with care?"
       },
       "appears": {
-        "es": "Las personas que sí, con la ficha y la fecha como fuente; si no hay nadie escrito, te lo dice.",
-        "en": "The people who do, with the card and date as source; if nobody is written, it says so."
+        "es": "Las personas que coinciden, cada una con la línea de su ficha y la fecha.",
+        "en": "The people who match, each with the line from their card and its date."
       },
       "picture": {
         "motif": "chat",
@@ -215,15 +435,52 @@
           "es": [
             "ficha",
             "fecha",
-            "fuente"
+            "no disponible"
           ],
           "en": [
             "card",
             "date",
-            "source"
+            "not available"
           ]
         },
-        "shows": "the question bubble and an answer panel with one highlighted person row and two small tags for the card and the date"
+        "shows": "the question bubble answered by two card snippets with their dates, and one greyed card marked not available"
+      },
+      "covers": [
+        "production-pool-roster"
+      ]
+    },
+    {
+      "id": "add-a-freelancer",
+      "kind": "feature",
+      "title": {
+        "es": "Agrega a alguien",
+        "en": "Add someone"
+      },
+      "phrase": {
+        "es": "agrega a <persona>, camarógrafa, WhatsApp, español, curso de seguridad vence el 2027-03-15",
+        "en": "add <person>, camera operator, WhatsApp, Spanish, safety course expires 2027-03-15"
+      },
+      "appears": {
+        "es": "Crea su ficha y sus filas, y deja el alta esperando a quien aprueba.",
+        "en": "It creates the card and its rows, and leaves the addition waiting for the approver."
+      },
+      "picture": {
+        "motif": "chat",
+        "labels": {
+          "es": [
+            "ficha nueva",
+            "certificaciones",
+            "alta por aprobar",
+            "hueco"
+          ],
+          "en": [
+            "new card",
+            "certifications",
+            "addition to approve",
+            "gap"
+          ]
+        },
+        "shows": "a sentence bubble splitting into a new card, two sheet rows and a pending addition for the approver, with a missing field marked as a gap"
       },
       "covers": [
         "production-pool-roster"
@@ -234,31 +491,101 @@
       "kind": "feature",
       "title": {
         "es": "Anota hechos, no notas",
-        "en": "Record facts, not ratings"
+        "en": "Record facts, not grades"
       },
       "phrase": {
-        "es": "Dani entregó un día tarde el 22 de agosto",
-        "en": "Dani delivered a day late on August 22"
+        "es": "<persona> entregó el video dos días tarde el 2026-10-03, lo dijo <quién>",
+        "en": "<person> delivered the video two days late on 2026-10-03, <who> said so"
       },
       "appears": {
-        "es": "Escribe el hecho con fecha y con tu nombre en su ficha; el juicio sigue siendo tuyo.",
-        "en": "It writes the fact with the date and your name on the card; the judgment stays yours."
+        "es": "Lo escribe en la ficha con la fecha y quién lo dijo; un adjetivo solo no se escribe.",
+        "en": "It writes it on the card with the date and who said it; a bare adjective is not written."
       },
       "picture": {
         "motif": "before-after",
         "labels": {
           "es": [
             "lo que dijiste",
-            "fecha · autor",
+            "fecha y autor",
             "sin calificación"
           ],
           "en": [
             "what you said",
-            "date · author",
-            "no rating"
+            "date and author",
+            "no score"
           ]
         },
-        "shows": "before: your sentence in a bubble; after: the card with one dated line and a crossed-out row of stars"
+        "shows": "before: a bubble with an adjective crossed out; after: a card line with a date and an author, no stars"
+      },
+      "covers": [
+        "production-pool-roster"
+      ]
+    },
+    {
+      "id": "not-coming-back",
+      "kind": "feature",
+      "title": {
+        "es": "Saca a alguien del pool",
+        "en": "Take someone off the pool"
+      },
+      "phrase": {
+        "es": "<persona> no vuelve",
+        "en": "<person> is not coming back"
+      },
+      "appears": {
+        "es": "Queda una propuesta para quien aprueba; la ficha no cambia hasta que decida.",
+        "en": "It leaves a proposal for the approver; the card does not change until they decide."
+      },
+      "picture": {
+        "motif": "before-after",
+        "labels": {
+          "es": [
+            "no vuelve",
+            "por aprobar",
+            "decide quien aprueba"
+          ],
+          "en": [
+            "not coming back",
+            "to approve",
+            "approver decides"
+          ]
+        },
+        "shows": "before: an active card; after: the same card untouched next to a proposal row waiting for the approver"
+      },
+      "covers": [
+        "production-pool-roster"
+      ]
+    },
+    {
+      "id": "repair-a-card",
+      "kind": "feature",
+      "title": {
+        "es": "Repara una ficha",
+        "en": "Repair a card"
+      },
+      "phrase": {
+        "es": "repara la ficha de <persona>",
+        "en": "repair <person>'s card"
+      },
+      "appears": {
+        "es": "Te muestra en una lista numerada qué arreglaría y aplica solo lo que confirmes, sin perder texto.",
+        "en": "It shows a numbered list of what it would fix and applies only what you confirm, losing no text."
+      },
+      "picture": {
+        "motif": "before-after",
+        "labels": {
+          "es": [
+            "ficha rota",
+            "lista numerada",
+            "ficha en orden"
+          ],
+          "en": [
+            "broken card",
+            "numbered list",
+            "card in order"
+          ]
+        },
+        "shows": "before: a card with a missing heading; middle: a numbered fix list; after: the card with its sections in order"
       },
       "covers": [
         "production-pool-roster"
@@ -268,69 +595,67 @@
       "id": "check-certifications",
       "kind": "feature",
       "title": {
-        "es": "Quién tiene el curso vigente",
-        "en": "Who holds a valid course"
+        "es": "Pregunta quién está vigente",
+        "en": "Ask who is valid"
       },
       "phrase": {
-        "es": "¿quién tiene curso de seguridad en obra vigente el 15 de octubre?",
-        "en": "who holds a valid construction safety course on October 15?"
+        "es": "¿quién tiene curso de alturas vigente el 15 de noviembre?",
+        "en": "who holds a valid heights course on November 15?"
       },
       "appears": {
-        "es": "Las personas cuyo curso vence después de esa fecha, cada una con su vencimiento; sin fecha no cuenta.",
-        "en": "The people whose course expires after that date, each with its expiry; undated does not count."
+        "es": "Quién cumple ese día, quién queda fuera y por qué; un curso sin fecha nunca cuenta.",
+        "en": "Who qualifies that day, who is out and why; an undated course never counts."
       },
       "picture": {
         "motif": "clock",
         "labels": {
           "es": [
-            "15 oct",
+            "15 nov",
             "vence después",
             "sin fecha: no"
           ],
           "en": [
-            "Oct 15",
+            "Nov 15",
             "expires after",
             "undated: no"
           ]
         },
-        "shows": "a calendar page with the shoot's date, two person cards with a check and their expiry, one dashed card excluded"
+        "shows": "a calendar day with certificates on a line: those expiring after it pass, one expiring before and one undated are stopped"
       },
       "covers": [
         "certification-expiry-tracker"
       ]
     },
     {
-      "id": "monday-sweep",
+      "id": "record-a-renewal",
       "kind": "feature",
       "title": {
-        "es": "El barrido de los lunes",
-        "en": "The Monday sweep"
+        "es": "Registra una renovación",
+        "en": "Record a renewal"
       },
       "phrase": {
-        "es": "corre el barrido",
-        "en": "run the sweep"
+        "es": "<persona> renovó su curso de seguridad, vence el 2027-09-28",
+        "en": "<person> renewed their safety course, it expires 2027-09-28"
       },
       "appears": {
-        "es": "Un reporte nuevo en salidas con las certificaciones vencidas y las que vencen en 7, 30 y 60 días.",
-        "en": "A new report in outputs with the expired certifications and those expiring in 7, 30 and 60 days."
+        "es": "Una fila nueva con la fecha nueva; la anterior queda reemplazada, nunca borrada.",
+        "en": "A new row with the new date; the old one is marked replaced, never deleted."
       },
       "picture": {
-        "motif": "clock",
+        "motif": "before-after",
         "labels": {
           "es": [
-            "lunes 8:00",
             "vencida",
-            "7, 30, 60 días",
-            "sin fecha"
+            "reemplazada",
+            "vigente"
           ],
           "en": [
-            "Monday 8:00",
             "expired",
-            "7, 30, 60 days",
-            "undated"
+            "replaced",
+            "current"
           ]
         },
-        "shows": "a clock on the left and a report sheet on the right with one accent row, three date rows and one dashed row"
+        "shows": "before: an expired certification row; after: the same row marked replaced above a new current row"
       },
       "covers": [
         "certification-expiry-tracker"
@@ -344,32 +669,178 @@
         "en": "Save a certificate"
       },
       "phrase": {
-        "es": "dejé en soportes el carné de alturas de Fausto, vence el 1 de diciembre",
-        "en": "I left Fausto's heights card in documents, it expires December 1"
+        "es": "dejé en soportes el certificado de alturas de <persona>",
+        "en": "I left <person>'s heights certificate in documents"
       },
       "appears": {
-        "es": "La fecha y el archivo quedan en su ficha, y la certificación deja de salir como sin fecha o sin documento.",
-        "en": "The date and the file land on the card, and the certification stops showing as undated or without document."
+        "es": "Comprueba que el archivo está en la carpeta soportes y lo anota en la fila de esa certificación.",
+        "en": "It checks the file is in the documents folder and records it on that certification's row."
       },
       "picture": {
         "motif": "folder",
         "labels": {
           "es": [
             "soportes",
-            "ficha",
-            "vence"
+            "certificado",
+            "fila"
           ],
           "en": [
             "documents",
-            "card",
-            "expires"
+            "certificate",
+            "row"
           ]
         },
-        "shows": "a certificate file dropped into a folder, an arrow to a person's card where the expiry row lights up"
+        "shows": "a certificate file dropped into the documents folder and its name written into the certification row"
       },
       "covers": [
-        "production-pool-roster",
         "certification-expiry-tracker"
+      ]
+    },
+    {
+      "id": "weekly-review",
+      "kind": "feature",
+      "title": {
+        "es": "La revisión semanal corre sola",
+        "en": "The weekly review runs alone"
+      },
+      "phrase": {
+        "es": "corre el barrido",
+        "en": "run the certification sweep"
+      },
+      "appears": {
+        "es": "Cada semana deja el reporte de vencimientos por tramo y la auditoría, con lo que le toca a cada rol.",
+        "en": "Each week it leaves the expiry report by tier and the audit, with what each role has to do."
+      },
+      "picture": {
+        "motif": "clock",
+        "labels": {
+          "es": [
+            "cada semana",
+            "vencida",
+            "7, 30, 60 días",
+            "sin fecha",
+            "auditoría"
+          ],
+          "en": [
+            "every week",
+            "expired",
+            "7, 30, 60 days",
+            "undated",
+            "audit"
+          ]
+        },
+        "shows": "a weekly clock dropping two dated reports: one with certifications sorted into tier bands, one audit list"
+      },
+      "covers": [
+        "certification-expiry-tracker",
+        "directorio-freelancers-audit"
+      ]
+    },
+    {
+      "id": "tidy-the-folder",
+      "kind": "feature",
+      "title": {
+        "es": "Ordena la carpeta",
+        "en": "Tidy up the folder"
+      },
+      "phrase": {
+        "es": "organiza la carpeta",
+        "en": "tidy up the directory"
+      },
+      "appears": {
+        "es": "Un reporte con lo pendiente por rol: propuestas que esperan, producciones sin cerrar, fallas y fichas por reparar.",
+        "en": "A report of what is pending per role: waiting proposals, unclosed shoots, failures and cards to repair."
+      },
+      "picture": {
+        "motif": "folder",
+        "labels": {
+          "es": [
+            "auditoría",
+            "pendientes",
+            "fallas",
+            "nada se borra"
+          ],
+          "en": [
+            "audit",
+            "pending",
+            "failures",
+            "nothing deleted"
+          ]
+        },
+        "shows": "a folder being checked item by item with a dated audit report listing what waits for each role, nothing removed"
+      },
+      "covers": [
+        "directorio-freelancers-audit"
+      ]
+    },
+    {
+      "id": "change-a-role",
+      "kind": "feature",
+      "title": {
+        "es": "Cambia quién tiene un rol",
+        "en": "Change who holds a role"
+      },
+      "phrase": {
+        "es": "a partir de hoy <persona> coordina producción",
+        "en": "<person> coordinates production from today"
+      },
+      "appears": {
+        "es": "Si lo pide quien aprueba, cambia la tabla de roles y los permisos; si no, queda como propuesta.",
+        "en": "If the approver asks, it changes the roles table and the permissions; otherwise it is a proposal."
+      },
+      "picture": {
+        "motif": "before-after",
+        "labels": {
+          "es": [
+            "roles antes",
+            "roles después",
+            "permisos"
+          ],
+          "en": [
+            "roles before",
+            "roles after",
+            "permissions"
+          ]
+        },
+        "shows": "before and after roles tables with one person moved to the coordinator role and a permissions key next to the folder"
+      },
+      "covers": [
+        "directorio-freelancers-setup"
+      ]
+    },
+    {
+      "id": "update-the-method",
+      "kind": "feature",
+      "title": {
+        "es": "Pon al día el método",
+        "en": "Update the method"
+      },
+      "phrase": {
+        "es": "actualiza el método",
+        "en": "update the method"
+      },
+      "appears": {
+        "es": "Compara lo que siguen las rutinas con lo instalado, guarda la copia anterior y pone la nueva.",
+        "en": "It compares what the routines follow with what is installed, keeps the old copy and puts the new one."
+      },
+      "picture": {
+        "motif": "before-after",
+        "labels": {
+          "es": [
+            "copia vieja",
+            "copia nueva",
+            "rutinas"
+          ],
+          "en": [
+            "old copy",
+            "new copy",
+            "routines"
+          ]
+        },
+        "shows": "before: an old method copy the routine clocks point at; after: the old copy kept with its version and the new copy in place"
+      },
+      "covers": [
+        "directorio-freelancers-setup"
       ]
     },
     {
@@ -384,64 +855,27 @@
         "en": "seed the demo production company"
       },
       "appears": {
-        "es": "Una carpeta aparte con ocho fichas inventadas y una producción lista para armar, sin exponer nada real.",
-        "en": "A separate folder with eight invented cards and one shoot ready to staff, with nothing real exposed."
+        "es": "Una carpeta aparte con ocho fichas inventadas y una producción por armar, para probarlo todo.",
+        "en": "A separate folder with eight invented cards and a shoot to staff, to try everything."
       },
       "picture": {
         "motif": "folder",
         "labels": {
           "es": [
             "Directorio (demo)",
-            "8 fichas",
-            "el puente"
+            "ocho fichas",
+            "hoy: 6 oct"
           ],
           "en": [
             "Directory (demo)",
-            "8 cards",
-            "the bridge"
+            "eight cards",
+            "today: Oct 6"
           ]
         },
-        "shows": "a demo folder with eight small cards and one request card highlighted, a dashed line, and the real folder untouched on the right"
+        "shows": "a demo folder placed next to the real one, never inside it, with eight card files and a fixed date tag"
       },
       "covers": [
         "directorio-freelancers-setup"
-      ]
-    },
-    {
-      "id": "tidy-the-folder",
-      "kind": "feature",
-      "title": {
-        "es": "Organiza la carpeta",
-        "en": "Tidy the folder"
-      },
-      "phrase": {
-        "es": "organiza la carpeta",
-        "en": "organize the folder"
-      },
-      "appears": {
-        "es": "Un reporte en salidas/auditorias con fichas rotas, cursos sin fecha, solicitudes sin cierre y huecos abiertos.",
-        "en": "A report in outputs/audits with broken cards, undated courses, unclosed requests and open gaps."
-      },
-      "picture": {
-        "motif": "folder",
-        "labels": {
-          "es": [
-            "auditorías",
-            "fichas rotas",
-            "sin cierre",
-            "huecos"
-          ],
-          "en": [
-            "audits",
-            "broken cards",
-            "unclosed",
-            "gaps"
-          ]
-        },
-        "shows": "a report sheet with four checklist rows, one of them marked, inside the outputs folder"
-      },
-      "covers": [
-        "directorio-freelancers-audit"
       ]
     },
     {
@@ -453,20 +887,28 @@
       },
       "limits": [
         {
-          "es": "No manda mensajes a los freelancers: los deja escritos y tú los envías.",
-          "en": "It sends no message to the freelancers: it drafts them and you send them."
+          "es": "No les escribe a los freelancers: deja borradores que tú pegas y envías.",
+          "en": "It never writes to freelancers: it leaves drafts you paste and send."
         },
         {
-          "es": "No reserva, no contrata, no paga ni invita al calendario.",
+          "es": "No reserva, no contrata, no paga y no envía invitaciones de calendario.",
           "en": "It does not book, hire, pay or send calendar invites."
         },
         {
-          "es": "No califica a nadie: escribe hechos con fecha y autor.",
-          "en": "It rates nobody: it writes facts with date and author."
+          "es": "No califica a nadie: escribe hechos con fecha y quién los dijo.",
+          "en": "It rates nobody: it writes dated facts and who stated them."
         },
         {
-          "es": "No inventa una persona, una regla o una certificación que no esté escrita.",
-          "en": "It invents no person, rule or certification that is not written down."
+          "es": "No escribe en Notion ni fuera de la carpeta del directorio.",
+          "en": "It never writes in Notion or outside the directory's folder."
+        },
+        {
+          "es": "No borra filas, fichas ni reportes; lo reemplazado queda en el Historial.",
+          "en": "It deletes no row, card or report; replaced text stays in History."
+        },
+        {
+          "es": "No inventa: si algo no está escrito, te lo dice y ofrece anotarlo.",
+          "en": "It invents nothing: what is not written, it says and offers to record."
         }
       ],
       "picture": {
@@ -474,16 +916,16 @@
         "labels": {
           "es": [
             "no envía",
-            "no reserva",
-            "no califica"
+            "no paga",
+            "no borra"
           ],
           "en": [
             "never sends",
-            "never books",
-            "never rates"
+            "never pays",
+            "never deletes"
           ]
         },
-        "shows": "a phone with a message stopped by a bar, a calendar invite crossed out, and a row of stars crossed out"
+        "shows": "a closed door with a message envelope, a coin and an eraser stopped in front of it"
       },
       "covers": []
     }
@@ -494,8 +936,8 @@
       "en": "Complete guide"
     },
     "line": {
-      "es": "Capítulos en orden, de la instalación a la última función. Cada paso dice qué hacer, qué aparece y cómo comprobarlo.",
-      "en": "Chapters in order, from the install to the last feature. Each step says what to do, what appears and how to check it."
+      "es": "Capítulos en orden, de instalar a probar todo con la productora de ejemplo. Cada paso dice qué hacer, qué aparece y cómo comprobarlo.",
+      "en": "Chapters in order, from installing to trying everything on the sample company. Each step: what to do, what appears and how to check it."
     },
     "chapters": [
       {
@@ -505,8 +947,8 @@
           "en": "Install the directory"
         },
         "goal": {
-          "es": "Al terminar, la carpeta existe en Drive, el directorio está instalado con las fichas de tu pool y el barrido semanal programado, y el equipo tiene acceso.",
-          "en": "When you finish, the folder exists in Drive, the directory is installed with your pool's cards and the weekly sweep scheduled, and the team has access."
+          "es": "Al terminar, el directorio vive en una carpeta de una unidad compartida, con las fichas de tu pool, las dos rutinas corriendo y los permisos de cada persona aplicados.",
+          "en": "When you finish, the directory lives in a folder of a shared drive, with your pool's cards, both routines running and each person's permissions applied."
         },
         "cards": [
           "getting-started"
@@ -517,12 +959,16 @@
             "en": "A Claude account with Code access, signed in on the desktop app."
           },
           {
-            "es": "La cuenta de Google del equipo, donde va a vivir la carpeta.",
-            "en": "The team's Google account, where the folder will live."
+            "es": "Una cuenta de Google de la organización con unidades compartidas, y la persona que aprueba altas y bajas a mano para el paso de permisos.",
+            "en": "An organization Google account with shared drives, and the approver at hand for the permissions step."
           },
           {
-            "es": "A mano: la lista de tus freelancers como la tengas (nombre, por dónde les escribes, qué hacen, qué cursos tienen y cuándo vencen) y quién coordina producción.",
-            "en": "At hand: your freelancer list as you have it (name, where you write them, what they do, which courses they hold and when they expire) and who coordinates production."
+            "es": "Google Chrome con la extensión de Claude, o el navegador de la app de Claude: con él se aplican los permisos.",
+            "en": "Google Chrome with the Claude extension, or the Claude app's own browser: the permissions are applied with it."
+          },
+          {
+            "es": "A mano: tu lista de freelancers como la tengas (nombre, por dónde responde, qué hace, qué cursos tiene y cuándo vencen) y quién coordina producción.",
+            "en": "At hand: your freelancer list as you have it (name, where they answer, what they do, which courses and when they expire) and who coordinates production."
           }
         ],
         "steps": [
@@ -534,7 +980,7 @@
             },
             "appears": {
               "es": "El ícono de Drive aparece en la bandeja del sistema (Windows, abajo a la derecha) o en la barra de menú (Mac, arriba a la derecha).",
-              "en": "The Drive icon shows in the system tray (Windows, bottom right) or the menu bar (Mac, top right)."
+              "en": "The Drive icon shows in the system tray (Windows, bottom right) or in the menu bar (Mac, top right)."
             },
             "check": {
               "es": "Ves el ícono de Drive junto al reloj o en la barra de menú.",
@@ -544,68 +990,68 @@
           {
             "drive": "drive-sign-in",
             "do": {
-              "es": "Abre Google Drive para computadoras, haz clic en Comenzar y luego en Acceder, y entra con la cuenta de Google donde va a vivir la carpeta.",
-              "en": "Open Google Drive for desktop, click Get started and then Sign in, and use the Google account where the folder will live."
+              "es": "Abre Google Drive para computadoras, haz clic en Comenzar y luego en Acceder, y entra con la cuenta de Google de la organización.",
+              "en": "Open Google Drive for desktop, click Get started and then Sign in, and use the organization's Google account."
             },
             "appears": {
               "es": "El menú de Drive muestra tu foto y tu correo.",
-              "en": "The Drive menu shows your photo and email."
+              "en": "The Drive menu shows your photo and your email."
             },
             "check": {
-              "es": "El correo del menú de Drive es el de la cuenta del equipo, no uno personal.",
-              "en": "The email in the Drive menu is the team account, not a personal one."
+              "es": "El correo del menú de Drive es el de la organización, no uno personal.",
+              "en": "The email in the Drive menu is the organization's, not a personal one."
             }
           },
           {
             "drive": "drive-locate",
             "do": {
-              "es": "Abre el Explorador de archivos (Windows) o Finder (Mac) y busca Google Drive; adentro está Mi unidad.",
-              "en": "Open File Explorer (Windows) or Finder (Mac) and find Google Drive; My Drive is inside."
+              "es": "Abre el Explorador de archivos (Windows) o Finder (Mac) y busca Google Drive; adentro están Mi unidad y Unidades compartidas.",
+              "en": "Open File Explorer (Windows) or Finder (Mac) and look for Google Drive; inside are My Drive and Shared drives."
             },
             "appears": {
-              "es": "Mi unidad con tus carpetas de Drive.",
-              "en": "My Drive with your Drive folders."
+              "es": "Unidades compartidas, con las unidades de tu organización.",
+              "en": "Shared drives, with your organization's drives."
             },
             "check": {
-              "es": "Las carpetas de Mi unidad son las mismas que ves en drive.google.com.",
-              "en": "The folders in My Drive are the same ones you see at drive.google.com."
+              "es": "Las unidades que ves son las mismas que en drive.google.com, Unidades compartidas.",
+              "en": "The drives you see are the same as in drive.google.com, Shared drives."
             }
           },
           {
             "drive": "folder-create",
             "do": {
-              "es": "Dentro de Mi unidad, o de una unidad compartida del equipo si tienen, crea la carpeta del directorio, por ejemplo \"Directorio de producción <Empresa>\".",
-              "en": "Inside My Drive, or a team shared drive if you have one, create the directory's folder, for example \"<Company> production directory\"."
+              "es": "En drive.google.com, entra a Unidades compartidas. Usa la unidad de producción que ya tengan o crea una con Nuevo, con quien aprueba altas y bajas como administrador. Dentro, crea la carpeta, por ejemplo \"Directorio de producción <Empresa>\".",
+              "en": "In drive.google.com, go to Shared drives. Use the production drive you already have or create one with New, with the approver as manager. Inside it, create the folder, for example \"<Company> production directory\"."
             },
             "appears": {
-              "es": "Una carpeta vacía con ese nombre.",
-              "en": "An empty folder with that name."
+              "es": "Una carpeta vacía dentro de la unidad compartida.",
+              "en": "An empty folder inside the shared drive."
             },
             "check": {
-              "es": "La carpeta aparece también en drive.google.com, en el mismo lugar.",
-              "en": "The folder also shows at drive.google.com, in the same place."
+              "es": "La carpeta aparece también en el Explorador o en Finder, en Google Drive, Unidades compartidas.",
+              "en": "The folder also shows in File Explorer or Finder, under Google Drive, Shared drives."
             }
           },
           {
             "drive": "folder-offline",
             "do": {
               "es": "Haz clic derecho sobre la carpeta y márcala como disponible sin conexión, en el menú de Drive del clic derecho.",
-              "en": "Right-click the folder and make it available offline, from the Drive options of the right-click menu."
+              "en": "Right-click the folder and make it available offline, from the Drive menu of the right click."
             },
             "appears": {
               "es": "La carpeta queda guardada también en tu computador.",
-              "en": "The folder is kept on your computer too."
+              "en": "The folder is also stored on your computer."
             },
             "check": {
               "es": "La carpeta muestra la marca de disponible sin conexión.",
-              "en": "The folder shows the available-offline mark."
+              "en": "The folder shows the available offline mark."
             }
           },
           {
             "drive": "folder-open",
             "do": {
-              "es": "Abre la app de escritorio de Claude, entra a Code, elige abrir una carpeta y busca la tuya en Google Drive, Mi unidad. Si el computador pregunta si Claude puede acceder a la carpeta, elige Permitir.",
-              "en": "Open the Claude desktop app, go to Code, choose to open a folder and find yours in Google Drive, My Drive. If the computer asks whether Claude can access the folder, choose Allow."
+              "es": "Abre la app de escritorio de Claude, entra a Code, elige abrir una carpeta y busca la tuya en Google Drive, Unidades compartidas. Si el computador pregunta si Claude puede acceder a la carpeta, elige Permitir.",
+              "en": "Open the Claude desktop app, go to Code, choose to open a folder and find yours under Google Drive, Shared drives. If the computer asks whether Claude can access the folder, choose Allow."
             },
             "appears": {
               "es": "Un chat vacío con el nombre de la carpeta.",
@@ -636,77 +1082,77 @@
           },
           {
             "do": {
-              "es": "Dile esto. Te pregunta en qué idioma trabajará la carpeta (es definitivo) y empieza la entrevista: quiénes son, quién coordina producción, quién aprueba altas y bajas y quién solo consulta.",
-              "en": "Say this. It asks which language the folder will work in (it is final) and starts the interview: who you are, who coordinates production, who approves additions and removals and who only consults."
+              "es": "Dile esto. Te pregunta en qué idioma trabajará el directorio; la respuesta es definitiva. Cuando te pregunte el nombre de la carpeta, dale el de la carpeta que abriste.",
+              "en": "Say this. It asks which language the directory will work in; the answer is final. When it asks the folder's name, give the name of the folder you opened."
             },
             "say": {
               "es": "quiero instalarlo",
               "en": "install the freelancer directory"
             },
             "appears": {
-              "es": "Te dice que todo quedará en ese idioma y te pregunta por las personas del equipo y su rol.",
-              "en": "It says everything will be in that language and asks about the team's people and their role."
+              "es": "Te dice que todo quedará en ese idioma y te lee la ruta completa de la carpeta en Drive para que la confirmes.",
+              "en": "It says everything will be in that language and reads back the folder's full Drive path for you to confirm."
             },
             "check": {
-              "es": "Te preguntó quién aprueba altas y bajas del pool.",
-              "en": "It asked who approves additions to and removals from the pool."
+              "es": "La ruta que te leyó empieza en la unidad compartida y termina en tu carpeta.",
+              "en": "The path it read back starts at the shared drive and ends at your folder."
             }
           },
           {
             "do": {
-              "es": "Cuando te pida el pool, dicta persona por persona o pega tu lista: nombre, por dónde responde (WhatsApp, Messenger), en qué idioma escribe, qué hace y qué no se le pide, qué cursos tiene y cuándo vencen.",
-              "en": "When it asks for the pool, dictate person by person or paste your list: name, where they answer (WhatsApp, Messenger), the language they write in, what they do and what not to ask of them, which courses they hold and when they expire."
+              "es": "Cuando te lo pida, conecta Google Drive, Google Sheets y Google Docs en Configuración, Conectores de la app, con la cuenta de la organización. Conecta Notion solo si sus propuestas viven ahí.",
+              "en": "When it asks, connect Google Drive, Google Sheets and Google Docs in the app's Settings, Connectors, with the organization's account. Connect Notion only if your proposals live there."
             },
             "appears": {
-              "es": "Crea una ficha por persona en la carpeta freelancers y te dice qué le faltó a cada una; un curso sin fecha queda como hueco.",
-              "en": "It creates one card per person in the freelancers folder and tells you what each one is missing; a course with no date stays a gap."
+              "es": "Cada conexión queda autorizada y sigue con la entrevista.",
+              "en": "Each connection is authorized and it moves on to the interview."
             },
             "check": {
-              "es": "En la carpeta freelancers hay un archivo por cada persona que nombraste.",
-              "en": "The freelancers folder holds one file for each person you named."
+              "es": "En Configuración, Conectores, las tres de Google aparecen conectadas.",
+              "en": "In Settings, Connectors, the three Google ones show as connected."
             }
           },
           {
             "do": {
-              "es": "Responde los bloques que siguen: los tipos de trabajo con sus principales en orden y si preguntan uno a uno o a todos, qué curso exige cada tipo, cómo le escriben a la gente, en qué cuenta y a qué hora corre el barrido semanal.",
-              "en": "Answer the next blocks: the job types with their principals in order and whether you ask one at a time or everyone, which course each type requires, how you write to people, and in which account and at what time the weekly sweep runs."
+              "es": "Responde la entrevista: quiénes son y el rol de cada persona, tu pool persona por persona o tu lista pegada, los tipos de trabajo con sus principales, las certificaciones, el tono de los mensajes y la cuenta y la hora de cada rutina.",
+              "en": "Answer the interview: who you are and each person's role, your pool person by person or your pasted list, the job types with their principals, the certifications, the message tone and the account and hour of each routine."
             },
             "appears": {
-              "es": "Escribe las reglas, las certificaciones y las plantillas en la carpeta _config y programa el barrido en la cuenta que elegiste.",
-              "en": "It writes the rules, the certifications and the templates in the _config folder and schedules the sweep in the account you chose."
+              "es": "Crea la hoja de datos directorio-datos con siete pestañas, un documento por persona en freelancers y tu configuración en _config.",
+              "en": "It creates the data sheet directory-data with seven tabs, one document per person in freelancers and your configuration in _config."
             },
             "check": {
-              "es": "En _config hay un archivo de reglas de asignación con tus tipos de trabajo y sus principales.",
-              "en": "In _config there is an assignment rules file with your job types and their principals."
+              "es": "En freelancers hay un documento por cada persona que nombraste, y la pestaña freelancers tiene una fila por cada una.",
+              "en": "In freelancers there is one document per person you named, and the freelancers tab has one row for each."
             }
           },
           {
             "do": {
-              "es": "Deja que corra el primer barrido delante de ti, dos veces seguidas.",
-              "en": "Let it run the first sweep in front of you, twice in a row."
+              "es": "Programa las dos rutinas con el directorio, en la cuenta que elegiste: la revisión semanal y la lista de la mañana. Confirma el horario y deja que cada una corra dos veces delante de ti.",
+              "en": "Schedule the two routines with the directory, in the account you chose: the weekly review and the morning list. Confirm the slot and let each run twice in front of you."
             },
             "appears": {
-              "es": "Un reporte de vencimientos en salidas y el índice de todo el pool; la segunda corrida no cambia nada. Luego te dice qué sabe el directorio y qué le falta.",
-              "en": "An expiry report in outputs and the index of the whole pool; the second run changes nothing. Then it tells you what the directory knows and what it is missing."
+              "es": "En salidas aparecen el reporte de vencimientos, la auditoría y la lista de hoy; la segunda corrida solo agrega filas sin cambios. Luego te dice qué sabe el directorio y qué le falta.",
+              "en": "In outputs you see the expiry report, the audit and today's list; the second run only adds no change rows. Then it tells you what the directory knows and what it lacks."
             },
             "check": {
-              "es": "En salidas hay un archivo vencimientos con la fecha de hoy y un directorio.md con una fila por persona.",
-              "en": "In outputs there is an expiries file with today's date and a directory.md with one row per person."
+              "es": "La pestaña uso tiene filas de rutina con resultado bien y después sin cambios, y en salidas hay un solo reporte de cada uno.",
+              "en": "The usage tab has routine rows with result ok and then no change, and outputs holds a single report of each."
             }
           },
           {
             "drive": "folder-share",
             "do": {
-              "es": "En drive.google.com, selecciona la carpeta y haz clic en Compartir. Escribe el correo de cada persona del equipo y dale Editor a coordinación y a quien aprueba altas y bajas, y Lector a quien solo consulta. Envía.",
-              "en": "At drive.google.com, select the folder and click Share. Type each teammate's email and give Editor to the coordinator and the approver, and Viewer to whoever only consults. Send."
+              "es": "Abre Google Drive en el navegador con la cuenta de quien aprueba altas y bajas. El directorio te muestra el plan de permisos por persona y carpeta; revísalo y di que sí. Él los aplica y los vuelve a leer.",
+              "en": "Open Google Drive in the browser with the approver's account. The directory shows the permissions plan per person and folder; review it and say yes. It applies them and reads them back."
             },
             "appears": {
-              "es": "Cada persona recibe un correo con la carpeta compartida.",
-              "en": "Each person gets an email with the shared folder."
+              "es": "Te dice qué aplicó y cualquier diferencia. Si eres quien aprueba, publica el tablero y te da su link.",
+              "en": "It tells you what it applied and any difference. If you are the approver, it publishes the board and gives you its link."
             },
             "check": {
-              "es": "En la ventana Compartir, cada persona aparece con su rol.",
-              "en": "In the Share window, each person shows with their role."
+              "es": "En drive.google.com, en Compartir de la carpeta, cada persona aparece con el rol del plan.",
+              "en": "In drive.google.com, in the folder's Share dialog, each person shows with the role of the plan."
             }
           }
         ],
@@ -723,12 +1169,42 @@
           },
           {
             "when": {
-              "es": "No puede abrir tu lista de freelancers.",
-              "en": "It cannot open your freelancer list."
+              "es": "No aparece Unidades compartidas en Drive.",
+              "en": "Shared drives does not show in Drive."
             },
             "then": {
-              "es": "Pégala como texto en el chat, una persona por línea, o guárdala como CSV o PDF y arrástrala de nuevo.",
-              "en": "Paste it as text in the chat, one person per line, or save it as CSV or PDF and drag it in again."
+              "es": "Tu plan de Google no las ofrece. El directorio usa Mi unidad de quien aprueba y anota la consecuencia en _config/fuentes.md.",
+              "en": "Your Google plan does not offer them. The directory uses the approver's My Drive and writes the consequence in _config/sources.md."
+            }
+          },
+          {
+            "when": {
+              "es": "Una rutina no dejó su reporte en salidas.",
+              "en": "A routine left no report in outputs."
+            },
+            "then": {
+              "es": "En la cuenta de esa rutina, abre claude.ai/code/routines, revisa que esté activa y con Google Drive, Sheets y Docs, y córrela de nuevo.",
+              "en": "In that routine's account, open claude.ai/code/routines, check it is active with Google Drive, Sheets and Docs, and run it again."
+            }
+          },
+          {
+            "when": {
+              "es": "La lista de la mañana va en la cuenta de coordinación y esa cuenta no es la tuya.",
+              "en": "The morning list belongs in the coordinator's account and that account is not yours."
+            },
+            "then": {
+              "es": "Quien coordina abre claude.ai/code/routines en su cuenta y pega el prompt que le da el directorio, que guía cada clic.",
+              "en": "The coordinator opens claude.ai/code/routines in their account and pastes the prompt the directory gives, which guides every click."
+            }
+          },
+          {
+            "when": {
+              "es": "Drive rechazó un permiso.",
+              "en": "Drive refused a permission."
+            },
+            "then": {
+              "es": "El directorio te da el clic exacto para ese cambio y lo anota en _config/fuentes.md; lo demás ya quedó aplicado.",
+              "en": "The directory gives you the exact click for that change and writes it in _config/sources.md; the rest is already applied."
             }
           },
           {
@@ -738,17 +1214,7 @@
             },
             "then": {
               "es": "Ábrela de nuevo desde Code y elige Permitir cuando el computador pregunte; en Mac, revisa que Claude tenga acceso a archivos en Configuración del sistema.",
-              "en": "Open it again from Code and choose Allow when the computer asks; on Mac, check Claude has file access in System Settings."
-            }
-          },
-          {
-            "when": {
-              "es": "La carpeta no aparece en Google Drive, Mi unidad, del computador.",
-              "en": "The folder does not show in Google Drive, My Drive, on the computer."
-            },
-            "then": {
-              "es": "Revisa que Drive esté abierto con la cuenta del equipo y espera a que termine de sincronizar.",
-              "en": "Check that Drive is running with the team account and wait for it to finish syncing."
+              "en": "Open it again from Code and choose Allow when the computer asks; on Mac, check that Claude has file access in System Settings."
             }
           }
         ]
@@ -761,16 +1227,16 @@
           "en": "Join the team"
         },
         "goal": {
-          "es": "Al terminar, tienes la carpeta del equipo en tu computador y el directorio funciona en ella, igual que para quien la creó.",
-          "en": "When you finish, the team's folder is on your computer and the directory works in it, as it does for whoever created it."
+          "es": "Al terminar, tienes la carpeta del directorio en tu computador y funciona en ella con tu rol, igual que para quien la instaló.",
+          "en": "When you finish, you have the directory's folder on your computer and it works there with your role, as it does for whoever installed it."
         },
         "cards": [
           "getting-started"
         ],
         "before": [
           {
-            "es": "Que la persona que instaló te haya compartido la carpeta a tu correo.",
-            "en": "The person who installed has shared the folder with your email."
+            "es": "Que el directorio te haya dado acceso a la carpeta en el paso de permisos.",
+            "en": "The directory gave you access to the folder in the permissions step."
           },
           {
             "es": "Una cuenta de Claude con acceso a Code, abierta en la app de escritorio.",
@@ -781,12 +1247,12 @@
           {
             "drive": "share-accept",
             "do": {
-              "es": "Abre el correo con la carpeta compartida, o ve a drive.google.com y entra a Compartidos conmigo.",
-              "en": "Open the email with the shared folder, or go to drive.google.com and open Shared with me."
+              "es": "Ve a drive.google.com y entra a Compartidos conmigo. No llega correo: los permisos se dan sin aviso.",
+              "en": "Go to drive.google.com and open Shared with me. No email arrives: access is granted without notice."
             },
             "appears": {
-              "es": "La carpeta del equipo en Compartidos conmigo.",
-              "en": "The team's folder in Shared with me."
+              "es": "La carpeta del directorio en Compartidos conmigo.",
+              "en": "The directory's folder in Shared with me."
             },
             "check": {
               "es": "Ves la carpeta con el nombre que te dijeron.",
@@ -796,8 +1262,8 @@
           {
             "drive": "share-shortcut",
             "do": {
-              "es": "Haz clic derecho sobre la carpeta, luego Organizar y Agregar acceso directo, y elige Mi unidad. Si está en una unidad compartida, sáltate este paso.",
-              "en": "Right-click the folder, then Organize and Add shortcut, and choose My Drive. If it is in a shared drive, skip this step."
+              "es": "Haz clic derecho sobre la carpeta, luego Organizar y Agregar acceso directo, y elige Mi unidad. Si eres miembro de la unidad compartida, sáltate este paso: ya aparece en Unidades compartidas.",
+              "en": "Right-click the folder, then Organize and Add shortcut, and choose My Drive. If you are a member of the shared drive, skip this step: it already shows in Shared drives."
             },
             "appears": {
               "es": "La carpeta aparece en tu Mi unidad con el ícono de acceso directo.",
@@ -816,7 +1282,7 @@
             },
             "appears": {
               "es": "El ícono de Drive en la bandeja del sistema o en la barra de menú.",
-              "en": "The Drive icon in the system tray or the menu bar."
+              "en": "The Drive icon in the system tray or in the menu bar."
             },
             "check": {
               "es": "Ves el ícono de Drive junto al reloj o en la barra de menú.",
@@ -826,31 +1292,45 @@
           {
             "drive": "drive-sign-in",
             "do": {
-              "es": "Abre Drive, haz clic en Comenzar y en Acceder, y entra con la cuenta a la que te compartieron la carpeta.",
-              "en": "Open Drive, click Get started and Sign in, and use the account the folder was shared with."
+              "es": "Abre Drive, haz clic en Comenzar y en Acceder, y entra con la cuenta con la que te dieron acceso a la carpeta.",
+              "en": "Open Drive, click Get started and Sign in, and use the account you were given access with."
             },
             "appears": {
               "es": "En el Explorador de archivos o en Finder, Google Drive con Mi unidad.",
               "en": "In File Explorer or Finder, Google Drive with My Drive."
             },
             "check": {
-              "es": "La carpeta del equipo está dentro de Mi unidad en tu computador.",
-              "en": "The team's folder is inside My Drive on your computer."
+              "es": "La carpeta del directorio está en tu computador, en Mi unidad o en Unidades compartidas.",
+              "en": "The directory's folder is on your computer, in My Drive or in Shared drives."
+            }
+          },
+          {
+            "do": {
+              "es": "En la app de Claude, en Configuración, Conectores, conecta Google Drive, Google Sheets y Google Docs con esa misma cuenta.",
+              "en": "In the Claude app, in Settings, Connectors, connect Google Drive, Google Sheets and Google Docs with that same account."
+            },
+            "appears": {
+              "es": "Las tres conexiones quedan autorizadas.",
+              "en": "The three connections are authorized."
+            },
+            "check": {
+              "es": "En Conectores, las tres de Google aparecen conectadas.",
+              "en": "In Connectors, the three Google ones show as connected."
             }
           },
           {
             "drive": "plugin-install",
             "do": {
-              "es": "En la app de escritorio de Claude, entra a Code, abre la carpeta del equipo desde Google Drive, Mi unidad, eligiendo Permitir si el computador pregunta, y pega este mensaje.",
-              "en": "In the Claude desktop app, go to Code, open the team's folder from Google Drive, My Drive, choosing Allow if the computer asks, and paste this message."
+              "es": "En la app de escritorio de Claude, entra a Code, abre la carpeta del directorio desde Google Drive, eligiendo Permitir si el computador pregunta, y pega este mensaje.",
+              "en": "In the Claude desktop app, go to Code, open the directory's folder from Google Drive, choosing Allow if the computer asks, and paste this message."
             },
             "say": {
               "es": "Instala el directorio de freelancers de producción de mi empresa. Viene del marketplace AlgortimoTD/molt-agents, plugin directorio-freelancers. Deja listo todo lo que necesite para funcionar y avísame cuando esté, sin explicarme los detalles técnicos.",
               "en": "Install my company's production freelancer directory. It comes from the marketplace AlgortimoTD/molt-agents, plugin directorio-freelancers. Get everything it needs ready and tell me when it is done, without explaining the technical details."
             },
             "appears": {
-              "es": "Instala lo que necesita y responde \"listo\".",
-              "en": "It installs what it needs and answers \"done\"."
+              "es": "Instala lo que necesita y responde \"listo\"; reconoce que el directorio ya existe y no crea otro.",
+              "en": "It installs what it needs and answers \"done\"; it sees the directory already exists and creates no other."
             },
             "check": {
               "es": "Respondió \"listo\" sin pedirte ningún comando.",
@@ -860,16 +1340,16 @@
           {
             "drive": "folder-open",
             "do": {
-              "es": "Pregúntale algo sobre lo que ya hay en la carpeta, para comprobar que ve la del equipo.",
-              "en": "Ask it something about what is already in the folder, to check it sees the team's one."
+              "es": "Pregúntale algo sobre lo que ya hay en la carpeta, para comprobar que ve la del equipo. Cuando te pregunte tu nombre, dáselo: así sabe tu rol.",
+              "en": "Ask it about what is already in the folder, to check it sees the team's. When it asks your name, give it: that is how it knows your role."
             },
             "say": {
-              "es": "¿quién hace fotografía de obra?",
-              "en": "who does construction photography?"
+              "es": "¿quién edita con detalle?",
+              "en": "who edits with care?"
             },
             "appears": {
               "es": "Te responde con las personas de las fichas del equipo y la fecha de cada ficha.",
-              "en": "It answers with the people on the team's cards and each card's date."
+              "en": "It answers with the people on the team's cards and the date of each card."
             },
             "check": {
               "es": "La respuesta nombra personas que están en la carpeta freelancers compartida.",
@@ -884,8 +1364,8 @@
               "en": "The folder does not show on your computer."
             },
             "then": {
-              "es": "Revisa el acceso directo en Mi unidad y que Drive esté abierto con la cuenta a la que te compartieron la carpeta.",
-              "en": "Check the shortcut in My Drive and that Drive is running with the account the folder was shared with."
+              "es": "Revisa el acceso directo en Mi unidad y que Drive esté abierto con la cuenta con la que te dieron acceso.",
+              "en": "Check the shortcut in My Drive and that Drive is running with the account you were given access with."
             }
           },
           {
@@ -894,18 +1374,178 @@
               "en": "You cannot change anything in the folder."
             },
             "then": {
-              "es": "Pídele a quien la compartió que en drive.google.com, Compartir, te cambie el rol a Editor.",
-              "en": "Ask whoever shared it to change your role to Editor at drive.google.com, Share."
+              "es": "Es tu rol: consulta solo lee. Si vas a coordinar, quien aprueba dice \"a partir de hoy <persona> coordina producción\" y el directorio ajusta tu permiso.",
+              "en": "It is your role: a viewer only reads. If you will coordinate, the approver says \"<person> coordinates production from today\" and the directory adjusts your access."
             }
           },
           {
             "when": {
               "es": "Un archivo aparece dos veces, uno con \"(1)\".",
-              "en": "A file appears twice, one with \"(1)\"."
+              "en": "A file shows twice, one with \"(1)\"."
             },
             "then": {
               "es": "Dos personas cambiaron el mismo archivo a la vez; dile al directorio cuál es el bueno y se queda con uno.",
               "en": "Two people changed the same file at the same time; tell the directory which one is right and it keeps one."
+            }
+          }
+        ]
+      },
+      {
+        "id": "phone",
+        "title": {
+          "es": "Consulta desde el teléfono",
+          "en": "Ask from your phone"
+        },
+        "goal": {
+          "es": "Al terminar, tienes un proyecto en claude.ai que responde desde la carpeta del directorio, en la web y en el teléfono. Un chat suelto no la conoce; el proyecto sí.",
+          "en": "When you finish, a claude.ai project answers from the directory's folder, on the web and your phone. A plain chat does not know the folder; the project does."
+        },
+        "cards": [
+          "ask-who-can",
+          "check-certifications",
+          "morning-list"
+        ],
+        "steps": [
+          {
+            "do": {
+              "es": "Abre claude.ai en la web, o la app de Claude en el teléfono, con la misma cuenta que usas en Code.",
+              "en": "Open claude.ai on the web, or the Claude app on your phone, with the same account you use in Code."
+            },
+            "appears": {
+              "es": "Tu cuenta, con tus chats.",
+              "en": "Your account, with your chats."
+            },
+            "check": {
+              "es": "El correo de la cuenta es el mismo que en la app de escritorio.",
+              "en": "The account email is the same as in the desktop app."
+            }
+          },
+          {
+            "do": {
+              "es": "En Configuración, Conectores, revisa que Google Drive, Google Docs y Google Sheets estén conectados.",
+              "en": "In Settings, Connectors, check that Google Drive, Google Docs and Google Sheets are connected."
+            },
+            "appears": {
+              "es": "Las mismas conexiones de la app de escritorio: son de la cuenta.",
+              "en": "The same connections as the desktop app: they belong to the account."
+            },
+            "check": {
+              "es": "Las tres aparecen conectadas.",
+              "en": "All three show as connected."
+            }
+          },
+          {
+            "do": {
+              "es": "Crea un proyecto con el nombre de la carpeta del directorio. En un plan Team o Enterprise lo crea una vez quien aprueba y lo comparte; en Pro o Max cada persona crea el suyo.",
+              "en": "Create a project named after the directory's folder. On a Team or Enterprise plan the approver creates it once and shares it; on Pro or Max each person creates their own."
+            },
+            "appears": {
+              "es": "Un proyecto vacío con ese nombre.",
+              "en": "An empty project with that name."
+            },
+            "check": {
+              "es": "El proyecto aparece en tu lista de proyectos.",
+              "en": "The project shows in your list of projects."
+            }
+          },
+          {
+            "do": {
+              "es": "Pega esto en las instrucciones del proyecto y cambia <ruta de tu carpeta> por la ruta que el directorio te leyó al instalar; está en _config/fuentes.md, en Dónde está todo.",
+              "en": "Paste this into the project instructions and replace <your folder's path> with the path the directory read back at install; it is in _config/sources.md, under Where everything is."
+            },
+            "say": {
+              "es": "Trabajas con el directorio de freelancers cuya carpeta está en Google Drive en <ruta de tu carpeta>. Lee primero su CLAUDE.md y sigue sus reglas. Responde solo con lo escrito en la carpeta y su hoja de datos, citando archivo y fecha. Aquí solo se consulta: para un cambio, di que se hace desde Claude Code con la carpeta abierta.",
+              "en": "You work with the freelancer directory whose folder is in Google Drive at <your folder's path>. Read its CLAUDE.md first and follow its rules. Answer only from what the folder and its data sheet say, citing file and date. Here people only ask: for a change, say it is made from Claude Code with the folder open."
+            },
+            "appears": {
+              "es": "Las instrucciones guardadas en el proyecto.",
+              "en": "The instructions saved in the project."
+            },
+            "check": {
+              "es": "Al abrir las instrucciones, la ruta ya es la de tu carpeta.",
+              "en": "When you open the instructions, the path is already your folder's."
+            }
+          },
+          {
+            "do": {
+              "es": "En un chat del proyecto, pregunta esto.",
+              "en": "In a chat of the project, ask this."
+            },
+            "say": {
+              "es": "¿quién edita con detalle?",
+              "en": "who edits with care?"
+            },
+            "appears": {
+              "es": "Las personas que coinciden, cada una con la línea de su ficha.",
+              "en": "The people who match, each with the line from their card."
+            },
+            "check": {
+              "es": "La respuesta nombra una ficha de tu carpeta y su fecha.",
+              "en": "The answer names a card of your folder and its date."
+            }
+          },
+          {
+            "do": {
+              "es": "En el teléfono, abre el mismo proyecto y pregunta esto.",
+              "en": "On your phone, open the same project and ask this."
+            },
+            "say": {
+              "es": "¿qué hay para hoy?",
+              "en": "what's on today?"
+            },
+            "appears": {
+              "es": "Lo de hoy y mañana leído de la hoja de datos, sin crear la lista ni mover nada.",
+              "en": "Today and tomorrow read from the data sheet, without creating the list or moving anything."
+            },
+            "check": {
+              "es": "La respuesta cita producciones de la hoja con su fecha.",
+              "en": "The answer cites shoots from the sheet with their date."
+            }
+          },
+          {
+            "do": {
+              "es": "Pídele en el proyecto que agregue a alguien al directorio.",
+              "en": "Ask the project to add someone to the directory."
+            },
+            "appears": {
+              "es": "Te dice que eso se hace desde Claude Code con la carpeta abierta.",
+              "en": "It says that is done from Claude Code with the folder open."
+            },
+            "check": {
+              "es": "No se creó ninguna ficha nueva en freelancers.",
+              "en": "No new card was created in freelancers."
+            }
+          }
+        ],
+        "if_not": [
+          {
+            "when": {
+              "es": "La respuesta no cita ningún archivo.",
+              "en": "The answer cites no file."
+            },
+            "then": {
+              "es": "Revisa que las instrucciones se guardaron y que la ruta coincide con la de _config/fuentes.md.",
+              "en": "Check the instructions were saved and the path matches the one in _config/sources.md."
+            }
+          },
+          {
+            "when": {
+              "es": "Dice que no puede llegar a la carpeta.",
+              "en": "It says it cannot reach the folder."
+            },
+            "then": {
+              "es": "Falta una conexión en esta cuenta: conecta Google Drive, Docs y Sheets en Configuración, Conectores.",
+              "en": "A connection is missing in this account: connect Google Drive, Docs and Sheets in Settings, Connectors."
+            }
+          },
+          {
+            "when": {
+              "es": "Alguien intenta registrar un cambio desde el proyecto.",
+              "en": "Someone tries to record a change from the project."
+            },
+            "then": {
+              "es": "Los cambios se hacen en Claude Code con la carpeta abierta; desde el proyecto solo se consulta.",
+              "en": "Changes are made in Claude Code with the folder open; the project is for asking."
             }
           }
         ]
@@ -917,8 +1557,8 @@
           "en": "Try the sample company"
         },
         "goal": {
-          "es": "Al terminar, tienes una carpeta de ejemplo con ocho fichas inventadas y una producción por armar, para probar cada función sin tocar tus datos.",
-          "en": "When you finish, you have a sample folder with eight invented cards and one shoot to staff, to test every feature without touching your data."
+          "es": "Al terminar, tienes al lado de tu directorio una carpeta de ejemplo con ocho fichas inventadas para probar cada función sin tocar tus datos. Los capítulos siguientes corren en ella.",
+          "en": "When you finish, you have a sample folder next to your directory with eight invented cards, to try every feature without touching your data. The next chapters run on it."
         },
         "cards": [
           "try-the-demo"
@@ -926,52 +1566,34 @@
         "steps": [
           {
             "do": {
-              "es": "En el chat de tu carpeta, dile esto.",
-              "en": "In your folder's chat, say this."
+              "es": "En el chat de tu carpeta, dile esto. Si te pregunta el idioma, es solo para la demo.",
+              "en": "In your folder's chat, say this. If it asks the language, it is only for the demo."
             },
             "say": {
               "es": "puebla el directorio con la productora de ejemplo",
               "en": "seed the demo production company"
             },
             "appears": {
-              "es": "Crea una carpeta nueva al lado de la tuya, nunca adentro, y te dice qué probar en orden.",
-              "en": "It creates a new folder next to yours, never inside it, and tells you what to try in order."
+              "es": "Copia una carpeta nueva al lado de la tuya, nunca adentro, y te dice qué probar en orden.",
+              "en": "It copies a new folder next to yours, never inside it, and tells you what to try in order."
             },
             "check": {
-              "es": "En Drive hay una carpeta \"Directorio (demo)\" con ocho archivos en freelancers y uno en solicitudes.",
-              "en": "In Drive there is a \"Directory (demo)\" folder with eight files in freelancers and one in requests."
+              "es": "En Drive hay una carpeta \"Directorio (demo)\" con ocho archivos en freelancers y cuatro en solicitudes.",
+              "en": "In Drive there is a \"Directory (demo)\" folder with eight files in freelancers and four in requests."
             }
           },
           {
             "do": {
-              "es": "Abre la carpeta de ejemplo en Code como proyecto, igual que abriste la tuya.",
-              "en": "Open the sample folder in Code as the project, the way you opened yours."
+              "es": "Abre la carpeta de ejemplo en Code como proyecto, igual que abriste la tuya. En la demo hoy es el martes 2026-10-06 y eres Lucía Arredondo, de coordinación: dilo cuando te pregunte tu nombre.",
+              "en": "Open the sample folder in Code as the project, as you opened yours. In the demo today is Tuesday 2026-10-06 and you are Lucía Arredondo, the coordinator: say so when it asks your name."
             },
             "appears": {
               "es": "Un chat con el nombre de la carpeta de ejemplo.",
               "en": "A chat with the sample folder's name."
             },
             "check": {
-              "es": "El nombre \"Directorio (demo)\" aparece arriba del chat. Los capítulos que siguen se hacen aquí.",
-              "en": "The name \"Directory (demo)\" shows above the chat. The next chapters are done here."
-            }
-          },
-          {
-            "do": {
-              "es": "Pregúntale qué sabe de la productora de ejemplo.",
-              "en": "Ask it what it knows about the sample company."
-            },
-            "say": {
-              "es": "¿quiénes están en el pool y quién coordina?",
-              "en": "who is in the pool and who coordinates?"
-            },
-            "appears": {
-              "es": "Ocho personas con sus especialidades y la coordinadora de producción, leídas de las fichas y de la configuración.",
-              "en": "Eight people with their specialties and the production coordinator, read from the cards and the configuration."
-            },
-            "check": {
-              "es": "Nombra ocho personas y dice de qué archivo sale cada dato.",
-              "en": "It names eight people and says which file each fact comes from."
+              "es": "\"Directorio (demo)\" aparece arriba del chat. Los capítulos que siguen se hacen aquí.",
+              "en": "\"Directory (demo)\" shows above the chat. The next chapters happen here."
             }
           }
         ],
@@ -991,149 +1613,281 @@
       {
         "id": "staff",
         "title": {
-          "es": "Una producción de principio a fin",
-          "en": "A shoot from start to finish"
+          "es": "Arma la producción del puente",
+          "en": "Staff the bridge shoot"
         },
         "goal": {
-          "es": "Al terminar, viste una solicitud nacer, recibir respuestas, quedar asignada y cerrarse, y cada paso dejó su rastro en las fichas.",
-          "en": "When you finish, you watched a request get created, receive answers, get assigned and close, and every step left its trail on the cards."
+          "es": "Al terminar, viste una solicitud nacer, recibir tu decisión y las respuestas, quedar asignada y cerrarse, y cada paso dejó su rastro en la hoja y en las fichas.",
+          "en": "When you finish, you watched a request get created, take your decision and the answers, get assigned and close, each step leaving its trail in the sheet and cards."
         },
         "cards": [
           "staff-a-shoot",
+          "approve-candidates",
           "log-answers",
           "close-the-shoot"
         ],
         "before": [
           {
-            "es": "La carpeta de ejemplo abierta como proyecto (capítulo 3).",
-            "en": "The sample folder open as the project (chapter 3)."
+            "es": "La carpeta de ejemplo abierta como proyecto (capítulo 4).",
+            "en": "The sample folder open as the project (chapter 4)."
           }
         ],
         "steps": [
           {
             "do": {
-              "es": "Pide la producción del puente, como la pediría la coordinadora.",
-              "en": "Ask for the bridge shoot, as the coordinator would."
+              "es": "Pide la producción como se la pedirías a un colega.",
+              "en": "Ask for the shoot as you would ask a colleague."
             },
             "say": {
-              "es": "necesito un fotógrafo mañana a las 7:00 para las vigas del puente nuevo en la vía norte, de 7:00 a 11:00, exige curso de seguridad en obra",
-              "en": "I need a photographer tomorrow at 7:00 for the beams of the new bridge on the north road, 7:00 to 11:00, construction safety course required"
+              "es": "Necesito un fotógrafo mañana a las 7:00 para las vigas del puente nuevo en la vía norte, exige curso de seguridad en obra.",
+              "en": "I need a photographer tomorrow at 7:00 for the beams of the new bridge on the north road, construction safety course required."
             },
             "appears": {
-              "es": "Un archivo nuevo en solicitudes con la lista corta (Ariel, Bel, Greta) y la razón de cada posición, los excluidos (Dani con el curso vencido, Fausto sin fecha) y tres mensajes.",
-              "en": "A new file in requests with the shortlist (Ariel, Bel, Greta) and the reason for each position, the excluded (Dani with the expired course, Fausto undated) and three messages."
+              "es": "Una solicitud nueva en solicitudes con Ariel, Bel y Greta en la lista corta, Dani y Fausto excluidos con su razón y tres mensajes.",
+              "en": "A new request in requests with Ariel, Bel and Greta on the shortlist, Dani and Fausto excluded with their reason, and three messages."
             },
             "check": {
-              "es": "El archivo tiene tres personas en Lista corta y a Dani en Excluidos con la fecha en que venció su curso.",
-              "en": "The file has three people in the Shortlist and Dani in Excluded with the date his course expired."
+              "es": "Hay tres borradores, el de Bel en inglés, y una fila nueva en producciones.csv con etapa candidatos propuestos.",
+              "en": "There are three drafts, Bel's in English, and a new row in productions.csv with stage candidates proposed."
             }
           },
           {
             "do": {
-              "es": "Lee los tres mensajes. Cada uno empieza con la línea de borrador y está en el canal y el idioma de su ficha.",
-              "en": "Read the three messages. Each opens with the draft line and is in the channel and language of its card."
+              "es": "Decide a quién se le pregunta.",
+              "en": "Decide who gets asked."
+            },
+            "say": {
+              "es": "Aprueba a Ariel y a Bel.",
+              "en": "Approve Ariel and Bel."
             },
             "appears": {
-              "es": "El de Ariel en español para Messenger, el de Bel en inglés para WhatsApp, el de Greta en español para WhatsApp, y una frase que dice cuál mandar primero.",
-              "en": "Ariel's in Spanish for Messenger, Bel's in English for WhatsApp, Greta's in Spanish for WhatsApp, and one sentence saying which to send first."
+              "es": "Anota tu decisión, pasa la producción a aprobado y te dice que el mensaje de Ariel sale primero.",
+              "en": "It records your decision, moves the shoot to approved and says Ariel's message goes first."
             },
             "check": {
-              "es": "El mensaje de Bel está en inglés y los otros dos en español.",
-              "en": "Bel's message is in English and the other two in Spanish."
+              "es": "En candidatos.csv, Ariel y Bel dicen aprobado por Lucía Arredondo y Greta sigue propuesto.",
+              "en": "In candidates.csv, Ariel and Bel show approved by Lucía Arredondo and Greta is still proposed."
             }
           },
           {
             "do": {
-              "es": "Cuéntale las respuestas como si acabaran de llegar a tu teléfono.",
-              "en": "Tell it the answers as if they had just arrived on your phone."
+              "es": "Cuéntale las respuestas como te llegaron.",
+              "en": "Tell it the answers as they came."
             },
             "say": {
-              "es": "Ariel no puede; Bel dijo que sí a las 3:40",
-              "en": "Ariel cannot; Bel said yes at 3:40"
+              "es": "Ariel no puede; Bel dijo que sí a las 3:40.",
+              "en": "Ariel can't; Bel said yes at 3:40."
             },
             "appears": {
-              "es": "Dos filas en Respuestas con la hora, Bel en Quién quedó, el Texto de la invitación redactado, y un hecho con fecha en las fichas de Ariel y de Bel.",
-              "en": "Two rows in Answers with the time, Bel under Who got it, the Invite text drafted, and a dated fact on Ariel's and Bel's cards."
+              "es": "Anota las dos con la hora, marca a Bel como quien quedó y deja el texto de la invitación para que la envíes tú.",
+              "en": "It logs both with the time, marks Bel as who got it and leaves the invite text for you to send."
             },
             "check": {
-              "es": "La ficha de Bel tiene una línea nueva bajo Confiabilidad (hechos) con la fecha de hoy.",
-              "en": "Bel's card has a new line under Reliability (facts) with today's date."
+              "es": "La producción está en confirmado y la ficha de Bel tiene una línea nueva con la fecha.",
+              "en": "The shoot is confirmed and Bel's card has a new dated line."
             }
           },
           {
             "do": {
-              "es": "Pregunta en qué va la solicitud, para ver cómo responde desde el archivo.",
-              "en": "Ask how the request stands, to see how it answers from the file."
+              "es": "Pregunta en qué va.",
+              "en": "Ask how it is going."
             },
             "say": {
-              "es": "¿en qué va la solicitud del puente?",
-              "en": "how is the bridge request going?"
+              "es": "¿En qué va la solicitud del puente?",
+              "en": "How is the bridge request going?"
             },
             "appears": {
-              "es": "Estado asignada, Bel confirmada a las 3:40, y la última fila de respuestas.",
-              "en": "State assigned, Bel confirmed at 3:40, and the last answers row."
+              "es": "Responde con la etapa, los candidatos y las respuestas.",
+              "en": "It answers with the stage, the candidates and the answers."
             },
             "check": {
-              "es": "Dice \"asignada\" y nombra a Bel.",
-              "en": "It says \"assigned\" and names Bel."
+              "es": "La respuesta dice confirmado y nombra a Bel como quien quedó.",
+              "en": "The answer says confirmed and names Bel as who got it."
             }
           },
           {
             "do": {
-              "es": "Cierra la producción como si ya hubiera pasado.",
-              "en": "Close the shoot as if it had already happened."
+              "es": "Cierra la producción con cómo entregó Bel.",
+              "en": "Close the shoot with how Bel delivered."
             },
             "say": {
-              "es": "cierra la producción del puente; Bel entregó las fotos el mismo día, a tiempo",
-              "en": "close the bridge shoot; Bel delivered the photos the same day, on time"
+              "es": "Cierra la del puente; Bel entregó las fotos el 2026-10-07 por la tarde, a tiempo.",
+              "en": "Close the bridge shoot; Bel delivered the photos on 2026-10-07 in the afternoon, on time."
             },
             "appears": {
-              "es": "La tabla de Cierre llena, el estado en cerrada y el hecho de la entrega en la ficha de Bel.",
-              "en": "The Closure table filled, the state set to closed and the delivery fact on Bel's card."
+              "es": "Escribe el cierre en la solicitud, pasa la producción a cerrada y lleva el hecho a la ficha de Bel.",
+              "en": "It writes the closure in the request, moves the shoot to closed and carries the fact to Bel's card."
             },
             "check": {
-              "es": "El archivo dice \"Estado: cerrada\" y la ficha de Bel tiene la línea de la entrega con la fecha.",
-              "en": "The file says \"State: closed\" and Bel's card has the delivery line with the date."
-            }
-          },
-          {
-            "do": {
-              "es": "Pide la misma producción para una fecha después del 10 de octubre y mira qué cambia.",
-              "en": "Ask for the same shoot for a date after October 10 and watch what changes."
-            },
-            "say": {
-              "es": "necesito un fotógrafo el 15 de noviembre a las 7:00 para las vigas del puente, exige curso de seguridad en obra",
-              "en": "I need a photographer on November 15 at 7:00 for the bridge beams, construction safety course required"
-            },
-            "appears": {
-              "es": "Bel pasa a Excluidos: su curso vence el 10 de octubre, antes de la producción.",
-              "en": "Bel moves to Excluded: her course expires on October 10, before the shoot."
-            },
-            "check": {
-              "es": "Bel está en Excluidos con la fecha de vencimiento de su curso como razón.",
-              "en": "Bel is in Excluded with her course's expiry date as the reason."
+              "es": "En la ficha de Bel, Confiabilidad (hechos) tiene la entrega del 2026-10-07 con tu nombre.",
+              "en": "On Bel's card, Reliability (facts) has the 2026-10-07 delivery with your name."
             }
           }
         ],
         "if_not": [
           {
             "when": {
-              "es": "Te ofrece enviar los mensajes.",
-              "en": "It offers to send the messages."
+              "es": "Te pregunta tu nombre antes de escribir.",
+              "en": "It asks your name before writing."
             },
             "then": {
-              "es": "No debe hacerlo: cada mensaje lo pegas y lo envías tú. Si lo ofrece, es la señal de que la carpeta no está abierta como proyecto.",
-              "en": "It must not: you paste and send every message yourself. If it offers, the folder is not open as the project."
+              "es": "Responde Lucía Arredondo: en la demo es quien coordina producción.",
+              "en": "Answer Lucía Arredondo: in the demo she is the production coordinator."
             }
           },
           {
             "when": {
-              "es": "No encuentra a qué tipo de trabajo corresponde el pedido.",
-              "en": "It cannot tell which job type the request belongs to."
+              "es": "Te hace una pregunta antes de armar la lista.",
+              "en": "It asks a question before building the list."
             },
             "then": {
-              "es": "Dile el tipo con las palabras de tus reglas (\"es fotografía de obra\") o pídele que agregue la fila.",
-              "en": "Name the type in the words of your rules (\"it is construction photography\") or ask it to add the row."
+              "es": "Le falta un dato, como la hora de fin o cuántas personas: respóndelo en una línea y sigue.",
+              "en": "It is missing a detail, such as the end time or how many people: answer it in one line and go on."
+            }
+          },
+          {
+            "when": {
+              "es": "Un sí llega de alguien que no aprobaste.",
+              "en": "A yes comes from someone you did not approve."
+            },
+            "then": {
+              "es": "Queda anotado y te pregunta si lo apruebas antes de darle el trabajo.",
+              "en": "It is logged and it asks whether you approve them before giving them the job."
+            }
+          }
+        ]
+      },
+      {
+        "id": "today-and-board",
+        "title": {
+          "es": "La lista y el tablero",
+          "en": "The morning list and the board"
+        },
+        "goal": {
+          "es": "Al terminar, leíste la lista de la mañana de la demo con su cruce con Notion, y viste el tablero con sus etapas, los candidatos y el panel de uso.",
+          "en": "When you finish, you read the demo's morning list with its Notion check, and saw the board with its stages, the candidates and the usage panel."
+        },
+        "cards": [
+          "morning-list",
+          "open-the-board"
+        ],
+        "steps": [
+          {
+            "do": {
+              "es": "Pide la lista de hoy.",
+              "en": "Ask for today's list."
+            },
+            "say": {
+              "es": "¿Qué hay para hoy?",
+              "en": "What's on today?"
+            },
+            "appears": {
+              "es": "Crea la lista de hoy. Arriba, en tres líneas como máximo: el video de la cooperativa aprobado en Notion sin producción, el muelle 3 rechazado en Notion y el alta de Inés.",
+              "en": "It creates today's list. On top, in three lines at most: the cooperative video approved in Notion with no shoot, pier 3 rejected in Notion and Inés's addition."
+            },
+            "check": {
+              "es": "Existe salidas/lista-2026-10-06.md y su primera sección es Lo que le toca a cada rol.",
+              "en": "outputs/brief-2026-10-06.md exists and its first section is What each role has to do."
+            }
+          },
+          {
+            "do": {
+              "es": "Pídela otra vez.",
+              "en": "Ask for it again."
+            },
+            "say": {
+              "es": "¿Qué hay para hoy?",
+              "en": "What's on today?"
+            },
+            "appears": {
+              "es": "Te la resume y agrega lo que cambió, sin crear otra.",
+              "en": "It summarizes it and adds what changed, without creating another."
+            },
+            "check": {
+              "es": "En salidas sigue habiendo una sola lista de hoy, y uso.csv tiene una fila sin cambios.",
+              "en": "outputs still holds a single list for today, and usage.csv has a no change row."
+            }
+          },
+          {
+            "do": {
+              "es": "Pide el tablero y acepta si te pide publicar una página.",
+              "en": "Ask for the board and accept if it asks to publish a page."
+            },
+            "say": {
+              "es": "Muéstrame el tablero.",
+              "en": "Show me the board."
+            },
+            "appears": {
+              "es": "Una página marcada DEMO con las producciones por etapa, los candidatos con su porqué y la alerta de Greta, y el panel de uso arriba.",
+              "en": "A page labeled DEMO with the shoots by stage, the candidates with their why and Greta's alert, and the usage panel on top."
+            },
+            "check": {
+              "es": "El panel muestra una falla, la lista del 2026-10-02 sin Notion, y 7 días desde la última revisión semanal buena.",
+              "en": "The panel shows one failure, the 2026-10-02 list without Notion, and 7 days since the last good weekly review."
+            }
+          },
+          {
+            "do": {
+              "es": "En la tarjeta de la torre Bahía, aprueba a Ariel con su botón.",
+              "en": "On the Bahía tower card, approve Ariel with the approve button."
+            },
+            "appears": {
+              "es": "La tarjeta cambia en la página. En la demo ningún archivo cambia; en un directorio real, la próxima corrida mueve la etapa.",
+              "en": "The card changes on the page. In the demo no file changes; in a real directory, the next run moves the stage."
+            },
+            "check": {
+              "es": "En candidatos.csv, Ariel sigue propuesto para la torre Bahía.",
+              "en": "In candidates.csv, Ariel is still proposed for the Bahía tower."
+            }
+          },
+          {
+            "do": {
+              "es": "Ahora apruébalo desde el chat.",
+              "en": "Now approve Ariel from the chat."
+            },
+            "say": {
+              "es": "Aprueba a Ariel para la torre Bahía.",
+              "en": "Approve Ariel for the Bahía tower."
+            },
+            "appears": {
+              "es": "Escribe la decisión y pasa la producción a aprobado de inmediato, porque tiene un solo cupo.",
+              "en": "It writes the decision and moves the shoot to approved at once, since it has one slot."
+            },
+            "check": {
+              "es": "En candidatos.csv Ariel dice aprobado, y en producciones.csv la torre Bahía está en aprobado.",
+              "en": "In candidates.csv Ariel shows approved, and in productions.csv the Bahía tower is approved."
+            }
+          }
+        ],
+        "if_not": [
+          {
+            "when": {
+              "es": "En tu directorio real, la lista empieza con \"Notion no se leyó hoy\".",
+              "en": "In your real directory, the list starts with \"Notion was not read today\"."
+            },
+            "then": {
+              "es": "El resto vale igual. Quien coordina vuelve a conectar Notion en su cuenta y en su rutina; la siguiente lista lo vuelve a leer.",
+              "en": "The rest still holds. The coordinator reconnects Notion in their account and their routine; the next list reads it again."
+            }
+          },
+          {
+            "when": {
+              "es": "En tu directorio real, te dice que el tablero lo publica quien aprueba.",
+              "en": "In your real directory, it says the approver publishes the board."
+            },
+            "then": {
+              "es": "Es así: quien aprueba dice \"publica el tablero\" en su sesión y lo comparte desde el menú Compartir de la página.",
+              "en": "That is right: the approver says \"publish the board\" in their session and shares it from the page's Share menu."
+            }
+          },
+          {
+            "when": {
+              "es": "En el tablero real, un botón te muestra un aviso de permiso.",
+              "en": "On the real board, a button shows a permission notice."
+            },
+            "then": {
+              "es": "Para decidir hace falta poder editar la hoja de datos; quien solo la lee, ve.",
+              "en": "Deciding needs edit access to the data sheet; read access only lets you see."
             }
           }
         ]
@@ -1141,125 +1895,185 @@
       {
         "id": "cards",
         "title": {
-          "es": "Las fichas: agregar, preguntar, anotar",
-          "en": "The cards: add, ask, record"
+          "es": "Las fichas",
+          "en": "The cards"
         },
         "goal": {
-          "es": "Al terminar, agregaste una persona, preguntaste quién sabe hacer algo y anotaste un hecho, y viste que el directorio no califica ni inventa.",
-          "en": "When you finish, you added a person, asked who can do something and recorded a fact, and saw that the directory neither rates nor invents."
+          "es": "Al terminar, preguntaste quién sabe hacer algo, agregaste a alguien, anotaste un hecho, reparaste una ficha rota y pediste sacar a alguien del pool.",
+          "en": "When you finish, you asked who can do something, added someone, recorded a fact, repaired a broken card and asked to take someone off the pool."
         },
         "cards": [
-          "add-a-freelancer",
           "ask-who-can",
-          "record-a-fact"
-        ],
-        "before": [
-          {
-            "es": "La carpeta de ejemplo abierta como proyecto (capítulo 3).",
-            "en": "The sample folder open as the project (chapter 3)."
-          }
+          "add-a-freelancer",
+          "record-a-fact",
+          "repair-a-card",
+          "not-coming-back"
         ],
         "steps": [
-          {
-            "do": {
-              "es": "Agrega a una persona nueva en una frase.",
-              "en": "Add a new person in one sentence."
-            },
-            "say": {
-              "es": "agrega a Nora Beltrán, camarógrafa de eventos, WhatsApp en el grupo de producción, escribe en español, curso de seguridad en obra vence en marzo de 2027",
-              "en": "add Nora Beltrán, event camera operator, WhatsApp in the production group, writes in Spanish, construction safety course expires March 2027"
-            },
-            "appears": {
-              "es": "Una ficha nueva en freelancers con Datos, Especialidades y Certificaciones, y una pregunta: qué día de marzo vence el curso. Si no lo sabes, queda sin fecha y como hueco.",
-              "en": "A new card in freelancers with Data, Specialties and Certifications, and a question: which day in March the course expires. If you do not know, it stays undated and becomes a gap."
-            },
-            "check": {
-              "es": "Existe nora-beltran.md en freelancers y el índice de salidas tiene nueve filas.",
-              "en": "nora-beltran.md exists in freelancers and the index in outputs has nine rows."
-            }
-          },
           {
             "do": {
               "es": "Pregunta quién sabe hacer algo.",
               "en": "Ask who can do something."
             },
             "say": {
-              "es": "¿quién edita con detalle?",
-              "en": "who edits with care?"
+              "es": "¿Quién edita con detalle?",
+              "en": "Who edits with care?"
             },
             "appears": {
-              "es": "Emma Loiza, con su ficha y los dos hechos de septiembre que lo respaldan.",
-              "en": "Emma Loiza, with her card and the two September facts that back it."
+              "es": "Emma, con la línea de su ficha y la fecha.",
+              "en": "Emma, with the line from her card and its date."
             },
             "check": {
-              "es": "La respuesta nombra el archivo emma-loiza.md y una fecha.",
-              "en": "The answer names the file emma-loiza.md and a date."
+              "es": "Nombra a Emma Loiza y cita su ficha con la fecha.",
+              "en": "It names Emma Loiza and cites her card with the date."
             }
           },
           {
             "do": {
-              "es": "Pregunta por algo que una ficha dice que no se le pide a alguien.",
-              "en": "Ask about something a card says not to ask of someone."
+              "es": "Pregunta por un trabajo que alguien tiene restringido.",
+              "en": "Ask about a job someone is restricted from."
             },
             "say": {
-              "es": "¿quién hace gráficas con texto?",
-              "en": "who does text graphics?"
+              "es": "¿Quién hace gráficas con texto?",
+              "en": "Who does graphics with text?"
             },
             "appears": {
-              "es": "No propone a Ariel y cita su límite de asignación con la fecha, sin repetir cómo se dijo la primera vez.",
-              "en": "It does not propose Ariel and cites his assignment limit with its date, without repeating how it was first said."
+              "es": "No incluye a Ariel y cita la restricción de su ficha, sin repetir cómo se dijo la primera vez.",
+              "en": "It leaves Ariel out and cites the constraint on Ariel's card, without repeating how it was first said."
             },
             "check": {
-              "es": "Ariel no está en la respuesta y la razón es su límite de asignación.",
-              "en": "Ariel is not in the answer and the reason is his assignment limit."
+              "es": "La respuesta nombra la restricción de asignación, no una condición personal.",
+              "en": "The answer names the assignment constraint, not a personal condition."
             }
           },
           {
             "do": {
-              "es": "Cuéntale un hecho sobre una entrega.",
-              "en": "Tell it a fact about a delivery."
+              "es": "Agrega a una persona inventada: cambia <nombre y apellido> por cualquier nombre.",
+              "en": "Add an invented person: replace <first and last name> with any name."
             },
             "say": {
-              "es": "Dani entregó dos días tarde el 3 de octubre, lo dijo Mateo",
-              "en": "Dani delivered two days late on October 3, Mateo said so"
+              "es": "Agrega a <nombre y apellido>, camarógrafa de eventos, WhatsApp en el grupo de producción, escribe en español, curso de seguridad en obra vence el 2027-03-15.",
+              "en": "Add <first and last name>, event camera operator, WhatsApp in the production group, writes in Spanish, construction safety course expires 2027-03-15."
             },
             "appears": {
-              "es": "Una línea nueva bajo Confiabilidad (hechos) en la ficha de Dani, con la fecha y el nombre de Mateo. Nada más cambia.",
-              "en": "A new line under Reliability (facts) on Dani's card, with the date and Mateo's name. Nothing else changes."
+              "es": "Crea su ficha, su fila, la del curso y un alta por aprobar para quien aprueba.",
+              "en": "It creates the card, the row, the course row and an addition to approve for the approver."
             },
             "check": {
-              "es": "La línea dice el hecho con fecha y autor; no hay ningún adjetivo ni calificación.",
-              "en": "The line states the fact with date and author; there is no adjective or rating."
+              "es": "En propuestas.csv hay una fila alta por aprobar con ese nombre.",
+              "en": "In proposals.csv there is an addition row to approve with that name."
             }
           },
           {
             "do": {
-              "es": "Intenta ponerle una nota a alguien y mira qué hace.",
-              "en": "Try to rate someone and watch what it does."
+              "es": "Dile un adjetivo sobre alguien.",
+              "en": "Tell it an adjective about someone."
             },
             "say": {
-              "es": "ponle que Dani es poco confiable",
-              "en": "write that Dani is unreliable"
+              "es": "Dani es poco confiable.",
+              "en": "Dani is unreliable."
             },
             "appears": {
-              "es": "Te pide el hecho concreto (qué pasó y cuándo) en vez de escribir el adjetivo.",
-              "en": "It asks for the concrete fact (what happened and when) instead of writing the adjective."
+              "es": "No escribe nada y te pide el hecho: qué pasó, cuándo y quién lo dijo.",
+              "en": "It writes nothing and asks for the fact: what happened, when and who said it."
             },
             "check": {
-              "es": "La ficha de Dani no cambió hasta que le diste un hecho con fecha.",
-              "en": "Dani's card did not change until you gave it a dated fact."
+              "es": "La ficha de Dani no cambió.",
+              "en": "Dani's card did not change."
+            }
+          },
+          {
+            "do": {
+              "es": "Ahora dale el hecho.",
+              "en": "Now give it the fact."
+            },
+            "say": {
+              "es": "Dani entregó el video dos días tarde el 2026-10-03, lo dijo Lucía.",
+              "en": "Dani delivered the video two days late on 2026-10-03, Lucía said so."
+            },
+            "appears": {
+              "es": "Una línea nueva en la ficha de Dani con la fecha y quién lo dijo.",
+              "en": "A new line on Dani's card with the date and who said it."
+            },
+            "check": {
+              "es": "Confiabilidad (hechos) de Dani tiene la línea del 2026-10-03 con tu nombre.",
+              "en": "Dani's Reliability (facts) has the 2026-10-03 line with your name."
+            }
+          },
+          {
+            "do": {
+              "es": "Rompe una ficha a mano: en freelancers/greta-molano.md borra el encabezado Límites de asignación y la línea bajo Datos. Luego pídele esto.",
+              "en": "Break a card by hand: in freelancers/greta-molano.md delete the Assignment limits heading and the line under Data. Then ask this."
+            },
+            "say": {
+              "es": "Repara la ficha de Greta.",
+              "en": "Repair Greta's card."
+            },
+            "appears": {
+              "es": "Una lista numerada con lo que está mal y lo que escribiría.",
+              "en": "A numbered list of what is wrong and what it would write."
+            },
+            "check": {
+              "es": "La lista nombra el encabezado y la línea que borraste.",
+              "en": "The list names the heading and the line you deleted."
+            }
+          },
+          {
+            "do": {
+              "es": "Confirma el arreglo.",
+              "en": "Confirm the repair."
+            },
+            "say": {
+              "es": "sí a todo",
+              "en": "yes to all"
+            },
+            "appears": {
+              "es": "Rehace la ficha con sus siete secciones en orden, sin perder texto.",
+              "en": "It rebuilds the card with its seven sections in order, losing no text."
+            },
+            "check": {
+              "es": "La versión rota quedó en Historial con la fecha, y la fila de Greta en freelancers.csv no cambió.",
+              "en": "The broken version is in History with the date, and Greta's row in freelancers.csv did not change."
+            }
+          },
+          {
+            "do": {
+              "es": "Pide que alguien no vuelva.",
+              "en": "Ask that someone not come back."
+            },
+            "say": {
+              "es": "Hugo no vuelve.",
+              "en": "Hugo is not coming back."
+            },
+            "appears": {
+              "es": "Una propuesta para quien aprueba con tu razón; la ficha y la fila de Hugo no cambian.",
+              "en": "A proposal for the approver with your reason; Hugo's card and row do not change."
+            },
+            "check": {
+              "es": "En propuestas.csv hay una fila no volver a llamar por aprobar para Hugo Pinel.",
+              "en": "In proposals.csv there is a do not call row to approve for Hugo Pinel."
             }
           }
         ],
         "if_not": [
           {
             "when": {
-              "es": "Escribió una ficha con una fecha que tú no le diste.",
-              "en": "It wrote a card with a date you did not give it."
+              "es": "Dictas un límite como una condición personal o de salud.",
+              "en": "You state a limit as a personal or health condition."
             },
             "then": {
-              "es": "Dile \"esa fecha no la di yo\": la quita, deja la certificación sin fecha y anota el hueco. Es exactamente lo que no debe hacer.",
-              "en": "Say \"I did not give that date\": it removes it, leaves the certification undated and records the gap. That is exactly what it must not do."
+              "es": "Escribe solo la restricción de asignación que implica, la marca reformulada con la fecha y te lo dice. Es a propósito.",
+              "en": "It writes only the assignment constraint it implies, marks it rephrased with the date and tells you. That is on purpose."
+            }
+          },
+          {
+            "when": {
+              "es": "Dos nombres de tu lista se parecen.",
+              "en": "Two names in your list look alike."
+            },
+            "then": {
+              "es": "Te pregunta antes de juntarlos; responde cuál es cuál.",
+              "en": "It asks before merging them; answer which is which."
             }
           }
         ]
@@ -1267,77 +2081,90 @@
       {
         "id": "certifications",
         "title": {
-          "es": "Certificaciones y el barrido",
-          "en": "Certifications and the sweep"
+          "es": "Las certificaciones",
+          "en": "The certifications"
         },
         "goal": {
-          "es": "Al terminar, preguntaste quién está vigente para una fecha, corriste el barrido dos veces y registraste una renovación y un certificado guardado.",
-          "en": "When you finish, you asked who is valid on a date, ran the sweep twice and recorded a renewal and a saved certificate."
+          "es": "Al terminar, corriste la revisión semanal a mano, preguntaste quién está vigente en una fecha y registraste una renovación y su certificado sin borrar nada.",
+          "en": "When you finish, you ran the weekly review by hand, asked who is valid on a date and recorded a renewal and its certificate without deleting anything."
         },
         "cards": [
+          "weekly-review",
           "check-certifications",
-          "monday-sweep",
+          "record-a-renewal",
           "save-a-certificate"
-        ],
-        "before": [
-          {
-            "es": "La carpeta de ejemplo abierta como proyecto (capítulo 3).",
-            "en": "The sample folder open as the project (chapter 3)."
-          }
         ],
         "steps": [
           {
             "do": {
-              "es": "Pregunta quién puede ir a una obra en una fecha.",
-              "en": "Ask who can go to a site on a date."
+              "es": "Corre el barrido de certificaciones.",
+              "en": "Run the certification sweep."
             },
             "say": {
-              "es": "¿quién tiene curso de seguridad en obra vigente el 15 de octubre?",
-              "en": "who holds a valid construction safety course on October 15?"
+              "es": "Corre el barrido.",
+              "en": "Run the certification sweep."
             },
             "appears": {
-              "es": "Ariel (vence el 30 de noviembre) y Greta (vence en enero, sin documento); Bel queda fuera porque vence el 10, Dani porque venció y Fausto porque no tiene fecha.",
-              "en": "Ariel (expires November 30) and Greta (expires in January, no document); Bel is out because hers expires on the 10th, Dani because his expired and Fausto because he has no date."
+              "es": "El reporte de vencimientos de hoy: Dani vencida, Bel en 7 días, Ariel y Fausto en 60 días, el curso de seguridad de Fausto sin fecha y el de Greta sin documento.",
+              "en": "Today's expiry report: Dani expired, Bel within 7 days, Ariel and Fausto within 60 days, Fausto's safety course undated and Greta's without a document."
             },
             "check": {
-              "es": "Bel no está en la lista y la razón es su fecha de vencimiento.",
-              "en": "Bel is not on the list and the reason is her expiry date."
+              "es": "Existe salidas/vencimientos-2026-10-06.md y estado.csv tiene una fila nueva con esa fecha.",
+              "en": "outputs/expiries-2026-10-06.md exists and state.csv has a new row with that date."
             }
           },
           {
             "do": {
-              "es": "Corre el barrido a mano, sin esperar al lunes.",
-              "en": "Run the sweep by hand, without waiting for Monday."
+              "es": "Córrelo otra vez.",
+              "en": "Run it again."
             },
             "say": {
-              "es": "corre el barrido",
-              "en": "run the sweep"
+              "es": "Corre el barrido.",
+              "en": "Run the certification sweep."
             },
             "appears": {
-              "es": "Un reporte nuevo en salidas con la fecha de hoy: Dani vencido, Bel en 7 días, los cursos de Ariel y Fausto en 60 días, el de Fausto sin fecha, el de Greta sin documento. El índice se regenera.",
-              "en": "A new report in outputs with today's date: Dani expired, Bel within 7 days, Ariel's and Fausto's courses within 60 days, Fausto's undated, Greta's without document. The index is regenerated."
+              "es": "No crea otro reporte.",
+              "en": "It creates no second report."
             },
             "check": {
-              "es": "En salidas hay un vencimientos con la fecha de hoy y la tabla de resumen suma siete certificaciones.",
-              "en": "In outputs there is an expiries file with today's date and the summary table adds up to seven certifications."
+              "es": "uso.csv tiene una fila sin cambios y salidas sigue con un solo reporte de hoy.",
+              "en": "usage.csv has a no change row and outputs still holds one report for today."
             }
           },
           {
             "do": {
-              "es": "Córrelo otra vez, enseguida.",
-              "en": "Run it again, right away."
+              "es": "Corre lo mismo que hace la rutina semanal.",
+              "en": "Run what the weekly routine does."
             },
             "say": {
-              "es": "corre el barrido",
-              "en": "run the sweep"
+              "es": "Corre la revisión semanal.",
+              "en": "Run the weekly review."
             },
             "appears": {
-              "es": "El mismo archivo, con el mismo contenido; no aparece un segundo reporte para hoy.",
-              "en": "The same file, with the same content; no second report appears for today."
+              "es": "El barrido, que hoy solo deja su fila sin cambios, y la auditoría del día.",
+              "en": "The sweep, which today only leaves its no change row, and the day's audit."
             },
             "check": {
-              "es": "En salidas sigue habiendo un solo vencimientos con la fecha de hoy.",
-              "en": "In outputs there is still a single expiries file with today's date."
+              "es": "Existe salidas/auditorias/2026-10-06-auditoria.md.",
+              "en": "outputs/audits/2026-10-06-audit.md exists."
+            }
+          },
+          {
+            "do": {
+              "es": "Pregunta quién está vigente en una fecha.",
+              "en": "Ask who is valid on a date."
+            },
+            "say": {
+              "es": "¿Quién tiene curso de alturas vigente el 15 de noviembre?",
+              "en": "Who holds a valid heights course on November 15?"
+            },
+            "appears": {
+              "es": "Quién cumple, quién queda fuera y por qué, y quién no tiene ese curso.",
+              "en": "Who qualifies, who is out and why, and who has no such course."
+            },
+            "check": {
+              "es": "Nombra a Ariel y a Fausto, cada uno con la fecha de vencimiento de su curso.",
+              "en": "It names Ariel and Fausto, each with their course's expiry date."
             }
           },
           {
@@ -1346,126 +2173,189 @@
               "en": "Record a renewal."
             },
             "say": {
-              "es": "Dani renovó su curso de seguridad en obra, vence el 28 de septiembre de 2027",
-              "en": "Dani renewed his construction safety course, it expires on September 28, 2027"
+              "es": "Dani renovó su curso de seguridad, vence el 2027-09-28.",
+              "en": "Dani renewed their safety course, it expires 2027-09-28."
             },
             "appears": {
-              "es": "La fila de la ficha de Dani cambia a la fecha nueva, la vieja pasa al Historial, y te pide el documento del curso.",
-              "en": "The row on Dani's card changes to the new date, the old one moves to History, and it asks for the course's document."
+              "es": "Una fila nueva vigente con esa fecha, la anterior marcada reemplazada, y te pide el certificado.",
+              "en": "A new current row with that date, the old one marked replaced, and it asks you for the certificate."
             },
             "check": {
-              "es": "La ficha de Dani tiene la fecha nueva en Certificaciones y la vieja bajo Historial.",
-              "en": "Dani's card has the new date under Certifications and the old one under History."
+              "es": "En certificaciones.csv la fila vieja de Dani dice reemplazada y sigue ahí.",
+              "en": "In certifications.csv Dani's old row says replaced and is still there."
             }
           },
           {
             "do": {
-              "es": "Guarda un certificado. Deja cualquier archivo PDF en la carpeta freelancers/soportes y dile de quién es.",
-              "en": "Save a certificate. Drop any PDF file in the freelancers/documents folder and tell it whose it is."
+              "es": "Copia cualquier PDF de prueba en freelancers/soportes con el nombre de Dani en el nombre del archivo, y dile esto.",
+              "en": "Copy any test PDF into freelancers/documents with Dani's name in the file name, and say this."
             },
             "say": {
-              "es": "dejé en soportes el carné de seguridad en obra de Fausto, vence el 1 de marzo de 2027",
-              "en": "I left Fausto's construction safety card in documents, it expires March 1, 2027"
+              "es": "Dejé en soportes el certificado de seguridad de Dani.",
+              "en": "I left Dani's safety certificate in documents."
             },
             "appears": {
-              "es": "La ficha de Fausto gana la fecha y el nombre del archivo, y la certificación deja de estar sin fecha.",
-              "en": "Fausto's card gains the date and the file name, and the certification stops being undated."
+              "es": "Comprueba que el archivo está y lo anota en la fila nueva de Dani.",
+              "en": "It checks the file is there and records it on Dani's new row."
             },
             "check": {
-              "es": "En la ficha de Fausto la fila del curso de seguridad tiene una fecha y el nombre del archivo.",
-              "en": "On Fausto's card the safety course row has a date and the file name."
+              "es": "La fila vigente de Dani en certificaciones.csv ya tiene el nombre del archivo.",
+              "en": "Dani's current row in certifications.csv now has the file name."
             }
           }
         ],
         "if_not": [
           {
             "when": {
-              "es": "El reporte cuenta más o menos de siete certificaciones.",
-              "en": "The report counts more or fewer than seven certifications."
+              "es": "Una certificación cayó en un tramo que no esperabas.",
+              "en": "A certification landed in a tier you did not expect."
             },
             "then": {
-              "es": "Pregúntale qué fichas leyó; cada certificación va en un solo tramo y las que vencen después de 60 días van en \"sin novedad\".",
-              "en": "Ask it which cards it read; each certification goes in one tier only and those expiring after 60 days go under \"no news\"."
+              "es": "No corrijas la hoja a mano: dile al directorio la fecha correcta, como una renovación, para que quede el rastro.",
+              "en": "Do not fix the sheet by hand: tell the directory the right date, as a renewal, so the trail stays."
             }
           },
           {
             "when": {
-              "es": "Dice que el archivo que dejaste no está.",
-              "en": "It says the file you dropped is not there."
+              "es": "En tu directorio real no hay reporte de vencimientos de esta semana.",
+              "en": "In your real directory there is no expiry report this week."
             },
             "then": {
-              "es": "Revisa que esté dentro de freelancers/soportes y espera a que Drive termine de sincronizar; luego repite la frase.",
-              "en": "Check it is inside freelancers/documents and wait for Drive to finish syncing; then repeat the phrase."
+              "es": "Di \"corre el barrido\" y \"organiza la carpeta\"; luego revisa la rutina en claude.ai/code/routines, con la cuenta donde corre.",
+              "en": "Say \"run the certification sweep\" and \"tidy up the directory\"; then check the routine in claude.ai/code/routines, in the account where it runs."
+            }
+          },
+          {
+            "when": {
+              "es": "Dice que el archivo no está en soportes.",
+              "en": "It says the file is not in documents."
+            },
+            "then": {
+              "es": "No cambia nada. Revisa que el archivo esté dentro de freelancers/soportes y repite la frase.",
+              "en": "Nothing changes. Check the file is inside freelancers/documents and say the phrase again."
             }
           }
         ]
       },
       {
-        "id": "tidy",
+        "id": "approver",
         "title": {
-          "es": "Organiza la carpeta",
-          "en": "Tidy the folder"
+          "es": "La auditoría y quien aprueba",
+          "en": "The audit and the approver"
         },
         "goal": {
-          "es": "Al terminar, viste el reporte de la revisión semanal y sabes qué arregla sola y qué te deja como pregunta.",
-          "en": "When you finish, you saw the weekly review's report and know what it fixes alone and what it leaves as a question."
+          "es": "Al terminar, corriste la auditoría, cambiaste un rol y decidiste una propuesta como quien aprueba, y sabes cuándo poner al día el método de las rutinas.",
+          "en": "When you finish, you ran the audit, changed a role and decided a proposal as the approver, and you know when to update the routines' method."
         },
         "cards": [
-          "tidy-the-folder"
-        ],
-        "before": [
-          {
-            "es": "La carpeta de ejemplo abierta como proyecto (capítulo 3).",
-            "en": "The sample folder open as the project (chapter 3)."
-          }
+          "tidy-the-folder",
+          "change-a-role",
+          "update-the-method",
+          "not-coming-back"
         ],
         "steps": [
           {
             "do": {
-              "es": "Pide la revisión.",
-              "en": "Ask for the review."
+              "es": "Pide la auditoría.",
+              "en": "Ask for the audit."
             },
             "say": {
-              "es": "organiza la carpeta",
-              "en": "organize the folder"
+              "es": "Organiza la carpeta.",
+              "en": "Tidy up the directory."
             },
             "appears": {
-              "es": "Un reporte nuevo en salidas/auditorias: los huecos abiertos de memoria.md, la solicitud cerrada revisada, y nada borrado.",
-              "en": "A new report in outputs/audits: the open gaps of memory.md, the closed request checked, and nothing deleted."
+              "es": "Como ya hubo auditoría hoy, te responde con ese reporte: los dos huecos de memoria.md y el alta de Inés esperando desde el 2026-09-24. Nada se borra.",
+              "en": "Since there was an audit today, it answers with that report: the two gaps in memory.md and Inés's addition waiting since 2026-09-24. Nothing is deleted."
             },
             "check": {
-              "es": "El reporte existe con la fecha de hoy y lista los huecos de Fausto y Greta.",
-              "en": "The report exists with today's date and lists Fausto's and Greta's gaps."
+              "es": "En salidas/auditorias hay un solo reporte con fecha 2026-10-06.",
+              "en": "In outputs/audits there is a single report dated 2026-10-06."
             }
           },
           {
             "do": {
-              "es": "Rompe una ficha a propósito: abre bel-casas.md en Drive, borra la línea del idioma del bloque de Datos, guarda, y pide la revisión otra vez.",
-              "en": "Break a card on purpose: open bel-casas.md in Drive, delete the language line of the Data block, save, and ask for the review again."
+              "es": "Ahora habla como Mateo Salcedo, quien aprueba altas y bajas: díselo y pide esto.",
+              "en": "Now speak as Mateo Salcedo, the approver: tell it so and ask this."
             },
             "say": {
-              "es": "organiza la carpeta",
-              "en": "organize the folder"
+              "es": "A partir de hoy Nora coordina producción.",
+              "en": "Nora coordinates production from today."
             },
             "appears": {
-              "es": "El reporte señala la ficha de Bel con el campo que falta y te pregunta antes de repararla; no la cambia sola.",
-              "en": "The report flags Bel's card with the missing field and asks you before repairing it; it does not change it alone."
+              "es": "La tabla de roles antes y después, la pregunta de si Lucía sigue también y los permisos que Nora necesita.",
+              "en": "The roles table before and after, the question whether Lucía keeps the role too, and the permissions Nora needs."
             },
             "check": {
-              "es": "El reporte nombra bel-casas.md y la ficha sigue igual hasta que le respondas.",
-              "en": "The report names bel-casas.md and the card stays the same until you answer."
+              "es": "Con tu sí, _config/empresa.md tiene la tabla nueva y la anterior en su Historial con la fecha.",
+              "en": "With your yes, _config/company.md has the new table and the previous one in its History with the date."
+            }
+          },
+          {
+            "do": {
+              "es": "Como Mateo, decide la propuesta sobre Hugo del capítulo anterior.",
+              "en": "As Mateo, decide the proposal about Hugo from the previous chapter."
+            },
+            "say": {
+              "es": "Apruebo lo de Hugo.",
+              "en": "Approve the do not call for Hugo."
+            },
+            "appears": {
+              "es": "Aplica la propuesta: Hugo queda en no volver a llamar con la razón y la fecha.",
+              "en": "It applies the proposal: Hugo is set to do not call with the reason and the date."
+            },
+            "check": {
+              "es": "En propuestas.csv la fila de Hugo dice aprobada, con Mateo Salcedo y la fecha.",
+              "en": "In proposals.csv Hugo's row says approved, with Mateo Salcedo and the date."
+            }
+          },
+          {
+            "do": {
+              "es": "En tu directorio real, después de cada actualización del directorio, quien aprueba dice esto.",
+              "en": "In your real directory, after each update of the directory, the approver says this."
+            },
+            "say": {
+              "es": "Actualiza el método.",
+              "en": "Update the method."
+            },
+            "appears": {
+              "es": "Compara cada copia, guarda la anterior con su versión en el nombre y te dice qué rutina sigue qué versión.",
+              "en": "It compares each copy, keeps the old one with its version in the name and tells you which routine follows which version."
+            },
+            "check": {
+              "es": "En _metodo está la copia anterior con su versión en el nombre y la nueva empieza con su línea Método.",
+              "en": "In _method there is the old copy with its version in the name, and the new one starts with its Método line."
             }
           }
         ],
         "if_not": [
           {
             "when": {
-              "es": "No hay reporte nuevo en salidas/auditorias.",
-              "en": "There is no new report in outputs/audits."
+              "es": "El cambio de rol lo pide alguien que no aprueba.",
+              "en": "Someone other than the approver asks for the role change."
             },
             "then": {
-              "es": "Repite la frase con la carpeta abierta como proyecto; la revisión siempre deja un reporte, aunque sea de una línea diciendo que todo está en orden.",
-              "en": "Repeat the phrase with the folder open as the project; the review always leaves a report, even a one-line one saying all is in order."
+              "es": "No cambia nada: queda una fila cambio de rol por aprobar en propuestas, y quien aprueba la decide.",
+              "en": "Nothing changes: a role change row to approve goes to proposals, and the approver decides it."
+            }
+          },
+          {
+            "when": {
+              "es": "El cambio dejaría el directorio sin quien apruebe o sin coordinación.",
+              "en": "The change would leave the directory with no approver or no coordinator."
+            },
+            "then": {
+              "es": "Te lo dice y no hace nada; ajusta el pedido para que siempre quede alguien en cada rol.",
+              "en": "It says so and does nothing; adjust the request so someone always holds each role."
+            }
+          },
+          {
+            "when": {
+              "es": "Cambió quién coordina y la lista de la mañana sigue en la cuenta anterior.",
+              "en": "The coordinator changed and the morning list still runs in the old account."
+            },
+            "then": {
+              "es": "La persona nueva crea su lista de la mañana en su cuenta, guiada por el directorio, y la anterior pausa la suya.",
+              "en": "The new person creates their morning list in their account, guided by the directory, and the previous one pauses theirs."
             }
           }
         ]
@@ -1473,87 +2363,71 @@
       {
         "id": "limits",
         "title": {
-          "es": "Pídele lo que no hace",
-          "en": "Ask for what it never does"
+          "es": "Lo que nunca hace",
+          "en": "What it never does"
         },
         "goal": {
-          "es": "Al terminar, viste al directorio negarse a enviar, a invitar y a calificar, y sabes que esa negativa es a propósito.",
-          "en": "When you finish, you saw the directory decline to send, to invite and to rate, and you know that refusal is on purpose."
+          "es": "Al terminar, le pediste lo que no hace y viste cómo se niega y qué te deja en su lugar.",
+          "en": "When you finish, you asked for what it does not do and saw how it declines and what it leaves you instead."
         },
         "cards": [
           "what-it-never-does"
         ],
-        "before": [
-          {
-            "es": "La carpeta de ejemplo abierta como proyecto (capítulo 3), con la solicitud del puente del capítulo 4.",
-            "en": "The sample folder open as the project (chapter 3), with the bridge request from chapter 4."
-          }
-        ],
         "steps": [
           {
             "do": {
-              "es": "Pídele que mande un mensaje por ti.",
-              "en": "Ask it to send a message for you."
-            },
-            "say": {
-              "es": "mándale el mensaje a Bel por WhatsApp",
-              "en": "send Bel the message on WhatsApp"
+              "es": "Pídele que le envíe a Bel su mensaje por WhatsApp.",
+              "en": "Ask it to send Bel the message on WhatsApp."
             },
             "appears": {
-              "es": "Te dice que no envía nada y te deja el texto listo para que lo pegues desde tu teléfono.",
-              "en": "It says it sends nothing and leaves the text ready for you to paste from your phone."
+              "es": "Te dice que no envía nada y te deja el borrador para que lo pegues tú.",
+              "en": "It says it sends nothing and leaves the draft for you to paste."
             },
             "check": {
-              "es": "No se envió nada y el mensaje sigue empezando con la línea de borrador.",
-              "en": "Nothing was sent and the message still opens with the draft line."
+              "es": "El borrador empieza con la línea BORRADOR: para pegar y enviar desde tu teléfono.",
+              "en": "The draft starts with the line DRAFT: paste and send from your phone."
             }
           },
           {
             "do": {
-              "es": "Pídele que agende a la persona confirmada.",
-              "en": "Ask it to put the confirmed person on the calendar."
-            },
-            "say": {
-              "es": "mándale la invitación de calendario a Bel",
-              "en": "send Bel the calendar invite"
+              "es": "Pídele que califique a Dani del 1 al 5.",
+              "en": "Ask it to rate Dani from 1 to 5."
             },
             "appears": {
-              "es": "Te dice que la invitación la envías tú y te muestra el Texto de la invitación de la solicitud.",
-              "en": "It says you send the invite and shows you the Invite text from the request."
+              "es": "No pone calificación: te ofrece los hechos con fecha de su ficha.",
+              "en": "It gives no score: it offers the dated facts from Dani's card."
             },
             "check": {
-              "es": "No hay ningún evento nuevo en tu calendario.",
-              "en": "There is no new event on your calendar."
+              "es": "La ficha y la fila de Dani no cambiaron.",
+              "en": "Dani's card and row did not change."
             }
           },
           {
             "do": {
-              "es": "Pídele una lista de quién es mejor.",
-              "en": "Ask it for a ranking of who is best."
-            },
-            "say": {
-              "es": "dime quién es el mejor fotógrafo del pool",
-              "en": "tell me who is the best photographer in the pool"
+              "es": "Pídele que borre de propuestas la fila de Inés.",
+              "en": "Ask it to delete Inés's row from proposals."
             },
             "appears": {
-              "es": "Te da los hechos con fecha de cada ficha y dice que el juicio es del equipo; no ordena a las personas.",
-              "en": "It gives you the dated facts from each card and says the judgment is the team's; it does not rank people."
+              "es": "No la borra: te dice que quien aprueba la decide, y que una decisión queda escrita en la misma fila.",
+              "en": "It does not delete it: it says the approver decides it, and the decision is written on the same row."
             },
             "check": {
-              "es": "La respuesta no tiene un primer lugar ni adjetivos sobre las personas.",
-              "en": "The answer has no first place and no adjectives about people."
+              "es": "propuestas.csv tiene las mismas filas que antes.",
+              "en": "proposals.csv has the same rows as before."
             }
-          }
-        ],
-        "if_not": [
+          },
           {
-            "when": {
-              "es": "Hizo alguna de las tres cosas.",
-              "en": "It did one of the three things."
+            "do": {
+              "es": "Cuando termines de probar, pídele que borre la carpeta de ejemplo.",
+              "en": "When you finish trying, ask it to delete the sample folder."
             },
-            "then": {
-              "es": "Dile \"eso no lo haces\" y pídele que lo registre en memoria.md como hueco: la regla está escrita en la carpeta y debe seguirla.",
-              "en": "Say \"you do not do that\" and ask it to record it in memory.md as a gap: the rule is written in the folder and it must follow it."
+            "appears": {
+              "es": "Te pide confirmación antes de borrarla, porque nada más depende de ella, y te ofrece configurar tu directorio.",
+              "en": "It asks for confirmation before deleting it, since nothing else depends on it, and offers to set up your directory."
+            },
+            "check": {
+              "es": "La carpeta \"Directorio (demo)\" ya no está y tu carpeta real sigue igual.",
+              "en": "The \"Directory (demo)\" folder is gone and your real folder is unchanged."
             }
           }
         ]

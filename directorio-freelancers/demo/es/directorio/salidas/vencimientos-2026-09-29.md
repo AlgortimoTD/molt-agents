@@ -2,9 +2,26 @@
 
 <!-- DOCUMENTO FICTICIO: productora inventada para la demo del plugin directorio-freelancers. -->
 
-Barrido semanal del lunes 2026-09-29 08:00 (America/Chicago). Ocho fichas leídas, ocho
+Barrido semanal del martes 2026-09-29 08:00 (America/Chicago). Ocho fichas leídas, ocho
 certificaciones encontradas. Contado desde hoy; la vigencia para una producción se mira
 contra la fecha de esa producción, no contra hoy.
+
+## Lo que le toca a cada rol
+
+**Coordinación de producción (Lucía Arredondo)**
+
+- Pedirle a Dani Rueda la renovación del curso de seguridad en obra: venció el 2026-09-28 y,
+  mientras no la tenga, no entra a ninguna producción que lo exija ([ficha](../freelancers/dani-rueda.md)).
+- Avisarle a Bel Casas que su curso de seguridad en obra vence el 2026-10-10 ([ficha](../freelancers/bel-casas.md)).
+- Pedirle a Fausto Vera el carné del curso de seguridad en obra, que sigue sin fecha ([ficha](../freelancers/fausto-vera.md)).
+- Pedirle a Greta Molano el soporte de su curso de seguridad en obra ([ficha](../freelancers/greta-molano.md)).
+- Producciones con la fecha pasada y sin cierre: ninguna.
+
+**Aprueba altas y bajas (Mateo Salcedo)**
+
+- Revisar el alta de Inés Robledo, por aprobar desde el 2026-09-24 ([ficha](../freelancers/ines-robledo.md), [propuestas](../datos/propuestas.csv)).
+- Decidir la propuesta de marcar a Dani Rueda como "no volver a llamar", por aprobar desde el
+  2026-09-26 ([propuestas](../datos/propuestas.csv)).
 
 ## Resumen
 

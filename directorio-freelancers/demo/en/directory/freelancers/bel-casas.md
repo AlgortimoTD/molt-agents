@@ -6,13 +6,7 @@
 
 ## Data
 
-```
-name: Bel Casas
-channel: WhatsApp
-contact: "NB Production" group on WhatsApp
-language: English
-status: active
-```
+Bel Casas's row in `data/freelancers.csv`; certifications in `data/certifications.csv`.
 
 ## Specialties
 
@@ -22,12 +16,6 @@ status: active
 ## Assignment limits
 
 No limits recorded.
-
-## Certifications
-
-| Certification | Issuer | Expires | Document |
-|---|---|---|---|
-| construction safety course | Port City Construction Chamber | 2026-10-10 | `documents/bel-casas-construction-safety-course-2026-10.pdf` |
 
 ## Reliability (facts)
 
@@ -43,4 +31,20 @@ No limits recorded.
 
 ## History
 
-No entries. This card is born on 2026-09-15.
+This card is born on 2026-09-15.
+
+### 2026-10-01 · Data and Certifications
+
+Migration to version 2.0.0 of the directory (asked by Lucía Arredondo): the data block moved to Bel Casas's row in `data/freelancers.csv` and the certifications table to `data/certifications.csv`; the Certifications section is no longer on the card. Previous text of both sections:
+
+```
+name: Bel Casas
+channel: WhatsApp
+contact: "NB Production" group on WhatsApp
+language: English
+status: active
+```
+
+| Certification | Issuer | Expires | Document |
+|---|---|---|---|
+| construction safety course | Port City Construction Chamber | 2026-10-10 | `documents/bel-casas-construction-safety-course-2026-10.pdf` |

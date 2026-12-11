@@ -1,8 +1,8 @@
 # Plantillas de mensaje
 
 Cómo le escribe <Organización> a sus freelancers. El redactor de solicitudes arma cada
-mensaje con esto, en el canal y el idioma de la ficha de cada persona. Todo mensaje es un
-borrador: lo pega y lo envía una persona desde su teléfono.
+mensaje con esto, en el canal y el idioma de la fila de cada persona en la pestaña
+`freelancers`. Todo mensaje es un borrador: lo pega y lo envía una persona desde su teléfono.
 
 <!-- Vigente desde AAAA-MM-DD (origen: entrevista de instalación) -->
 

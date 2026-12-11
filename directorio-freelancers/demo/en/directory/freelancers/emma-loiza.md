@@ -6,13 +6,7 @@
 
 ## Data
 
-```
-name: Emma Loiza
-channel: WhatsApp
-contact: "NB Production" group on WhatsApp
-language: Spanish
-status: active
-```
+Emma Loiza's row in `data/freelancers.csv`; certifications in `data/certifications.csv`.
 
 ## Specialties
 
@@ -22,10 +16,6 @@ status: active
 ## Assignment limits
 
 No limits recorded.
-
-## Certifications
-
-No certifications recorded; her work requires none.
 
 ## Reliability (facts)
 
@@ -42,4 +32,18 @@ No notes.
 
 ## History
 
-No entries. This card is born on 2026-09-15.
+This card is born on 2026-09-15.
+
+### 2026-10-01 · Data and Certifications
+
+Migration to version 2.0.0 of the directory (asked by Lucía Arredondo): the data block moved to Emma Loiza's row in `data/freelancers.csv` and the certifications table to `data/certifications.csv`; the Certifications section is no longer on the card. Previous text of both sections:
+
+```
+name: Emma Loiza
+channel: WhatsApp
+contact: "NB Production" group on WhatsApp
+language: Spanish
+status: active
+```
+
+No certifications recorded; her work requires none.

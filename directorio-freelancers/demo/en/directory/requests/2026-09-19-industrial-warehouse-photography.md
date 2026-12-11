@@ -39,7 +39,7 @@ Opened on 2026-09-18 08:05 by Lucía Arredondo (production coordinator)
 
 > DRAFT: paste and send from your phone. This agent sends nothing.
 >
-> Hola Ariel, ¿tienes disponible mañana viernes 19 de septiembre de 9:00 a 13:00 para
+> Hola Ariel, ¿tienes disponible mañana sábado 19 de septiembre de 9:00 a 13:00 para
 > fotografiar la estructura de la nave del parque logístico del sur? Exige curso de seguridad
 > en obra vigente. ¿Me confirmas antes de las 10:00 de hoy? Gracias, Lucía.
 
@@ -47,7 +47,7 @@ Opened on 2026-09-18 08:05 by Lucía Arredondo (production coordinator)
 
 > DRAFT: paste and send from your phone. This agent sends nothing.
 >
-> Hi Bel, are you available tomorrow, Friday September 19, from 9:00 to 13:00 to photograph
+> Hi Bel, are you available tomorrow, Saturday September 19, from 9:00 to 13:00 to photograph
 > the finished structure at the south logistics park? A valid safety course is required.
 > Could you confirm within the next two hours? Thanks, Lucía.
 
@@ -55,7 +55,7 @@ Opened on 2026-09-18 08:05 by Lucía Arredondo (production coordinator)
 
 > DRAFT: paste and send from your phone. This agent sends nothing.
 >
-> Hola Dani, ¿tienes disponible mañana viernes 19 de septiembre de 9:00 a 13:00 para
+> Hola Dani, ¿tienes disponible mañana sábado 19 de septiembre de 9:00 a 13:00 para
 > fotografiar la estructura de la nave del parque logístico del sur? Exige curso de seguridad
 > en obra vigente. ¿Me confirmas en las próximas dos horas? Gracias, Lucía.
 
@@ -63,16 +63,14 @@ Opened on 2026-09-18 08:05 by Lucía Arredondo (production coordinator)
 
 > DRAFT: paste and send from your phone. This agent sends nothing.
 >
-> Hola Greta, ¿tienes disponible mañana viernes 19 de septiembre de 9:00 a 13:00 para
+> Hola Greta, ¿tienes disponible mañana sábado 19 de septiembre de 9:00 a 13:00 para
 > fotografiar la estructura de la nave del parque logístico del sur? Exige curso de seguridad
 > en obra vigente. ¿Me confirmas en las próximas dos horas? Gracias, Lucía.
 
 ## Answers
 
-| Time | Person | Answer | Logged by |
-|---|---|---|---|
-| 08:20 | Ariel Quintero | yes | Lucía Arredondo |
-| 08:48 | Bel Casas | no (the message went out at the same time because Lucía preferred to be safe; logged all the same) | Lucía Arredondo |
+- 08:20 · Ariel Quintero · yes · logged by Lucía Arredondo
+- 08:48 · Bel Casas · no (the message went out at the same time because Lucía preferred to be safe; logged all the same) · logged by Lucía Arredondo
 
 ## Who got it
 
@@ -82,7 +80,7 @@ Ariel Quintero, confirmed on 2026-09-18 08:20.
 
 > DRAFT: paste and send from your phone. This agent sends nothing.
 >
-> Industrial warehouse photography · Friday September 19, 2026, 9:00 to 13:00 · south
+> Industrial warehouse photography · Saturday September 19, 2026, 9:00 to 13:00 · south
 > logistics park, main warehouse · photographer: Ariel Quintero · requirement: valid
 > construction safety course · on-site contact: Lucía.
 
@@ -90,9 +88,7 @@ Ariel Quintero, confirmed on 2026-09-18 08:20.
 
 Closed on 2026-09-20 by Lucía Arredondo.
 
-| Person | How they delivered (dated fact) | Went to their card |
-|---|---|---|
-| Ariel Quintero | delivered the material on 2026-09-20, the agreed day | yes |
+- Ariel Quintero · delivered the material on 2026-09-20, the agreed day · went to their card
 
 ## History
 

@@ -4,13 +4,7 @@
 
 ## Data
 
-```
-name: <First Last>
-channel: <WhatsApp | Messenger | other>
-contact: <the group or profile the coordinator uses in that channel; never a number they do not want written>
-language: <English | Spanish>
-status: active
-```
+Status, channel, contact, language and certifications: the row of <First Last> in the `freelancers` tab and their rows in the `certifications` tab of `directory-data` (<link to the sheet>).
 
 ## Specialties
 
@@ -21,13 +15,6 @@ status: active
 
 - <No short-deadline editing.> (YYYY-MM-DD, said by <who>)
 - <No text graphics.> (YYYY-MM-DD, said by <who>; Rephrased as an assignment constraint on YYYY-MM-DD)
-
-## Certifications
-
-| Certification | Issuer | Expires | Document |
-|---|---|---|---|
-| <heights course> | <issuer> | YYYY-MM-DD | `documents/<file>` or `no supporting document` |
-| <construction safety course> | <issuer> | `undated` | `no supporting document` |
 
 ## Reliability (facts)
 

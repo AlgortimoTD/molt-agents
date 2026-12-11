@@ -1,0 +1,26 @@
+Date and time,What,Who,Surface,Result,Counts,Method version
+2026-09-15T10:40:00-05:00,card,Lucía Arredondo,Claude Code,ok,cards=8 certifications=8 gaps=2,directorio-freelancers-setup 1.0.0
+2026-09-16T12:10:00-05:00,question,Valentina Ortuño,claude.ai,ok,,production-pool-roster 1.0.0
+2026-09-18T08:05:00-05:00,request opened,Lucía Arredondo,Claude Code,ok,shortlist=4 excluded=1 messages=4,availability-request-drafter 1.0.0
+2026-09-18T08:52:00-05:00,card,Lucía Arredondo,Claude Code,ok,answers=2 cards=2,availability-request-drafter 1.0.0
+2026-09-20T17:30:00-05:00,request closed,Lucía Arredondo,Claude Code,ok,cards=1,availability-request-drafter 1.0.0
+2026-09-22T08:00:00-05:00,sweep,Lucía Arredondo,routine,ok,cards=8 certifications=8 expired=0 within7=1 within30=1 within60=0 undated=1 nodocument=1,certification-expiry-tracker 1.0.0
+2026-09-22T15:05:00-05:00,question,Mateo Salcedo,claude.ai,ok,,production-pool-roster 1.0.0
+2026-09-24T09:10:00-05:00,request opened,Lucía Arredondo,Claude Code,ok,shortlist=1 excluded=0 messages=1,availability-request-drafter 1.0.0
+2026-09-24T10:05:00-05:00,request closed,Lucía Arredondo,Claude Code,ok,stage=unfilled answers=1 cards=1,availability-request-drafter 1.0.0
+2026-09-24T11:30:00-05:00,card,Lucía Arredondo,Claude Code,ok,proposals=1,production-pool-roster 1.0.0
+2026-09-26T09:40:00-05:00,card,Valentina Ortuño,Claude Code,ok,proposals=1,production-pool-roster 1.0.0
+2026-09-29T08:00:00-05:00,sweep,Lucía Arredondo,routine,ok,cards=8 certifications=8 expired=1 within7=0 within30=1 within60=0 undated=1 nodocument=1,certification-expiry-tracker 1.0.0
+2026-09-29T09:15:00-05:00,card,Mateo Salcedo,Claude Code,ok,proposals-decided=1,production-pool-roster 1.0.0
+2026-09-30T10:00:00-05:00,card,Lucía Arredondo,Claude Code,ok,cards=1,production-pool-roster 1.0.0
+2026-10-01T09:00:00-05:00,setup,Lucía Arredondo,Claude Code,ok,migration=2.0.0 cards=8 certifications=8 productions=2 candidates=5 proposals=2,directorio-freelancers-setup 2.0.0
+2026-10-01T09:40:00-05:00,morning list,Lucía Arredondo,Claude Code,ok,projects=0 today=0 tomorrow=0 unconfirmed=0 unanswered=0 expired-windows=0 certifications=0 to-decide=0 proposals=1 notion=read moved=0,production-daily-brief 1.0.0
+2026-10-01T11:00:00-05:00,request opened,Lucía Arredondo,Claude Code,ok,shortlist=1 excluded=1 messages=1 alerts=0,availability-request-drafter 2.0.0
+2026-10-01T11:30:00-05:00,request updated,Lucía Arredondo,Claude Code,ok,answers=1 cards=1 stage=confirmed,availability-request-drafter 2.0.0
+2026-10-02T07:00:00-05:00,failure,Lucía Arredondo,routine,failed,step=notion error=no-connector,production-daily-brief 1.0.0
+2026-10-02T07:00:00-05:00,morning list,Lucía Arredondo,routine,ok,projects=1 today=0 tomorrow=0 unconfirmed=0 unanswered=0 expired-windows=0 certifications=0 to-decide=0 proposals=1 notion=not-read moved=0,production-daily-brief 1.0.0
+2026-10-02T12:30:00-05:00,request opened,Lucía Arredondo,Claude Code,ok,stage=to-staff shortlist=0,availability-request-drafter 2.0.0
+2026-10-03T10:15:00-05:00,question,Valentina Ortuño,claude.ai,ok,,certification-expiry-tracker 2.0.0
+2026-10-05T07:00:00-05:00,morning list,Lucía Arredondo,routine,ok,projects=2 today=0 tomorrow=0 unconfirmed=0 unanswered=0 expired-windows=0 certifications=2 to-decide=0 proposals=1 notion=read moved=0,production-daily-brief 1.0.0
+2026-10-05T10:30:00-05:00,request opened,Lucía Arredondo,Claude Code,ok,shortlist=2 excluded=3 messages=2 alerts=1,availability-request-drafter 2.0.0
+2026-10-05T16:45:00-05:00,question,Mateo Salcedo,claude.ai,ok,,production-pool-roster 2.0.0

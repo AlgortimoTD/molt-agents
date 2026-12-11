@@ -6,13 +6,7 @@
 
 ## Data
 
-```
-name: Ariel Quintero
-channel: Messenger
-contact: "North Beacon Production" profile on Messenger
-language: Spanish
-status: active
-```
+Ariel Quintero's row in `data/freelancers.csv`; certifications in `data/certifications.csv`.
 
 ## Specialties
 
@@ -24,13 +18,6 @@ status: active
 - No short-deadline editing. (2026-09-15, said by Lucía Arredondo)
 - No text graphics. (2026-09-15, said by Lucía Arredondo; Rephrased as an assignment constraint on 2026-09-15)
 
-## Certifications
-
-| Certification | Issuer | Expires | Document |
-|---|---|---|---|
-| heights course | Port City Industrial Training Center | 2027-03-15 | `documents/ariel-quintero-heights-course-2027-03.pdf` |
-| construction safety course | Port City Construction Chamber | 2026-11-30 | `documents/ariel-quintero-construction-safety-course-2026-11.pdf` |
-
 ## Reliability (facts)
 
 - 2026-09-18 · Answered the industrial warehouse request within 12 minutes. (logged by the coordinator)
@@ -39,6 +26,7 @@ status: active
 ## Shoots
 
 - 2026-09-19 · industrial warehouse photography · shortlisted, position 1 · answered yes · got it
+- 2026-10-14 · Bahía tower foundation photography · shortlisted, position 1 · proposed, waiting for the coordinator's decision
 
 ## Team notes
 
@@ -46,4 +34,21 @@ status: active
 
 ## History
 
-No entries. This card is born on 2026-09-15.
+This card is born on 2026-09-15.
+
+### 2026-10-01 · Data and Certifications
+
+Migration to version 2.0.0 of the directory (asked by Lucía Arredondo): the data block moved to Ariel Quintero's row in `data/freelancers.csv` and the certifications table to `data/certifications.csv`; the Certifications section is no longer on the card. Previous text of both sections:
+
+```
+name: Ariel Quintero
+channel: Messenger
+contact: "North Beacon Production" profile on Messenger
+language: Spanish
+status: active
+```
+
+| Certification | Issuer | Expires | Document |
+|---|---|---|---|
+| heights course | Port City Industrial Training Center | 2027-03-15 | `documents/ariel-quintero-heights-course-2027-03.pdf` |
+| construction safety course | Port City Construction Chamber | 2026-11-30 | `documents/ariel-quintero-construction-safety-course-2026-11.pdf` |

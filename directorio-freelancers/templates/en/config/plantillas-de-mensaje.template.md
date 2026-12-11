@@ -1,8 +1,8 @@
 # Message templates
 
 How <Organization> writes to its freelancers. The request drafter builds every message from
-this, in the channel and language of each person's card. Every message is a draft: a person
-pastes and sends it from their phone.
+this, in the channel and language of each person's row in the `freelancers` tab. Every message
+is a draft: a person pastes and sends it from their phone.
 
 <!-- Current since YYYY-MM-DD (origin: installation interview) -->
 

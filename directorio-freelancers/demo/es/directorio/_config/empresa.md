@@ -7,7 +7,7 @@
 ## Quiénes son
 
 Productora de video y fotografía para constructoras, industria y eventos corporativos, con
-sede en Ciudad Puerto. Doce años de trabajo, tres personas fijas y un pool de ocho
+sede en Ciudad Puerto. Doce años de trabajo, cuatro personas fijas y un pool de ocho
 freelancers que llaman según el trabajo.
 
 ## Equipo y roles
@@ -17,6 +17,7 @@ freelancers que llaman según el trabajo.
 | Lucía Arredondo | Coordinadora de producción | coordinación de producción | 2026-09-15 |
 | Mateo Salcedo | Director general | aprueba altas y bajas | 2026-09-15 |
 | Valentina Ortuño | Productora ejecutiva | consulta | 2026-09-15 |
+| Nora Villegas | Asistente de producción | consulta | 2026-10-01 |
 
 Siempre hay al menos una persona en coordinación de producción y exactamente una que aprueba
 altas y bajas (puede ser la misma). Esta tabla manda sobre la de `CLAUDE.md`.
@@ -34,4 +35,19 @@ America/Chicago. Las horas de las solicitudes y de los reportes van en esta zona
 
 ## Historial
 
-Sin entradas. Este archivo nace el 2026-09-15 con la instalación.
+Este archivo nace el 2026-09-15 con la instalación.
+
+### 2026-10-01 · Quiénes son y Equipo y roles
+
+Se suma Nora Villegas, asistente de producción, con rol consulta (lo pidió Mateo Salcedo, que
+aprueba altas y bajas). Texto anterior:
+
+> Productora de video y fotografía para constructoras, industria y eventos corporativos, con
+> sede en Ciudad Puerto. Doce años de trabajo, tres personas fijas y un pool de ocho
+> freelancers que llaman según el trabajo.
+>
+> | Persona | Cargo | Rol en el directorio | Desde |
+> |---|---|---|---|
+> | Lucía Arredondo | Coordinadora de producción | coordinación de producción | 2026-09-15 |
+> | Mateo Salcedo | Director general | aprueba altas y bajas | 2026-09-15 |
+> | Valentina Ortuño | Productora ejecutiva | consulta | 2026-09-15 |

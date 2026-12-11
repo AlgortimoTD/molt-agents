@@ -1,8 +1,9 @@
 # Certifications
 
 The certifications <Organization> recognizes, with the name the team uses. The expiry
-tracker compares the cards against this list and the tiers below; a certification that
-appears on a card and is not here gets reported so the team decides whether it enters.
+tracker compares the rows of the `certifications` tab of `directory-data` against this list
+and the tiers below; a certification that appears in the sheet and is not here gets reported
+so the team decides whether it enters.
 
 <!-- Current since YYYY-MM-DD (origin: installation interview) -->
 
@@ -16,8 +17,8 @@ appears on a card and is not here gets reported so the team decides whether it e
 
 ## Notice tiers
 
-The weekly sweep classifies every certification of every card into exactly one of these
-tiers, counting from the day of the sweep:
+The weekly review classifies every current row of the `certifications` tab into exactly one of
+these tiers, counting from the day of the review:
 
 | Tier | Means |
 |---|---|
@@ -25,10 +26,10 @@ tiers, counting from the day of the sweep:
 | expires within 7 days | expires in the next 7 days |
 | expires within 30 days | expires between 8 and 30 days from now |
 | expires within 60 days | expires between 31 and 60 days from now |
-| undated | the card names it but does not say when it expires; never counts as valid |
+| undated | the row does not say when it expires; never counts as valid |
 | no supporting document | has a date but there is no document in `freelancers/documents/` |
 
-What expires after 60 days is not reported; it stays on the card.
+What expires after 60 days is not reported; it stays in the sheet.
 
 ## Validity rule
 

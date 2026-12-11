@@ -1,0 +1,26 @@
+Fecha y hora,Qué,Quién,Superficie,Resultado,Conteos,Versión del método
+2026-09-15T10:40:00-05:00,ficha,Lucía Arredondo,Claude Code,bien,fichas=8 certificaciones=8 huecos=2,directorio-freelancers-setup 1.0.0
+2026-09-16T12:10:00-05:00,consulta,Valentina Ortuño,claude.ai,bien,,production-pool-roster 1.0.0
+2026-09-18T08:05:00-05:00,solicitud abierta,Lucía Arredondo,Claude Code,bien,lista=4 excluidos=1 mensajes=4,availability-request-drafter 1.0.0
+2026-09-18T08:52:00-05:00,ficha,Lucía Arredondo,Claude Code,bien,respuestas=2 fichas=2,availability-request-drafter 1.0.0
+2026-09-20T17:30:00-05:00,solicitud cerrada,Lucía Arredondo,Claude Code,bien,fichas=1,availability-request-drafter 1.0.0
+2026-09-22T08:00:00-05:00,barrido,Lucía Arredondo,rutina,bien,fichas=8 certificaciones=8 vencidas=0 vence7=1 vence30=1 vence60=0 sinfecha=1 sinsoporte=1,certification-expiry-tracker 1.0.0
+2026-09-22T15:05:00-05:00,consulta,Mateo Salcedo,claude.ai,bien,,production-pool-roster 1.0.0
+2026-09-24T09:10:00-05:00,solicitud abierta,Lucía Arredondo,Claude Code,bien,lista=1 excluidos=0 mensajes=1,availability-request-drafter 1.0.0
+2026-09-24T10:05:00-05:00,solicitud cerrada,Lucía Arredondo,Claude Code,bien,etapa=sin-cubrir respuestas=1 fichas=1,availability-request-drafter 1.0.0
+2026-09-24T11:30:00-05:00,ficha,Lucía Arredondo,Claude Code,bien,propuestas=1,production-pool-roster 1.0.0
+2026-09-26T09:40:00-05:00,ficha,Valentina Ortuño,Claude Code,bien,propuestas=1,production-pool-roster 1.0.0
+2026-09-29T08:00:00-05:00,barrido,Lucía Arredondo,rutina,bien,fichas=8 certificaciones=8 vencidas=1 vence7=0 vence30=1 vence60=0 sinfecha=1 sinsoporte=1,certification-expiry-tracker 1.0.0
+2026-09-29T09:15:00-05:00,ficha,Mateo Salcedo,Claude Code,bien,propuestas-decididas=1,production-pool-roster 1.0.0
+2026-09-30T10:00:00-05:00,ficha,Lucía Arredondo,Claude Code,bien,fichas=1,production-pool-roster 1.0.0
+2026-10-01T09:00:00-05:00,instalación,Lucía Arredondo,Claude Code,bien,migracion=2.0.0 fichas=8 certificaciones=8 producciones=2 candidatos=5 propuestas=2,directorio-freelancers-setup 2.0.0
+2026-10-01T09:40:00-05:00,lista de la mañana,Lucía Arredondo,Claude Code,bien,proyectos=0 hoy=0 manana=0 sin-confirmar=0 sin-respuesta=0 ventanas-vencidas=0 certificaciones=0 por-decidir=0 propuestas=1 notion=leida movidas=0,production-daily-brief 1.0.0
+2026-10-01T11:00:00-05:00,solicitud abierta,Lucía Arredondo,Claude Code,bien,lista=1 excluidos=1 mensajes=1 alertas=0,availability-request-drafter 2.0.0
+2026-10-01T11:30:00-05:00,solicitud actualizada,Lucía Arredondo,Claude Code,bien,respuestas=1 fichas=1 etapa=confirmado,availability-request-drafter 2.0.0
+2026-10-02T07:00:00-05:00,falla,Lucía Arredondo,rutina,falla,paso=notion error=sin-conector,production-daily-brief 1.0.0
+2026-10-02T07:00:00-05:00,lista de la mañana,Lucía Arredondo,rutina,bien,proyectos=1 hoy=0 manana=0 sin-confirmar=0 sin-respuesta=0 ventanas-vencidas=0 certificaciones=0 por-decidir=0 propuestas=1 notion=no-leida movidas=0,production-daily-brief 1.0.0
+2026-10-02T12:30:00-05:00,solicitud abierta,Lucía Arredondo,Claude Code,bien,etapa=por-cubrir lista=0,availability-request-drafter 2.0.0
+2026-10-03T10:15:00-05:00,consulta,Valentina Ortuño,claude.ai,bien,,certification-expiry-tracker 2.0.0
+2026-10-05T07:00:00-05:00,lista de la mañana,Lucía Arredondo,rutina,bien,proyectos=2 hoy=0 manana=0 sin-confirmar=0 sin-respuesta=0 ventanas-vencidas=0 certificaciones=2 por-decidir=0 propuestas=1 notion=leida movidas=0,production-daily-brief 1.0.0
+2026-10-05T10:30:00-05:00,solicitud abierta,Lucía Arredondo,Claude Code,bien,lista=2 excluidos=3 mensajes=2 alertas=1,availability-request-drafter 2.0.0
+2026-10-05T16:45:00-05:00,consulta,Mateo Salcedo,claude.ai,bien,,production-pool-roster 2.0.0

@@ -34,7 +34,7 @@ lo pega y lo envía una persona desde su teléfono.
 
 ## Ejemplo (español, WhatsApp)
 
-> Hola Ariel, ¿tienes disponible mañana martes 7 de octubre de 7:00 a 11:00 para fotografiar
+> Hola Ariel, ¿tienes disponible mañana miércoles 7 de octubre de 7:00 a 11:00 para fotografiar
 > las vigas del puente nuevo en la vía norte? Exige curso de seguridad en obra vigente. ¿Me
 > confirmas antes de las 9:00 de hoy? Gracias, Lucía.
 

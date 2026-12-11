@@ -1,0 +1,3 @@
+Run,Date and time,Report,Cards,Certifications,Result,Method version
+weekly run,2026-09-22T08:00:00-05:00,outputs/expiries-2026-09-22.md,8,8,ok,certification-expiry-tracker 1.0.0
+weekly run,2026-09-29T08:00:00-05:00,outputs/expiries-2026-09-29.md,8,8,ok,certification-expiry-tracker 1.0.0
