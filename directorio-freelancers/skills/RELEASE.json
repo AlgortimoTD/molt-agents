@@ -3,8 +3,8 @@
   "source": "catalogs/global/<slug>/skill in the platform monorepo",
   "skills": {
     "directorio-freelancers-setup": {
-      "version": "2.1.0",
-      "skill_md_sha256": "4ccc974d59a0119b80d50f043e465005981f904b963c0b4629c3a89fed63c8c5"
+      "version": "2.1.1",
+      "skill_md_sha256": "b1539441605d4a7e2f4441519b27e6e2e506479413d11a8085d24c349e5d1354"
     },
     "directorio-freelancers-audit": {
       "version": "2.1.0",

@@ -1,7 +1,7 @@
 ---
 name: directorio-freelancers-setup
 description: >-
-  v2.1.0 · Zero-command onboarding of a production team's freelancer directory in Spanish or
+  v2.1.1 · Zero-command onboarding of a production team's freelancer directory in Spanish or
   English. Asks the language first (mandatory, final) and writes every name in it. Puts the
   directory in a Google shared drive with its data sheet (seven tabs) and one Google Doc per
   card, interviews the team (roles, the pool person by person, job types, certifications, tone,
@@ -427,7 +427,15 @@ claude.ai/code/routines, in the account that will run them, never from the phone
    (for example "Directorio <organización>, lista de la mañana"), network access Limited, no
    extra domain, never shared with another routine, so changing another routine's rules never
    touches this one.
-4. **Write both routines in `{sources}`**: account, slot, environment and the date.
+4. **Attach the connectors by hand, then confirm.** A routine created from a session can come
+   out with no connector at all: the organization may not let a session assign them. Without
+   them the routine cannot read or write the folder, not even its `{usage-failure}` row. Right
+   after creating each routine, tell the person, in the directory's language, to open it in
+   claude.ai/code/routines, click Edit, open Advanced settings, then Connectors, add the
+   connectors of the table above with "Add connector" and save. Then ask them to read back what
+   the routine page shows under "Runs with". Do not go on to Phase 5 until both routines list
+   exactly their connectors.
+5. **Write both routines in `{sources}`**: account, slot, environment and the date.
 
 Explain in one sentence: the weekly review reads the sheet, writes the expiry report and the
 audit report and its rows, and sends nothing to anyone; the morning list reads the sheet and
@@ -445,6 +453,8 @@ For each routine:
 1. **Run it once by hand from the routine's own account** ("Run now" in claude.ai/code/routines),
    so it runs exactly as it will run alone: from the cloud, through the connectors, with the
    method in `{method}`.
+   If the run says it could not reach Drive or Sheets, the connectors are missing: go back to
+   step 4 of Phase 4 before anything else.
 2. **Check the outputs together with the person**, read from the folder and the sheet, not from
    the routine's chat:
    - the weekly review: `{expiry-report}` for today, opening with `{for-each-role}`, every
@@ -606,7 +616,7 @@ fails: `Fecha y hora` now with the directory's offset, `Qué` `{usage-setup}` (t
 role change, a method refresh), `Quién` the person in the session, `Superficie` `{surface-code}`, `Resultado`
 `{result-good}`, `Conteos` short `clave=valor` pairs in the directory's language saying what the
 setup did (`instalacion=1 fichas=8 certificaciones=11 huecos=3`, `cambio-de-rol=1`,
-`metodo=2.1.0`), `Versión del método` `directorio-freelancers-setup 2.1.0`. A step that failed
+`metodo=2.1.0`), `Versión del método` `directorio-freelancers-setup 2.1.1`. A step that failed
 appends `{usage-failure}` with `{result-failed}` and the step in `Conteos` before stopping. The
 row never carries a freelancer's data. Before `{data-sheet}` exists there is nowhere to write it:
 an installation that fails before Phase 2b says so in the chat only.

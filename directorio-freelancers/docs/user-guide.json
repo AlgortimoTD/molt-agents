@@ -1116,8 +1116,8 @@
           },
           {
             "do": {
-              "es": "Programa las dos rutinas con el directorio, en la cuenta que elegiste: la revisión semanal y la lista de la mañana. Confirma el horario y deja que cada una corra dos veces delante de ti.",
-              "en": "Schedule the two routines with the directory, in the account you chose: the weekly review and the morning list. Confirm the slot and let each run twice in front of you."
+              "es": "Programa las dos rutinas con el directorio, en la cuenta que elegiste: la revisión semanal y la lista de la mañana. Confirma el horario. Abre cada rutina en claude.ai/code/routines, pulsa Edit, Advanced settings, Connectors, y agrega Google Drive, Google Sheets y Google Docs (y Notion si lo usan); sin ellos la rutina no puede leer ni escribir la carpeta. Después deja que cada una corra dos veces delante de ti.",
+              "en": "Schedule the two routines with the directory, in the account you chose: the weekly review and the morning list. Confirm the slot. Open each routine in claude.ai/code/routines, click Edit, Advanced settings, Connectors, and add Google Drive, Google Sheets and Google Docs (and Notion if you use it); without them the routine cannot read or write the folder. Then let each run twice in front of you."
             },
             "appears": {
               "es": "En salidas aparecen el reporte de vencimientos, la auditoría y la lista de hoy; la segunda corrida solo agrega filas sin cambios. Luego te dice qué sabe el directorio y qué le falta.",
