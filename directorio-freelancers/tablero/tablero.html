@@ -382,7 +382,7 @@ function render(){
   var opened=use30.filter(function(u){return norm(g("usage",u,"what"))===norm(S.usageRequestOpen)}).length;
   var closed=use30.filter(function(u){return norm(g("usage",u,"what"))===norm(S.usageRequestClose)}).length;
   // routines: last good run per Corrida
-  var routines={};sta.forEach(function(s){var r=g("state",s,"run")||"?";if(norm(r)===norm(S.runLog)||norm(r)===norm(S.runSession))return;d=ymd(g("state",s,"when")),res=norm(g("state",s,"result"));if(!d)return;
+  var routines={};sta.forEach(function(s){var r=g("state",s,"run")||"?";if(norm(r)===norm(S.runLog)||norm(r)===norm(S.runSession))return;var d=ymd(g("state",s,"when")),res=norm(g("state",s,"result"));if(!d)return;
     var o=routines[r]=routines[r]||{name:r,lastGood:null,last:null,lastRes:""};
     if(res===norm(S.resultGood)&&(!o.lastGood||d>o.lastGood))o.lastGood=d;
     if(!o.last||d>=o.last){o.last=d;o.lastRes=res}});
